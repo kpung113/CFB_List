@@ -86,19 +86,18 @@ function calculateLivePriorityScore(g) {
       // --- GREAT GAME TIER (6.0–8.9) ---
       if (isEligibleForTopTier && margin <= 16) {
         if (margin > 10) {
-          let watchableScore = 4.0 + (urgencyBonus * 0.9);
-          return Math.min(Math.max(Number(watchableScore.toFixed(1)), 3.0), 5.9);
+          let watchableScore = 2.5 + (urgencyBonus * 1.4);
+          return Math.min(Math.max(Number(watchableScore.toFixed(1)), 2.1), 5.9);
         }
         let baseGreat = 6.0;
         let score = baseGreat + (urgencyBonus * 1.4);
         return Math.min(Math.max(Number(score.toFixed(1)), 6.0), Math.min(8.9, maxAllowed));
       }
 
-      // --- WATCHABLE TIER (3.0–5.9) ---
-      let baseWatchable = (margin <= 10 && p >= 3) ? 4.2 : 3.2;
-      let watchScore = baseWatchable + (urgencyBonus * 1.2);
-      return Math.min(Math.max(Number(watchScore.toFixed(1)), 3.0), 5.9);
-    }
+      // --- WATCHABLE TIER (2.1–5.9) ---
+      let baseWatchable = (margin <= 10 && p >= 3) ? 3.5 : 2.1;
+      let watchScore = baseWatchable + (urgencyBonus * 1.5);
+      return Math.min(Math.max(Number(watchScore.toFixed(1)), 2.1), 5.9);
     
     function renderIntensityMeter(scoreInput, g) {
       const displayScore = Math.min(Math.max(Number(scoreInput), 0), 10).toFixed(1);
