@@ -37,13 +37,13 @@
     .status-badge{font-size:.7rem;padding:3px 8px;background:#222530;border:1px solid var(--border);border-radius:10px;color:var(--sub);}
     .toggle-group{display:flex;gap:4px;}
     .tier-header{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gold);margin:8px 0 4px 2px;padding-bottom:2px;border-bottom:1px solid #222530;}
-    
-    /* Ultra-Compact 3-Column Card Layout */
+
+    /* 3-Column Realigned Card: [Priority/Score + TV] | [Rank/Team/Record + Score] | [Clock + Gamecast] */
     .game-card{
       display:grid;
-      grid-template-columns: 1fr auto 34px;
+      grid-template-columns: auto 1fr auto;
       align-items:center;
-      gap:8px;
+      gap:10px;
       background:var(--card);
       border:1px solid var(--border);
       border-radius:8px;
@@ -56,35 +56,33 @@
     .game-card.conf23-game{border-left-color:#f59e0b;}
     .game-card.ranked-game{border-left-color:#ef4444;}
     .game-card.completed-card{opacity:.85;background:#172033;}
-    
-    .teams-col{display:flex;flex-direction:column;gap:2px;min-width:0;}
-    .team-line{font-size:.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-    .team-line.winner{font-weight:800;color:#fff;}
-    .team-line.loser{color:#64748b;}
-    .team-rec{font-size:.65rem;color:var(--sub);font-weight:400;}
 
-    .meta-col{display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right;font-size:.68rem;}
-    .meta-top,.meta-bottom{display:flex;align-items:center;gap:5px;}
-    .clock-text{color:var(--text);font-weight:700;white-space:nowrap;}
-    .tv-text{color:var(--gold);font-weight:700;white-space:nowrap;}
-    .watch-btn{color:#fff;text-decoration:none;font-weight:700;font-size:.62rem;background:var(--maroon);border:1px solid #7d2033;padding:1px 5px;border-radius:3px;white-space:nowrap;}
-
-    /* Compact Color-Coded Rank Badge */
+    .left-col{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:74px;}
     .rank-pill{
-      font-size:.63rem;
+      font-size:.62rem;
       font-weight:800;
       padding:1px 5px;
       border-radius:4px;
       background:#111319;
       border:1px solid currentColor;
       white-space:nowrap;
-      letter-spacing:.02em;
+      line-height:1.2;
     }
+    .tv-text{color:var(--gold);font-size:.66rem;font-weight:700;white-space:nowrap;line-height:1.2;}
 
-    .scores-col{display:flex;flex-direction:column;align-items:flex-end;gap:2px;}
-    .score-val{font-size:.95rem;font-weight:700;line-height:1.2;}
+    .matchup-col{display:flex;flex-direction:column;gap:2px;min-width:0;}
+    .team-score-row{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0;}
+    .team-line{font-size:.88rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .team-line.winner{font-weight:800;color:#fff;}
+    .team-line.loser{color:#64748b;}
+    .team-rec{font-size:.65rem;color:var(--sub);font-weight:400;}
+    .score-val{font-size:.92rem;font-weight:700;line-height:1.2;flex-shrink:0;min-width:22px;text-align:right;}
     .score-val.winner{font-weight:800;color:#fff;}
     .score-val.loser{color:#64748b;}
+
+    .right-col{display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right;}
+    .clock-text{color:var(--text);font-size:.68rem;font-weight:700;white-space:nowrap;line-height:1.2;}
+    .watch-btn{color:#fff;text-decoration:none;font-weight:700;font-size:.62rem;background:var(--maroon);border:1px solid #7d2033;padding:1px 6px;border-radius:3px;white-space:nowrap;line-height:1.25;}
   </style>
 </head>
 <body>
@@ -178,10 +176,10 @@
     function getScoreColor(score, isUpcomingStart) {
       if (isUpcomingStart) return '#38bdf8';
       const val = Number(score);
-      if (val >= 9.0) return '#84cc16'; // Turn TV On Now! (Lime)
-      if (val >= 6.0) return '#22c55e'; // Great Game (Green)
-      if (val >= 2.1) return '#eab308'; // Watchable (Yellow)
-      return '#ef4444';                 // Snoozefest (Red)
+      if (val >= 9.0) return '#84cc16';
+      if (val >= 6.0) return '#22c55e';
+      if (val >= 2.1) return '#eab308';
+      return '#ef4444';
     }
 
     async function fetchScores() {
@@ -308,24 +306,27 @@
         rankBadgeHtml = `<span class="rank-pill" style="color:${color};">#${g.liveRank} Score ${formattedScore}</span>`;
       }
 
+      const awayScoreText = g.state === 'pre' ? '-' : g.awayScore;
+      const homeScoreText = g.state === 'pre' ? '-' : g.homeScore;
+
       card.innerHTML = `
-        <div class="teams-col">
-          <div class="team-line${awayClass}">${g.awayRank}${g.awayTeam} <span class="team-rec">${g.awayRecord ? `(${g.awayRecord})` : ''}</span></div>
-          <div class="team-line${homeClass}">${g.homeRank}${g.homeTeam} <span class="team-rec">${g.homeRecord ? `(${g.homeRecord})` : ''}</span></div>
+        <div class="left-col">
+          ${rankBadgeHtml}
+          <span class="tv-text">${g.tv}</span>
         </div>
-        <div class="meta-col">
-          <div class="meta-top">
-            ${rankBadgeHtml}
-            <span class="clock-text">${g.statusDetail}</span>
+        <div class="matchup-col">
+          <div class="team-score-row">
+            <span class="team-line${awayClass}">${g.awayRank}${g.awayTeam} <span class="team-rec">${g.awayRecord ? `(${g.awayRecord})` : ''}</span></span>
+            <span class="score-val${awayClass}">${awayScoreText}</span>
           </div>
-          <div class="meta-bottom">
-            <span class="tv-text">${g.tv}</span>
-            <a href="https://www.espn.com/${sportSlug}/game/_/gameId/${g.id}" target="_blank" rel="noopener noreferrer" class="watch-btn">Gamecast</a>
+          <div class="team-score-row">
+            <span class="team-line${homeClass}">${g.homeRank}${g.homeTeam} <span class="team-rec">${g.homeRecord ? `(${g.homeRecord})` : ''}</span></span>
+            <span class="score-val${homeClass}">${homeScoreText}</span>
           </div>
         </div>
-        <div class="scores-col">
-          <div class="score-val${awayClass}">${g.state === 'pre' ? '-' : g.awayScore}</div>
-          <div class="score-val${homeClass}">${g.state === 'pre' ? '-' : g.homeScore}</div>
+        <div class="right-col">
+          <span class="clock-text">${g.statusDetail}</span>
+          <a href="https://www.espn.com/${sportSlug}/game/_/gameId/${g.id}" target="_blank" rel="noopener noreferrer" class="watch-btn">Gamecast</a>
         </div>
       `;
       return card;
