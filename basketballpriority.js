@@ -149,13 +149,14 @@ function calculateLivePriorityScore(g, currentSport = 'mbb') {
   const period = getEffectivePeriodForEndState(g.period, g.statusDetail, isWomens);
   const isFirstHalf = isWomens ? period <= 2 : period === 1;
 
-  // Top 10 involved in a >15-point first-half margin -> immediate 9.0–10.0 surge
-  const top10FirstHalfSurge =
+  // Non-Top-10 team leading a Top-10 team by >15 in the 1st half -> 9.0–10.0 surge
+  const nonTop10LeadingTop10FirstHalf =
     isFirstHalf &&
     margin > 15 &&
-    (hRnk <= 10 || aRnk <= 10);
+    ((hRnk > 10 && aRnk <= 10 && homeScore > awayScore) ||
+     (aRnk > 10 && hRnk <= 10 && awayScore > homeScore));
 
-  if (top10FirstHalfSurge) {
+  if (nonTop10LeadingTop10FirstHalf) {
     const extra = Math.min(1.0, Math.max(0, (margin - 15) * 0.08));
     return Number(Math.min(10.0, 9.0 + extra).toFixed(1));
   }
