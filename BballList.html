@@ -173,6 +173,17 @@
       });
     };
 
+    function getTopRankNumber(g) {
+      let best = 99;
+      (g.rawEvent?.competitions?.[0]?.competitors || []).forEach(c => {
+        const r = c.curatedRank?.current;
+        if (r && r > 0 && r <= 25 && r < best) {
+          best = r;
+        }
+      });
+      return best;
+    }
+
     function getScoreColor(score, isUpcomingStart) {
       if (isUpcomingStart) return '#38bdf8';
       const val = Number(score);
@@ -244,7 +255,17 @@
         live.forEach((g, idx) => { g.liveRank = idx + 1; });
 
         upcoming.sort((a, b) => new Date(a.gDate) - new Date(b.gDate));
-        finals.sort((a, b) => new Date(b.gDate) - new Date(a.gDate));
+
+        if (dayOffset === 0 || dayOffset === -1) {
+          finals.sort((a, b) => {
+            const rankA = getTopRankNumber(a);
+            const rankB = getTopRankNumber(b);
+            if (rankA !== rankB) return rankA - rankB;
+            return new Date(a.gDate) - new Date(b.gDate);
+          });
+        } else {
+          finals.sort((a, b) => new Date(a.gDate) - new Date(b.gDate));
+        }
 
         renderFlatBoard(live, upcoming, finals);
         statusEl.innerText = dayOffset === 0 ? "Live • 30s" : targetDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
