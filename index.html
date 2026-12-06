@@ -2,10 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bully's CFB Board</title>
+  <title>Bully's CBB Board</title>
   <script src="nav.js"></script>
-  <!-- Intensity logic script reference -->
-  <script src="intensity.js"></script>
+  <script src="basketballpriority.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8695308WQ8"></script>
   <script>
     window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -15,9 +14,10 @@
   <style>
     :root{--bg:#0b0c10;--card:#181920;--border:#272935;--text:#f8fafc;--maroon:#5d1725;--red:#ef4444;--sub:#94a3b8;--gold:#84cc16;}
     *{box-sizing:border-box;}
-    body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:10px;}
+    body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:8px;}
     body.dyslexia-font,body.dyslexia-font *{font-family:"Comic Sans MS",Verdana,sans-serif!important;letter-spacing:.05em!important;word-spacing:.1em!important;}
-    .dyslexia-toggle{background:#181920;border:1px solid var(--border);color:#38bdf8;font-size:.7rem;font-weight:700;padding:4px 8px;border-radius:6px;cursor:pointer;}
+    .dyslexia-toggle,.sport-toggle,.date-toggle{background:#181920;border:1px solid var(--border);color:#38bdf8;font-size:.7rem;font-weight:700;padding:4px 8px;border-radius:6px;cursor:pointer;}
+    .sport-toggle.active,.date-toggle.active{background:#38bdf8;color:#0b0c10;border-color:#38bdf8;}
     .nav-overlay{position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.6);z-index:99;opacity:0;visibility:hidden;pointer-events:none;transition:0.2s;}
     .nav-overlay.open{opacity:1;visibility:visible;pointer-events:auto;}
     .nav-drawer{position:fixed;top:0;left:-260px;width:260px;height:100vh;background:#181920;border-right:1px solid var(--border);z-index:100;display:flex;flex-direction:column;transition:0.3s;box-shadow:4px 0 15px rgba(0,0,0,.4);}
@@ -27,45 +27,62 @@
     .drawer-links{list-style:none;padding:8px 0;margin:0;display:flex;flex-direction:column;}
     .drawer-links a{padding:12px 18px;color:var(--text);text-decoration:none;font-size:.85rem;font-weight:700;display:block;border-left:3px solid transparent;}
     .drawer-links a:hover,.drawer-links a.active{background:#222530;border-left-color:#38bdf8;color:#38bdf8;}
-    header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--maroon);}
-    .header-left,.header-right,.header-title,.card-header-right{display:flex;align-items:center;gap:8px;}
+    header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--maroon);}
+    .header-left,.header-right,.header-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
     .header-left{gap:10px;}
     .menu-btn{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;width:22px;height:18px;padding:0;z-index:101;}
     .menu-btn span{display:block;width:100%;height:2px;background:#38bdf8;border-radius:2px;}
-    .msu-logo{height:32px;width:auto;object-fit:contain;filter:drop-shadow(0 0 2px #fff);}
-    h1{margin:0;font-size:1.1rem;font-weight:800;}
+    .msu-logo{height:30px;width:auto;object-fit:contain;filter:drop-shadow(0 0 2px #fff);}
+    h1{margin:0;font-size:1.05rem;font-weight:800;}
     .status-badge{font-size:.7rem;padding:3px 8px;background:#222530;border:1px solid var(--border);border-radius:10px;color:var(--sub);}
-    .day-header{font-size:.95rem;font-weight:800;background:#12131a;border-left:4px solid var(--maroon);padding:6px 10px;margin:16px 0 8px;border-radius:4px;}
-    .tier-header{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gold);margin:10px 0 6px 4px;padding-bottom:2px;border-bottom:1px solid #222530;}
-    
-    /* Compact Card Spacing */
-    .game-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px;border-left:4px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.3);}
-    .game-card.live-4q{border-left-color:var(--red);background:linear-gradient(135deg,#181920 0%,#221518 100%);}
+    .toggle-group{display:flex;gap:4px;}
+    .tier-header{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gold);margin:8px 0 4px 2px;padding-bottom:2px;border-bottom:1px solid #222530;}
+
+    /* 3-Column Realigned Card: [Priority/Score + TV] | [Rank/Team/Record + Score] | [Clock + Gamecast] */
+    .game-card{
+      display:grid;
+      grid-template-columns: auto 1fr auto;
+      align-items:center;
+      gap:10px;
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:8px;
+      padding:6px 10px;
+      margin-bottom:5px;
+      border-left:4px solid var(--border);
+    }
+    .game-card.live-late{border-left-color:var(--red);background:linear-gradient(135deg,#181920 0%,#221518 100%);}
     .game-card.live{border-left-color:var(--maroon);background:linear-gradient(135deg,#181920 0%,#1f1418 100%);}
-    .game-card.sec-game{border-left-color:#f59e0b;}
+    .game-card.conf23-game{border-left-color:#f59e0b;}
     .game-card.ranked-game{border-left-color:#ef4444;}
     .game-card.completed-card{opacity:.85;background:#172033;}
-    
-    .card-header{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:var(--sub);margin-bottom:4px;}
-    .team-row{display:flex;justify-content:space-between;align-items:center;margin:3px 0;font-size:1rem;font-weight:600;}
-    .team-row.winner{font-weight:800;color:#fff;}
-    .team-row.loser{color:#64748b;}
-    .score{font-size:1.1rem;font-weight:bold;}
-    .sort-tag{background:#334155;color:#38bdf8;font-size:.55rem;padding:1px 4px;border-radius:3px;font-weight:700;margin-right:4px;}
-    .conf-tag{background:#272935;color:var(--sub);font-size:.55rem;padding:1px 4px;border-radius:3px;font-weight:700;margin-right:4px;border:1px solid #334155;}
-    
-    .watch-btn{color:#fff;text-decoration:none;font-weight:bold;font-size:.7rem;background:var(--maroon);border:1px solid #7d2033;padding:2px 6px;border-radius:4px;}
-    
-    .intensity-container{display:flex;align-items:center;gap:8px;background:#111319;border:1px solid var(--border);border-radius:6px;padding:4px 8px;}
-    .gauge-wrapper{position:relative;width:44px;height:24px;flex-shrink:0;}
-    .gauge-svg{width:100%;height:100%;overflow:visible;}
-    .intensity-text-group{display:flex;flex-direction:column;}
-    .intensity-label{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;}
-    .intensity-score{font-size:.55rem;color:var(--sub);font-weight:600;}
-    
-    .card-footer-flex {display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;padding-top:5px;border-top:1px solid var(--border);}
-    .card-footer-flex .intensity-container {margin-top:0;flex-grow:1;}
-    .win-prob-badge {font-size:.7rem;color:var(--sub);background:#111319;border:1px solid var(--border);padding:5px 8px;border-radius:6px;white-space:nowrap;text-align:center;}
+
+    .left-col{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:74px;}
+    .rank-pill{
+      font-size:.62rem;
+      font-weight:800;
+      padding:1px 5px;
+      border-radius:4px;
+      background:#111319;
+      border:1px solid currentColor;
+      white-space:nowrap;
+      line-height:1.2;
+    }
+    .tv-text{color:var(--gold);font-size:.66rem;font-weight:700;white-space:nowrap;line-height:1.2;}
+
+    .matchup-col{display:flex;flex-direction:column;gap:2px;min-width:0;}
+    .team-score-row{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0;}
+    .team-line{font-size:.88rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .team-line.winner{font-weight:800;color:#fff;}
+    .team-line.loser{color:#64748b;}
+    .team-rec{font-size:.65rem;color:var(--sub);font-weight:400;}
+    .score-val{font-size:.92rem;font-weight:700;line-height:1.2;flex-shrink:0;min-width:22px;text-align:right;}
+    .score-val.winner{font-weight:800;color:#fff;}
+    .score-val.loser{color:#64748b;}
+
+    .right-col{display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right;}
+    .clock-text{color:var(--text);font-size:.68rem;font-weight:700;white-space:nowrap;line-height:1.2;}
+    .watch-btn{color:#fff;text-decoration:none;font-weight:700;font-size:.62rem;background:var(--maroon);border:1px solid #7d2033;padding:1px 6px;border-radius:3px;white-space:nowrap;line-height:1.25;}
   </style>
 </head>
 <body>
@@ -74,10 +91,19 @@
       <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle Menu"><span></span><span></span><span></span></button>
       <div class="header-title">
         <img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/344.png&h=100&w=100" alt="MSU Logo" class="msu-logo">
-        <h1>Bully's CFB Board</h1>
+        <h1 id="page-title">Bully's MBB Board</h1>
       </div>
     </div>
     <div class="header-right">
+      <div class="toggle-group">
+        <button id="mbbToggle" class="sport-toggle active" onclick="setSport('mbb')">Men's</button>
+        <button id="wbbToggle" class="sport-toggle" onclick="setSport('wbb')">Women's</button>
+      </div>
+      <div class="toggle-group">
+        <button id="datePrev" class="date-toggle" onclick="setDayOffset(-1)">Yesterday</button>
+        <button id="dateToday" class="date-toggle active" onclick="setDayOffset(0)">Today</button>
+        <button id="dateNext" class="date-toggle" onclick="setDayOffset(1)">Tomorrow</button>
+      </div>
       <button id="fontToggleBtn" class="dyslexia-toggle" onclick="toggleDyslexiaFont()">Kate Button: OFF</button>
       <span id="update-status" class="status-badge">Loading...</span>
     </div>
@@ -86,6 +112,33 @@
   <div id="games-container"></div>
 
   <script>
+    let currentSport = 'mbb';
+    let dayOffset = 0;
+
+    function getInitialSport() {
+      const day = new Date().getDay();
+      if (day === 0 || day === 1 || day === 4) {
+        return 'wbb';
+      }
+      return 'mbb';
+    }
+
+    function setSport(sport) {
+      currentSport = sport;
+      document.getElementById('mbbToggle').classList.toggle('active', sport === 'mbb');
+      document.getElementById('wbbToggle').classList.toggle('active', sport === 'wbb');
+      document.getElementById('page-title').innerText = sport === 'mbb' ? "Bully's MBB Board" : "Bully's WBB Board";
+      fetchScores();
+    }
+
+    function setDayOffset(offset) {
+      dayOffset = offset;
+      document.getElementById('datePrev').classList.toggle('active', offset === -1);
+      document.getElementById('dateToday').classList.toggle('active', offset === 0);
+      document.getElementById('dateNext').classList.toggle('active', offset === 1);
+      fetchScores();
+    }
+
     function updateToggleButtonState() {
       const btn = document.getElementById('fontToggleBtn');
       if (!btn) return;
@@ -106,78 +159,66 @@
       updateToggleButtonState();
       if (localStorage.getItem('dyslexiaMode') === 'enabled') document.body.classList.add('dyslexia-font');
       if (typeof renderSharedNav === 'function') renderSharedNav();
+      setSport(getInitialSport());
+
+      setInterval(() => {
+        if (dayOffset === 0) fetchScores();
+      }, 30000);
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && dayOffset === 0) {
+          fetchScores();
+        }
+      });
     });
 
-    const isSEC = g => g.rawEvent.competitions[0].competitors.some(c => String(c.team?.conferenceId || c.team?.conference?.id) === '8');
-    const isRanked = g => g.hasRanked;
+    const hasConf23 = e => {
+      const comp = e.competitions?.[0];
+      return (comp?.competitors || []).some(c => {
+        const id = String(c.team?.conferenceId || c.team?.conference?.id || '');
+        return id === '23';
+      });
+    };
 
-    function getHighestRank(g) {
+    function getTopRankNumber(g) {
       let best = 99;
-      g.rawEvent.competitions[0].competitors.forEach(c => {
+      (g.rawEvent?.competitions?.[0]?.competitors || []).forEach(c => {
         const r = c.curatedRank?.current;
-        if (r && r > 0 && r < best) best = r;
+        if (r && r > 0 && r <= 25 && r < best) {
+          best = r;
+        }
       });
-      return best <= 25 ? best : 99;
+      return best;
     }
 
-    function getConfKey(t) {
-      if (!t) return 'other';
-      const id = String(t.conferenceId || t.conference?.id || '');
-      if (id === '8')   return 'sec';
-      if (id === '5')   return 'btn';
-      if (id === '4')   return 'b12';
-      if (id === '1')   return 'acc';
-      if (id === '151') return 'aac';
-      if (id === '12')  return 'cusa';
-      if (id === '15')  return 'mac';
-      if (id === '17')  return 'mwc';
-      if (id === '9')   return 'pac12';
-      if (id === '37')  return 'sbc';
-      if (id === '18')  return 'indep';
-      return 'other';
-    }
-
-    function getGamePriority(g) {
-      if (isSEC(g)) return 1;
-      const rank = getHighestRank(g);
-      if (rank <= 25) return 2 + rank;
-
-      const keys = g.rawEvent.competitions[0].competitors.map(c => getConfKey(c.team));
-      const tiers = ['btn', 'b12', 'acc', 'aac', 'cusa', 'mac', 'mwc', 'pac12', 'sbc'];
-      for (let i = 0; i < tiers.length; i++) {
-        if (keys.includes(tiers[i])) return 30 + i;
-      }
-      return 100;
-    }
-
-    function getGameSortTag(g) {
-      if (isSEC(g)) return 'SEC';
-      const rank = getHighestRank(g);
-      if (rank <= 25) return 'RNK';
-
-      const keys = g.rawEvent.competitions[0].competitors.map(c => getConfKey(c.team));
-      const tiers = ['btn', 'b12', 'acc', 'aac', 'cusa', 'mac', 'mwc', 'pac12', 'sbc'];
-      const tags  = ['BTN', 'B12', 'ACC', 'AAC', 'CUSA', 'MAC', 'MWC', 'PAC12', 'SBC'];
-      for (let i = 0; i < tiers.length; i++) {
-        if (keys.includes(tiers[i])) return tags[i];
-      }
-      return 'OTHR';
-    }
-
-    function sortGamesList(list) {
-      return list.sort((a, b) => {
-        const pA = getGamePriority(a), pB = getGamePriority(b);
-        return pA !== pB ? pA - pB : new Date(a.gDate) - new Date(b.gDate);
-      });
+    function getScoreColor(score, isUpcomingStart) {
+      if (isUpcomingStart) return '#38bdf8';
+      const val = Number(score);
+      if (val >= 9.0) return '#84cc16';
+      if (val >= 6.0) return '#22c55e';
+      if (val >= 2.1) return '#eab308';
+      return '#ef4444';
     }
 
     async function fetchScores() {
       const statusEl = document.getElementById("update-status");
       statusEl.innerText = "Refreshing...";
       try {
-        const res = await fetch("https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&limit=300");
+        const sportPath = currentSport === 'mbb' ? 'mens-college-basketball' : 'womens-college-basketball';
+        const targetDate = new Date();
+        targetDate.setDate(targetDate.getDate() + dayOffset);
+        
+        const year = targetDate.getFullYear();
+        const month = String(targetDate.getMonth() + 1).padStart(2, '0');
+        const day = String(targetDate.getDate()).padStart(2, '0');
+        const dateStr = `${year}${month}${day}`;
+        
+        const res = await fetch(
+          `https://site.api.espn.com/apis/site/v2/sports/basketball/${sportPath}/scoreboard?groups=50&limit=600&dates=${dateStr}`,
+          { cache: "no-store" }
+        );
         const data = await res.json();
-        const live = [], upcoming = [], finals = [], now = new Date();
+        const live = [], upcoming = [], finals = [];
 
         (data.events || []).forEach(e => {
           const comp = e.competitions?.[0]; if (!comp) return;
@@ -186,46 +227,19 @@
           if (!home || !away) return;
 
           const state = e.status?.type?.state;
-          const isSec = isSEC({ rawEvent: e });
+          const isConf23 = hasConf23(e);
           const hRank = home.curatedRank?.current, aRank = away.curatedRank?.current;
           const hasRanked = (hRank && hRank <= 25) || (aRank && aRank <= 25);
-          let bestRank = Math.min(hRank <= 25 ? hRank : 99, aRank <= 25 ? aRank : 99);
 
-          let tv = comp.broadcasts?.[0]?.names?.[0] || "TV TBD";
-          tv = tv.replace(/ACC Network/gi, 'ACCN').replace(/SEC Network/gi, 'SECN');
-
-          let spread = comp.odds?.[0]?.details || comp.odds?.[0]?.summary || '';
-          if (spread === 'null' || spread === 'EVEN') spread = '';
-
-          const getConfAbbr = teamObj => {
-            const ab = teamObj.team?.conference?.abbreviation;
-            if (ab) return ab.toUpperCase();
-            return `ID:${teamObj.team?.conferenceId || teamObj.team?.conference?.id || '?'}`;
-          };
-          const hConf = getConfAbbr(home);
-          const aConf = getConfAbbr(away);
-          const confDisplayTag = hConf === aConf ? hConf : `${aConf}/${hConf}`;
-
-          const sit = comp.situation;
-          let winProb = '';
-          if (sit?.lastPlay?.probability) {
-            const wp = Math.round((sit.lastPlay.probability.homeWinPercentage || 0) * 100);
-            winProb = wp >= 50 ? `${home.team?.abbreviation || 'HOME'} ${wp}%` : `${away.team?.abbreviation || 'AWAY'} ${100 - wp}%`;
-          }
+          if (!isConf23 && !hasRanked) return;
 
           const gDate = new Date(e.date);
-          const monEnd = new Date(gDate);
-          monEnd.setDate(gDate.getDate() + ((1 - gDate.getDay() + 7) % 7));
-          monEnd.setHours(23, 59, 59, 999);
+          if (gDate.toDateString() !== targetDate.toDateString() && state !== 'in') return;
 
-          const getRecord = compObj => {
-            if (!compObj.records) return '';
-            const rec = compObj.records.find(r => r.type === 'total') || compObj.records[0];
-            return rec ? rec.summary : '';
-          };
+          const getRecord = compObj => (compObj.records?.find(r => r.type === 'total') || compObj.records?.[0])?.summary || '';
 
           const gameObj = {
-            id: e.id, homeId: home.id, awayId: away.id,
+            id: e.id,
             homeTeam: home.team?.shortDisplayName || home.team?.name || 'Home',
             awayTeam: away.team?.shortDisplayName || away.team?.name || 'Away',
             homeRecord: getRecord(home), awayRecord: getRecord(away),
@@ -234,117 +248,79 @@
             homeScore: home.score || "0", awayScore: away.score || "0",
             homeWinner: home.winner, awayWinner: away.winner,
             state, statusDetail: e.status?.type?.shortDetail || '', period: e.status?.period || 0,
-            isSec, hasRanked, bestRank, tv, spread, winProb, confDisplayTag,
-            posId: String(sit?.possession || ''), gDate, rawEvent: e
+            isConf23, hasRanked, tv: comp.broadcasts?.[0]?.names?.[0] || "TV TBD", gDate, rawEvent: e
           };
 
           if (state === 'in') {
-            gameObj.priorityScore = calculateLivePriorityScore(gameObj);
+            gameObj.priorityScore = calculateLivePriorityScore(gameObj, currentSport);
             live.push(gameObj);
           } else if (state === 'pre') {
             upcoming.push(gameObj);
-          } else if (state === 'post' && now <= monEnd) {
+          } else if (state === 'post') {
             finals.push(gameObj);
           }
         });
 
-        // Check if any game is currently in 3rd or 4th quarter (period >= 3)
-        const anyLateGameActive = live.some(g => (g.period || 1) >= 3);
+        live.sort((a, b) => b.priorityScore - a.priorityScore || new Date(a.gDate) - new Date(b.gDate));
+        live.forEach((g, idx) => { g.liveRank = idx + 1; });
 
-        live.sort((a, b) => {
-          if (b.priorityScore !== a.priorityScore) {
-            return b.priorityScore - a.priorityScore;
-          }
-          if (!anyLateGameActive) {
-            const marginA = Math.abs(parseInt(a.homeScore || 0) - parseInt(a.awayScore || 0));
-            const marginB = Math.abs(parseInt(b.homeScore || 0) - parseInt(b.awayScore || 0));
-            const isSecA = a.isSec && marginA <= 10;
-            const isSecB = b.isSec && marginB <= 10;
-            if (isSecA && !isSecB) return -1;
-            if (!isSecA && isSecB) return 1;
-          }
-          return new Date(a.gDate) - new Date(b.gDate);
-        });
+        upcoming.sort((a, b) => new Date(a.gDate) - new Date(b.gDate));
 
-        upcoming.sort((a, b) => new Date(a.gDate) - new Date(b.gDate) || (a.isSec ? 1 : 2) - (b.isSec ? 1 : 2));
-        sortGamesList(finals);
+        if (dayOffset === 0 || dayOffset === -1) {
+          finals.sort((a, b) => {
+            const rankA = getTopRankNumber(a);
+            const rankB = getTopRankNumber(b);
+            if (rankA !== rankB) return rankA - rankB;
+            return new Date(a.gDate) - new Date(b.gDate);
+          });
+        } else {
+          finals.sort((a, b) => new Date(a.gDate) - new Date(b.gDate));
+        }
 
-        renderGames(live, upcoming, finals);
-        statusEl.innerText = "Live • 30s";
+        renderFlatBoard(live, upcoming, finals);
+        statusEl.innerText = dayOffset === 0 ? "Live • 30s" : targetDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
       } catch (err) {
         statusEl.innerText = "Error Loading";
       }
     }
 
-    function renderGames(live, upcoming, finals) {
+    function renderFlatBoard(live, upcoming, finals) {
       const container = document.getElementById("games-container");
       container.innerHTML = "";
       if (!live.length && !upcoming.length && !finals.length) {
-        container.innerHTML = "<p>No games found.</p>"; return;
+        container.innerHTML = "<p style='text-align:center; color:var(--sub); margin-top:24px;'>No matching games found.</p>";
+        return;
       }
+
       live.forEach(g => container.appendChild(createCard(g, false)));
 
       if (upcoming.length) {
-        const byDay = {};
-        upcoming.forEach(g => {
-          const day = new Date(g.gDate).toDateString();
-          (byDay[day] = byDay[day] || []).push(g);
-        });
-
-        Object.keys(byDay).forEach(day => {
-          const dayGames = byDay[day];
-          const dHeader = document.createElement("div");
-          dHeader.className = "day-header";
-          dHeader.innerText = new Date(dayGames[0].gDate).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
-          container.appendChild(dHeader);
-
-          if (new Date(dayGames[0].gDate).getDay() === 6) {
-            const sec = dayGames.filter(g => g.isSec);
-            const ranked = dayGames.filter(g => !g.isSec && g.hasRanked);
-            const other = dayGames.filter(g => !g.isSec && !g.hasRanked);
-
-            const appendTier = (label, list) => {
-              if (!list.length) return;
-              const tHeader = document.createElement("div");
-              tHeader.className = "tier-header";
-              tHeader.innerText = label;
-              container.appendChild(tHeader);
-              list.forEach(g => container.appendChild(createCard(g, false)));
-            };
-
-            appendTier("SEC Games - sorted by start time", sec);
-            appendTier("Ranked Matchups - sorted by time", ranked);
-            appendTier("All Other Matchups - sorted by time", other);
-          } else {
-            dayGames.forEach(g => container.appendChild(createCard(g, false)));
-          }
-        });
+        const upHeader = document.createElement("div");
+        upHeader.className = "tier-header";
+        upHeader.innerText = "Upcoming";
+        container.appendChild(upHeader);
+        upcoming.forEach(g => container.appendChild(createCard(g, false)));
       }
 
       if (finals.length) {
-        const fHeader = document.createElement("div");
-        fHeader.className = "tier-header";
-        fHeader.innerText = "Completed Games";
-        container.appendChild(fHeader);
+        const finHeader = document.createElement("div");
+        finHeader.className = "tier-header";
+        finHeader.innerText = "Final";
+        container.appendChild(finHeader);
         finals.forEach(g => container.appendChild(createCard(g, true)));
       }
     }
 
     function createCard(g, isCompleted = false) {
       const card = document.createElement("div");
-      
-      let cardClass = "game-card";
-      if (isCompleted) cardClass += " completed-card";
-      if (g.isSec) cardClass += " sec-game";
+      let cardClass = "game-card" + (isCompleted ? " completed-card" : "");
+      if (g.isConf23) cardClass += " conf23-game";
       else if (g.hasRanked) cardClass += " ranked-game";
 
       if (g.state === 'in') {
-        cardClass += (g.period >= 4 ? " live-4q" : " live");
+        cardClass += ((currentSport === 'mbb' && g.period >= 2) || (currentSport === 'wbb' && g.period >= 3) ? " live-late" : " live");
       }
       card.className = cardClass;
-
-      const isAwayPos = g.posId && g.posId === String(g.awayId);
-      const isHomePos = g.posId && g.posId === String(g.homeId);
 
       let awayClass = '', homeClass = '';
       if (isCompleted) {
@@ -352,44 +328,40 @@
         else if (g.homeWinner) { homeClass = ' winner'; awayClass = ' loser'; }
       }
 
-      const hasIntensity = g.state === 'in' && typeof g.priorityScore === 'number';
-      const hasMeta = g.spread || g.winProb;
+      const sportSlug = currentSport === 'mbb' ? 'mens-college-basketball' : 'womens-college-basketball';
+      let rankBadgeHtml = '';
 
-      let footerHtml = '';
-      if (hasIntensity || hasMeta) {
-        footerHtml = `<div class="card-footer-flex">`;
-        if (hasIntensity) {
-          footerHtml += renderIntensityMeter(g.priorityScore, g);
-        }
-        if (hasMeta) {
-          footerHtml += `<div class="win-prob-badge">${g.winProb ? `<span>${g.winProb}</span>` : (g.spread ? `<span>${g.spread}</span>` : '')}</div>`;
-        }
-        footerHtml += `</div>`;
+      if (g.state === 'in' && typeof g.priorityScore === 'number') {
+        const formattedScore = g.priorityScore.toFixed(1);
+        const color = getScoreColor(formattedScore, g._isUpcomingStart);
+        rankBadgeHtml = `<span class="rank-pill" style="color:${color};">#${g.liveRank} Score ${formattedScore}</span>`;
       }
 
+      const awayScoreText = g.state === 'pre' ? '-' : g.awayScore;
+      const homeScoreText = g.state === 'pre' ? '-' : g.homeScore;
+
       card.innerHTML = `
-        <div class="card-header">
-          <span>${g.statusDetail}</span>
-          <span class="card-header-right">
-            <span class="broadcast">${isCompleted ? `<span class="sort-tag">${getGameSortTag(g)}</span>` : ''}<strong style="color:#84cc16;">📺 ${g.tv}</strong></span>
-            <a href="https://www.espn.com/college-football/game/_/gameId/${g.id}" target="_blank" rel="noopener noreferrer" class="watch-btn">Gamecast</a>
-          </span>
+        <div class="left-col">
+          ${rankBadgeHtml}
+          <span class="tv-text">${g.tv}</span>
         </div>
-        <div class="team-row${awayClass}">
-          <span>${isAwayPos ? '🏈 ' : ''}${g.awayRank}${g.awayTeam} <span style="font-size:0.65rem; color:var(--sub); font-weight:normal;">${g.awayRecord ? `(${g.awayRecord})` : ''}</span></span>
-          <span class="score">${g.state === 'pre' ? '' : g.awayScore}</span>
+        <div class="matchup-col">
+          <div class="team-score-row">
+            <span class="team-line${awayClass}">${g.awayRank}${g.awayTeam} <span class="team-rec">${g.awayRecord ? `(${g.awayRecord})` : ''}</span></span>
+            <span class="score-val${awayClass}">${awayScoreText}</span>
+          </div>
+          <div class="team-score-row">
+            <span class="team-line${homeClass}">${g.homeRank}${g.homeTeam} <span class="team-rec">${g.homeRecord ? `(${g.homeRecord})` : ''}</span></span>
+            <span class="score-val${homeClass}">${homeScoreText}</span>
+          </div>
         </div>
-        <div class="team-row${homeClass}">
-          <span>${isHomePos ? '🏈 ' : ''}${g.homeRank}${g.homeTeam} <span style="font-size:0.65rem; color:var(--sub); font-weight:normal;">${g.homeRecord ? `(${g.homeRecord})` : ''}</span></span>
-          <span class="score">${g.state === 'pre' ? '' : g.homeScore}</span>
+        <div class="right-col">
+          <span class="clock-text">${g.statusDetail}</span>
+          <a href="https://www.espn.com/${sportSlug}/game/_/gameId/${g.id}" target="_blank" rel="noopener noreferrer" class="watch-btn">Gamecast</a>
         </div>
-        ${footerHtml}
       `;
       return card;
     }
-
-    fetchScores();
-    setInterval(fetchScores, 30000);
   </script>
 </body>
 </html>
