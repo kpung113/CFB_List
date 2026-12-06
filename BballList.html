@@ -160,9 +160,16 @@
       if (localStorage.getItem('dyslexiaMode') === 'enabled') document.body.classList.add('dyslexia-font');
       if (typeof renderSharedNav === 'function') renderSharedNav();
       setSport(getInitialSport());
+
       setInterval(() => {
         if (dayOffset === 0) fetchScores();
       }, 30000);
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && dayOffset === 0) {
+          fetchScores();
+        }
+      });
     });
 
     const hasConf23 = e => {
@@ -206,7 +213,10 @@
         const day = String(targetDate.getDate()).padStart(2, '0');
         const dateStr = `${year}${month}${day}`;
         
-        const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/${sportPath}/scoreboard?groups=50&limit=600&dates=${dateStr}`);
+        const res = await fetch(
+          `https://site.api.espn.com/apis/site/v2/sports/basketball/${sportPath}/scoreboard?groups=50&limit=600&dates=${dateStr}`,
+          { cache: "no-store" }
+        );
         const data = await res.json();
         const live = [], upcoming = [], finals = [];
 
