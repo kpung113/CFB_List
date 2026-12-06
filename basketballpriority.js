@@ -1,3 +1,105 @@
+const MAJOR_CONFERENCE_IDS = new Set(['1', '4', '7', '8']); // ACC, Big 12, Big Ten, SEC
+const SEC_CONFERENCE_ID = '8';
+
+function getTeamConferenceId(competitor) {
+  return String(
+    competitor?.conferenceId ||
+    competitor?.team?.conferenceId ||
+    competitor?.team?.conference?.id ||
+    ''
+  );
+}
+
+function getRankedNumber(competitor) {
+  const r = competitor?.curatedRank?.current;
+  return r && r > 0 && r <= 25 ? r : 99;
+}
+
+function extractWinProbability(comp, g) {
+  const rawProb =
+    comp?.situation?.lastPlay?.probability?.homeWinPercentage ??
+    g?.rawEvent?.situation?.lastPlay?.probability?.homeWinPercentage ??
+    null;
+
+  if (rawProb === null || rawProb === undefined || Number.isNaN(Number(rawProb))) {
+    return null;
+  }
+  const num = Number(rawProb);
+  return num > 1 ? num / 100 : Math.min(Math.max(num, 0), 1);
+}
+
+function parseSecondsRemainingInPeriod(statusDetail, periodSeconds) {
+  const detail = String(statusDetail || '').trim();
+  if (!detail) return periodSeconds;
+
+  // End of half/quarter/period or halftime means 0 seconds left in that segment
+  if (/\b(end\s+of|halftime|end\s+q\d|end\s+h\d|eot)\b/i.test(detail)) {
+    return 0;
+  }
+
+  // Standard MM:SS or M:SS (including optional tenths like 0:04.2)
+  const colonMatch = detail.match(/\b(\d+):(\d+(?:\.\d+)?)\b/);
+  if (colonMatch) {
+    const mins = parseInt(colonMatch[1], 10);
+    const secs = parseFloat(colonMatch[2]);
+    return Math.min(periodSeconds, Math.max(0, mins * 60 + secs));
+  }
+
+  // Sub-minute clock like "12.4" or "8s"
+  const secOnlyMatch = detail.match(/\b(\d+(?:\.\d+)?)\s*(?:s|sec)?\b/i);
+  if (secOnlyMatch && !/\b(q\d|h\d|ot|period|half)\b/i.test(detail)) {
+    return Math.min(periodSeconds, Math.max(0, parseFloat(secOnlyMatch[1])));
+  }
+
+  return periodSeconds;
+}
+
+function getEffectivePeriodForEndState(rawPeriod, statusDetail, isWomens) {
+  const detail = String(statusDetail || '').trim();
+  const period = Math.max(1, parseInt(rawPeriod || 1, 10));
+
+  // Guard when ESPN advances period before updating statusDetail from a prior period end
+  if (/\bend\s+of\s+(1st|first|q1|1q)\b/i.test(detail) && period > 1) {
+    return 1;
+  }
+  if ((/\bend\s+of\s+(2nd|second|q2|2q)\b/i.test(detail) || /\bhalftime\b/i.test(detail)) && period > 2) {
+    return 2;
+  }
+  if (isWomens && /\bend\s+of\s+(3rd|third|q3|3q)\b/i.test(detail) && period > 3) {
+    return 3;
+  }
+
+  return period;
+}
+
+function getGameProgress(g, isWomens) {
+  const detail = String(g.statusDetail || '').trim();
+  const period = getEffectivePeriodForEndState(g.period, detail, isWomens);
+  const totalRegulationPeriods = isWomens ? 4 : 2;
+  const periodSeconds = isWomens ? 600 : 1200;
+  const totalRegulationSeconds = totalRegulationPeriods * periodSeconds;
+
+  if (/^final\b/i.test(detail)) {
+    return 1;
+  }
+
+  const clockRemInPeriod = parseSecondsRemainingInPeriod(detail, periodSeconds);
+
+  if (period > totalRegulationPeriods) {
+    const otIndex = period - totalRegulationPeriods;
+    const otSeconds = 300; // 5-minute college overtime
+    const otElapsed = Math.min(otSeconds, Math.max(0, otSeconds - clockRemInPeriod));
+    return 1 + ((otIndex - 1) * otSeconds + otElapsed) / totalRegulationSeconds;
+  }
+
+  const completedPeriods = Math.max(0, period - 1);
+  const elapsedSeconds =
+    completedPeriods * periodSeconds +
+    Math.max(0, periodSeconds - clockRemInPeriod);
+
+  return Math.min(Math.max(elapsedSeconds / totalRegulationSeconds, 0), 1);
+}
+
 function calculateLivePriorityScore(g, currentSport = 'mbb') {
   const comp = g.rawEvent?.competitions?.[0];
   const home = comp?.competitors?.find(c => c.homeAway === 'home');
