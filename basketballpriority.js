@@ -1,131 +1,198 @@
-function calculateLivePriorityScore(g, currentSport) {
-      const comp = g.rawEvent?.competitions?.[0];
-      const home = comp?.competitors?.find(c => c.homeAway === 'home');
-      const away = comp?.competitors?.find(c => c.homeAway === 'away');
-      
-      const isConf23Game = hasConf23(g.rawEvent);
-      const hRank = home?.curatedRank?.current;
-      const aRank = away?.curatedRank?.current;
-      const hRnk = hRank && hRank <= 25 ? hRank : 99;
-      const aRnk = aRank && aRank <= 25 ? aRank : 99;
-      const isRanked = (hRnk <= 25 || aRnk <= 25);
-      const isRankedVsRanked = (hRnk <= 25 && aRnk <= 25);
+const MAJOR_CONFERENCE_IDS = new Set(['1', '4', '7', '8']); // ACC, Big 12, Big Ten, SEC
+const SEC_CONFERENCE_ID = '8';
 
-      const gameDate = comp?.date || g.date;
-      if (gameDate) {
-        const diffMinutes = (new Date(gameDate) - new Date()) / 60000;
-        if (diffMinutes >= 0 && diffMinutes <= 15) {
-          let baseScore = 4.0;
-          if (isRankedVsRanked) baseScore = 8.0;
-          else if (hRnk <= 10 && aRnk <= 10) baseScore = 8.5;
-          else if (isRanked) baseScore = 7.0;
-          else if (isConf23Game) baseScore = 6.0;
-          g._isUpcomingStart = true;
-          return Number(baseScore.toFixed(1));
-        }
-      }
-      g._isUpcomingStart = false;
-
-      const homeScore = parseInt(g.homeScore || 0);
-      const awayScore = parseInt(g.awayScore || 0);
-      const margin = Math.abs(homeScore - awayScore);
-      const p = g.period || 1;
-
-      const isWomens = currentSport === 'wbb';
-      const isSecondHalf = isWomens ? (p >= 3) : (p >= 2);
-      const periodSeconds = isWomens ? 600 : 1200;
-      let rem = periodSeconds;
-      const m = (g.statusDetail || '').match(/(\d+):(\d+)/);
-      if (m) rem = parseInt(m[1]) * 60 + parseInt(m[2]);
-
-      const totalPeriods = isWomens ? 4 : 2;
-      const timeRemainingFactor = Math.max(0, (totalPeriods - Math.min(p, totalPeriods)) * periodSeconds + rem) / (totalPeriods * periodSeconds); 
-
-      const top10TeamLosingBy15 = (hRnk <= 10 && homeScore < awayScore && margin > 15) || (aRnk <= 10 && awayScore < homeScore && margin > 15);
-      const unrankedLeadingRanked = (hRnk > 25 && aRnk <= 25 && homeScore > awayScore) || (aRnk > 25 && hRnk <= 25 && awayScore > homeScore);
-      const rankedTeamLosing = (hRnk <= 25 && homeScore < awayScore) || (aRnk <= 25 && awayScore < homeScore);
-
-      if (isRankedVsRanked && margin < 10 && !top10TeamLosingBy15) {
-        let score = 7.5 + ((10 - margin) * 0.1) + ((1 - timeRemainingFactor) * 1.3);
-        return Math.min(Math.max(Number(score.toFixed(1)), 6.0), 8.9);
-      }
-
-      if (margin > 15 && !top10TeamLosingBy15) {
-        if (margin > 30) return 0.0;
-        return Number(Math.max(0.0, 2.0 - ((margin - 16) / 14) * 2.0).toFixed(1));
-      }
-
-      const urgencyBonus = (1 - timeRemainingFactor) * 1.5;
-
-      const isLateGame = isWomens ? (p >= 4) : (p >= 2);
-      if (isLateGame && (top10TeamLosingBy15 || (margin < 10 && rankedTeamLosing))) {
-        let score9 = 9.0 + (urgencyBonus * 0.2) + ((10 - margin) * 0.02);
-        return Math.min(Number(score9.toFixed(1)), 9.4);
-      }
-
-      if ((!isSecondHalf && unrankedLeadingRanked) || (isSecondHalf && margin < 10) || (isSecondHalf && unrankedLeadingRanked && margin <= 15)) {
-        let base = (!isSecondHalf && unrankedLeadingRanked) ? 6.5 : 7.2;
-        return Math.min(Math.max(Number((base + urgencyBonus + ((15 - margin) * 0.05)).toFixed(1)), 6.0), 8.9);
-      }
-
-      if ((!isSecondHalf && (hRnk <= 25 || aRnk <= 25 || (hRnk > 25 && aRnk > 25))) || (isSecondHalf && margin >= 10 && margin <= 15 && !unrankedLeadingRanked)) {
-        let base = !isSecondHalf ? 4.0 : 4.5;
-        return Math.min(Math.max(Number((base + (urgencyBonus * 0.5)).toFixed(1)), 3.0), 5.9);
-      }
-
-      return Number((3.5 + urgencyBonus).toFixed(1));
+function getTeamConferenceId(competitor) {
+  return String(
+    competitor?.conferenceId ||
+    competitor?.team?.conferenceId ||
+    competitor?.team?.conference?.id ||
+    ''
+  );
 }
 
-function renderIntensityMeter(scoreInput, g) {
-      const displayScore = Math.min(Math.max(Number(scoreInput), 0), 10).toFixed(1);
-      let label = 'Snoozefest', color = '#ef4444', angle = -40;
-
-      if (g && g._isUpcomingStart) {
-        label = 'Upcoming Start'; color = '#38bdf8'; angle = 0;
-      } else if (displayScore >= 9.0) {
-        label = 'TURN TV ON NOW!'; color = '#84cc16'; angle = 55;
-      } else if (displayScore >= 6.0) {
-        label = 'Great Game'; color = '#22c55e'; angle = 25;
-      } else if (displayScore >= 3.0) {
-        label = 'Watchable'; color = '#eab308'; angle = 0;
-      }
-
-      return `
-        <div class="intensity-container">
-          <div class="gauge-wrapper">
-            <svg class="gauge-svg" viewBox="0 0 100 55">
-              <path d="M 10 50 A 40 40 0 0 1 33.4 18.2" fill="none" stroke="#ef4444" stroke-width="12"/>
-              <path d="M 33.4 18.2 A 40 40 0 0 1 66.6 18.2" fill="none" stroke="#eab308" stroke-width="12"/>
-              <path d="M 66.6 18.2 A 40 40 0 0 1 90 50" fill="none" stroke="#22c55e" stroke-width="12"/>
-              <circle cx="50" cy="50" r="5" fill="#f8fafc"/>
-              <g transform="rotate(${angle}, 50, 50)"><polygon points="47,50 53,50 50,14" fill="#f8fafc"/></g>
-            </svg>
-          </div>
-          <div class="intensity-text-group">
-            <span class="intensity-label" style="color:${color};">${label}</span>
-            <span class="intensity-score">Intensity Score: ${displayScore}</span>
-          </div>
-        </div>`;
+function getRankedNumber(competitor) {
+  const r = competitor?.curatedRank?.current;
+  return r && r > 0 && r <= 25 ? r : 99;
 }
 
-function renderGames(live, upcoming, finals, currentSport, createCardFunc) {
-      const container = document.getElementById("games-container");
-      container.innerHTML = "";
-      if (!live.length && !upcoming.length && !finals.length) {
-        container.innerHTML = "<p style='text-align:center; color:var(--sub); margin-top:40px;'>No matching games found for today.</p>";
-        return;
-      }
+function extractWinProbability(comp, g) {
+  const rawProb =
+    comp?.situation?.lastPlay?.probability?.homeWinPercentage ??
+    g?.rawEvent?.situation?.lastPlay?.probability?.homeWinPercentage ??
+    null;
 
-      const appendSection = (title, list, isCompleted) => {
-        if (!list.length) return;
-        const header = document.createElement("div");
-        header.className = "tier-header";
-        header.innerText = title;
-        container.appendChild(header);
-        list.forEach(g => container.appendChild(createCardFunc(g, isCompleted, currentSport)));
-      };
+  if (rawProb === null || rawProb === undefined || Number.isNaN(Number(rawProb))) {
+    return null;
+  }
+  const num = Number(rawProb);
+  return num > 1 ? num / 100 : Math.min(Math.max(num, 0), 1);
+}
 
-      appendSection("Live Games", live, false);
-      appendSection("Upcoming Today", upcoming, false);
-      appendSection("Completed Games", finals, true);
+function parseSecondsRemainingInPeriod(statusDetail, periodSeconds) {
+  const detail = String(statusDetail || '').trim();
+  if (!detail) return periodSeconds;
+
+  // End of half/quarter/period or halftime means 0 seconds left in that segment
+  if (/\b(end\s+of|halftime|end\s+q\d|end\s+h\d|eot)\b/i.test(detail)) {
+    return 0;
+  }
+
+  // Standard MM:SS or M:SS (including optional tenths like 0:04.2)
+  const colonMatch = detail.match(/\b(\d+):(\d+(?:\.\d+)?)\b/);
+  if (colonMatch) {
+    const mins = parseInt(colonMatch[1], 10);
+    const secs = parseFloat(colonMatch[2]);
+    return Math.min(periodSeconds, Math.max(0, mins * 60 + secs));
+  }
+
+  // Sub-minute clock like "12.4" or "8s"
+  const secOnlyMatch = detail.match(/\b(\d+(?:\.\d+)?)\s*(?:s|sec)?\b/i);
+  if (secOnlyMatch && !/\b(q\d|h\d|ot|period|half)\b/i.test(detail)) {
+    return Math.min(periodSeconds, Math.max(0, parseFloat(secOnlyMatch[1])));
+  }
+
+  return periodSeconds;
+}
+
+function getEffectivePeriodForEndState(rawPeriod, statusDetail, isWomens) {
+  const detail = String(statusDetail || '').trim();
+  const period = Math.max(1, parseInt(rawPeriod || 1, 10));
+
+  // Guard when ESPN advances period before updating statusDetail from a prior period end
+  if (/\bend\s+of\s+(1st|first|q1|1q)\b/i.test(detail) && period > 1) {
+    return 1;
+  }
+  if ((/\bend\s+of\s+(2nd|second|q2|2q)\b/i.test(detail) || /\bhalftime\b/i.test(detail)) && period > 2) {
+    return 2;
+  }
+  if (isWomens && /\bend\s+of\s+(3rd|third|q3|3q)\b/i.test(detail) && period > 3) {
+    return 3;
+  }
+
+  return period;
+}
+
+function getGameProgress(g, isWomens) {
+  const detail = String(g.statusDetail || '').trim();
+  const period = getEffectivePeriodForEndState(g.period, detail, isWomens);
+  const totalRegulationPeriods = isWomens ? 4 : 2;
+  const periodSeconds = isWomens ? 600 : 1200;
+  const totalRegulationSeconds = totalRegulationPeriods * periodSeconds;
+
+  if (/^final\b/i.test(detail)) {
+    return 1;
+  }
+
+  const clockRemInPeriod = parseSecondsRemainingInPeriod(detail, periodSeconds);
+
+  if (period > totalRegulationPeriods) {
+    const otIndex = period - totalRegulationPeriods;
+    const otSeconds = 300; // 5-minute college overtime
+    const otElapsed = Math.min(otSeconds, Math.max(0, otSeconds - clockRemInPeriod));
+    return 1 + ((otIndex - 1) * otSeconds + otElapsed) / totalRegulationSeconds;
+  }
+
+  const completedPeriods = Math.max(0, period - 1);
+  const elapsedSeconds =
+    completedPeriods * periodSeconds +
+    Math.max(0, periodSeconds - clockRemInPeriod);
+
+  return Math.min(Math.max(elapsedSeconds / totalRegulationSeconds, 0), 1);
+}
+
+function calculateLivePriorityScore(g, currentSport = 'mbb') {
+  const comp = g.rawEvent?.competitions?.[0];
+  const home = comp?.competitors?.find(c => c.homeAway === 'home');
+  const away = comp?.competitors?.find(c => c.homeAway === 'away');
+
+  const hRnk = getRankedNumber(home);
+  const aRnk = getRankedNumber(away);
+  const homeConf = getTeamConferenceId(home);
+  const awayConf = getTeamConferenceId(away);
+
+  const hasSec = homeConf === SEC_CONFERENCE_ID || awayConf === SEC_CONFERENCE_ID;
+  const homeMajor = MAJOR_CONFERENCE_IDS.has(homeConf);
+  const awayMajor = MAJOR_CONFERENCE_IDS.has(awayConf);
+
+  // 1. Matchup prestige baseline
+  let basePrestige = 4.0;
+  if (hRnk <= 10 && aRnk <= 10) {
+    basePrestige = 7.0;
+  } else if ((hRnk <= 10 && aRnk <= 25) || (aRnk <= 10 && hRnk <= 25)) {
+    basePrestige = 6.5;
+  } else if (hRnk <= 25 && aRnk <= 25) {
+    basePrestige = 6.0;
+  } else if (
+    (hRnk <= 25 && awayMajor) ||
+    (aRnk <= 25 && homeMajor)
+  ) {
+    basePrestige = 5.0;
+  }
+
+  const prestige = Math.min(10.0, basePrestige + (hasSec ? 0.2 : 0));
+
+  // Pre-tip / starting window (0–15 mins before scheduled start)
+  const gameDate = comp?.date || g.date;
+  if (gameDate) {
+    const diffMinutes = (new Date(gameDate) - new Date()) / 60000;
+    if (diffMinutes >= 0 && diffMinutes <= 15) {
+      g._isUpcomingStart = true;
+      return Number(prestige.toFixed(1));
+    }
+  }
+  g._isUpcomingStart = false;
+
+  const homeScore = parseInt(g.homeScore || 0, 10);
+  const awayScore = parseInt(g.awayScore || 0, 10);
+  const margin = Math.abs(homeScore - awayScore);
+  const isWomens = currentSport === 'wbb';
+  const period = getEffectivePeriodForEndState(g.period, g.statusDetail, isWomens);
+  const isFirstHalf = isWomens ? period <= 2 : period === 1;
+
+  // Top 10 involved in a >15-point first-half margin -> immediate 9.0–10.0 surge
+  const top10FirstHalfSurge =
+    isFirstHalf &&
+    margin > 15 &&
+    (hRnk <= 10 || aRnk <= 10);
+
+  if (top10FirstHalfSurge) {
+    const extra = Math.min(1.0, Math.max(0, (margin - 15) * 0.08));
+    return Number(Math.min(10.0, 9.0 + extra).toFixed(1));
+  }
+
+  // Blowout decay for margins > 15
+  if (margin > 15) {
+    if (margin > 25) return 0.0;
+    const ratio = (margin - 15) / 10; // 0 at 15pt, 1 at 25pt
+    return Number(Math.max(0.0, 2.0 * (1 - ratio)).toFixed(1));
+  }
+
+  // 2. Blend prestige with margin + time remaining + win probability as game progresses
+  const progress = getGameProgress(g, isWomens);
+  const wp = extractWinProbability(comp, g);
+
+  const marginCloseness = Math.max(0, 1 - margin / 15);
+  const wpCloseness = wp !== null
+    ? Math.max(0, 1 - Math.abs(wp - 0.5) * 2)
+    : marginCloseness;
+
+  // Combine win-probability tension and score-margin tension
+  const tension = wp !== null
+    ? (wpCloseness * 0.6) + (marginCloseness * 0.4)
+    : marginCloseness;
+
+  // Late-game urgency ramps up as progress approaches 1.0 (or enters OT > 1.0)
+  const lateFactor = Math.min(1.25, Math.pow(Math.min(progress, 1.15), 1.4));
+
+  // In-game excitement score (0–10): close games + late clock + high tension push higher
+  const excitement = Math.min(
+    10.0,
+    2.5 + (tension * 5.2) + (lateFactor * tension * 2.3)
+  );
+
+  // Weight shifts from prestige early (~85% at start) to excitement late (~80% late)
+  const excitementWeight = Math.min(0.85, 0.15 + progress * 0.7);
+  const blended = (prestige * (1 - excitementWeight)) + (excitement * excitementWeight);
+
+  return Number(Math.min(Math.max(blended, 0.0), 10.0).toFixed(1));
 }
