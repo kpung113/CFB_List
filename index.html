@@ -114,6 +114,7 @@
   <script>
     let currentSport = 'mbb';
     let dayOffset = 0;
+    let lastFetchAt = 0;
 
     function getInitialSport() {
       const day = new Date().getDay();
@@ -128,7 +129,7 @@
       document.getElementById('mbbToggle').classList.toggle('active', sport === 'mbb');
       document.getElementById('wbbToggle').classList.toggle('active', sport === 'wbb');
       document.getElementById('page-title').innerText = sport === 'mbb' ? "Bully's MBB Board" : "Bully's WBB Board";
-      fetchScores();
+      fetchScores({ force: true });
     }
 
     function setDayOffset(offset) {
@@ -136,7 +137,7 @@
       document.getElementById('datePrev').classList.toggle('active', offset === -1);
       document.getElementById('dateToday').classList.toggle('active', offset === 0);
       document.getElementById('dateNext').classList.toggle('active', offset === 1);
-      fetchScores();
+      fetchScores({ force: true });
     }
 
     function updateToggleButtonState() {
@@ -155,21 +156,42 @@
       updateToggleButtonState();
     }
 
+    function refreshOnResume() {
+      if (dayOffset === 0) {
+        fetchScores({ force: true });
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       updateToggleButtonState();
       if (localStorage.getItem('dyslexiaMode') === 'enabled') document.body.classList.add('dyslexia-font');
       if (typeof renderSharedNav === 'function') renderSharedNav();
-      setSport(getInitialSport());
+
+      currentSport = getInitialSport();
+      document.getElementById('mbbToggle').classList.toggle('active', currentSport === 'mbb');
+      document.getElementById('wbbToggle').classList.toggle('active', currentSport === 'wbb');
+      document.getElementById('page-title').innerText = currentSport === 'mbb' ? "Bully's MBB Board" : "Bully's WBB Board";
+      fetchScores({ force: true });
 
       setInterval(() => {
-        if (dayOffset === 0) fetchScores();
+        if (dayOffset === 0 && document.visibilityState === 'visible') {
+          fetchScores();
+        }
       }, 30000);
 
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && dayOffset === 0) {
-          fetchScores();
+        if (document.visibilityState === 'visible') {
+          refreshOnResume();
         }
       });
+
+      window.addEventListener('pageshow', (event) => {
+        if (event.persisted) {
+          refreshOnResume();
+        }
+      });
+
+      window.addEventListener('focus', refreshOnResume);
     });
 
     const hasConf23 = e => {
@@ -200,7 +222,11 @@
       return '#ef4444';
     }
 
-    async function fetchScores() {
+    async function fetchScores({ force = false } = {}) {
+      const now = Date.now();
+      if (!force && now - lastFetchAt < 5000) return;
+      lastFetchAt = now;
+
       const statusEl = document.getElementById("update-status");
       statusEl.innerText = "Refreshing...";
       try {
@@ -214,7 +240,7 @@
         const dateStr = `${year}${month}${day}`;
         
         const res = await fetch(
-          `https://site.api.espn.com/apis/site/v2/sports/basketball/${sportPath}/scoreboard?groups=50&limit=600&dates=${dateStr}`,
+          `https://site.api.espn.com/apis/site/v2/sports/basketball/${sportPath}/scoreboard?groups=50&limit=600&dates=${dateStr}&_t=${Date.now()}`,
           { cache: "no-store" }
         );
         const data = await res.json();
