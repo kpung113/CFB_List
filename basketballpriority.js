@@ -161,6 +161,18 @@ function calculateLivePriorityScore(g, currentSport = 'mbb') {
     return Number(Math.min(10.0, 9.0 + extra).toFixed(1));
   }
 
+  // Ranked team outside Top 10 (11–25) trailing by >15 in the 1st half -> minimum 8.0
+  const rankedOutsideTop10TrailingFirstHalf =
+    isFirstHalf &&
+    margin > 15 &&
+    ((hRnk > 10 && hRnk <= 25 && homeScore < awayScore) ||
+     (aRnk > 10 && aRnk <= 25 && awayScore < homeScore));
+
+  if (rankedOutsideTop10TrailingFirstHalf) {
+    const extra = Math.min(1.0, Math.max(0, (margin - 15) * 0.05));
+    return Number(Math.max(8.0, Math.min(9.0, 8.0 + extra)).toFixed(1));
+  }
+
   // Blowout decay for margins > 15
   if (margin > 15) {
     if (margin > 25) return 0.0;
