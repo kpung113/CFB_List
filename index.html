@@ -18,15 +18,6 @@
     body.dyslexia-font,body.dyslexia-font *{font-family:"Comic Sans MS",Verdana,sans-serif!important;letter-spacing:.05em!important;word-spacing:.1em!important;}
     .dyslexia-toggle,.sport-toggle,.date-toggle{background:#181920;border:1px solid var(--border);color:#38bdf8;font-size:.7rem;font-weight:700;padding:4px 8px;border-radius:6px;cursor:pointer;}
     .sport-toggle.active,.date-toggle.active{background:#38bdf8;color:#0b0c10;border-color:#38bdf8;}
-    .nav-overlay{position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.6);z-index:99;opacity:0;visibility:hidden;pointer-events:none;transition:0.2s;}
-    .nav-overlay.open{opacity:1;visibility:visible;pointer-events:auto;}
-    .nav-drawer{position:fixed;top:0;left:-260px;width:260px;height:100vh;background:#181920;border-right:1px solid var(--border);z-index:100;display:flex;flex-direction:column;transition:0.3s;box-shadow:4px 0 15px rgba(0,0,0,.4);}
-    .nav-drawer.open{left:0;}
-    .drawer-header{padding:14px 16px;font-weight:800;font-size:.9rem;text-transform:uppercase;color:#38bdf8;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
-    .drawer-close{background:none;border:none;color:var(--sub);font-size:1.3rem;cursor:pointer;}
-    .drawer-links{list-style:none;padding:8px 0;margin:0;display:flex;flex-direction:column;}
-    .drawer-links a{padding:12px 18px;color:var(--text);text-decoration:none;font-size:.85rem;font-weight:700;display:block;border-left:3px solid transparent;}
-    .drawer-links a:hover,.drawer-links a.active{background:#222530;border-left-color:#38bdf8;color:#38bdf8;}
     header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--maroon);}
     .header-left,.header-right,.header-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
     .header-left{gap:10px;}
@@ -38,20 +29,7 @@
     .toggle-group{display:flex;gap:4px;}
     .group-header{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:#38bdf8;margin:14px 0 6px 2px;padding-bottom:3px;border-bottom:2px solid #272935;}
     .tier-header{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gold);margin:8px 0 4px 2px;padding-bottom:2px;border-bottom:1px solid #222530;}
-
-    /* 3-Column Realigned Card: [Priority/Score + TV] | [Rank/Team/Record + Score] | [Clock + Gamecast] */
-    .game-card{
-      display:grid;
-      grid-template-columns: auto 1fr auto;
-      align-items:center;
-      gap:10px;
-      background:var(--card);
-      border:1px solid var(--border);
-      border-radius:8px;
-      padding:6px 10px;
-      margin-bottom:5px;
-      border-left:4px solid var(--border);
-    }
+    .game-card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 10px;margin-bottom:5px;border-left:4px solid var(--border);}
     .game-card.live-late{border-left-color:var(--red);background:linear-gradient(135deg,#181920 0%,#221518 100%);}
     .game-card.live{border-left-color:var(--maroon);background:linear-gradient(135deg,#181920 0%,#1f1418 100%);}
     .game-card.conf23-game{border-left-color:#f59e0b;}
@@ -59,42 +37,18 @@
     .game-card.completed-card{opacity:.85;background:#172033;}
     .game-card.upset-card{border-left-color:#f97316;}
     .game-card.completed-card.upset-card{opacity:1;background:linear-gradient(135deg,#172033 0%,#291915 100%);}
-
     .left-col{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:74px;}
-    .rank-pill{
-      font-size:.62rem;
-      font-weight:800;
-      padding:1px 5px;
-      border-radius:4px;
-      background:#111319;
-      border:1px solid currentColor;
-      white-space:nowrap;
-      line-height:1.2;
-    }
-    .upset-pill{
-      font-size:.6rem;
-      font-weight:800;
-      padding:1px 5px;
-      border-radius:4px;
-      background:rgba(249,115,22,0.16);
-      color:#fb923c;
-      border:1px solid #f97316;
-      white-space:nowrap;
-      line-height:1.2;
-      letter-spacing:.3px;
-    }
+    .rank-pill,.upset-pill{font-size:.62rem;font-weight:800;padding:1px 5px;border-radius:4px;white-space:nowrap;line-height:1.2;}
+    .rank-pill{background:#111319;border:1px solid currentColor;}
+    .upset-pill{font-size:.6rem;background:rgba(249,115,22,0.16);color:#fb923c;border:1px solid #f97316;letter-spacing:.3px;}
     .tv-text{color:var(--gold);font-size:.66rem;font-weight:700;white-space:nowrap;line-height:1.2;}
-
     .matchup-col{display:flex;flex-direction:column;gap:2px;min-width:0;}
     .team-score-row{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0;}
     .team-line{font-size:.88rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-    .team-line.winner{font-weight:800;color:#fff;}
-    .team-line.loser{color:#64748b;}
     .team-rec{font-size:.65rem;color:var(--sub);font-weight:400;}
     .score-val{font-size:.92rem;font-weight:700;line-height:1.2;flex-shrink:0;min-width:22px;text-align:right;}
-    .score-val.winner{font-weight:800;color:#fff;}
-    .score-val.loser{color:#64748b;}
-
+    .winner{font-weight:800!important;color:#fff!important;}
+    .loser{color:#64748b!important;}
     .right-col{display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right;}
     .clock-text{color:var(--text);font-size:.68rem;font-weight:700;white-space:nowrap;line-height:1.2;}
     .watch-btn{color:#fff;text-decoration:none;font-weight:700;font-size:.62rem;background:var(--maroon);border:1px solid #7d2033;padding:1px 6px;border-radius:3px;white-space:nowrap;line-height:1.25;}
@@ -111,7 +65,7 @@
     </div>
     <div class="header-right">
       <div class="toggle-group">
-        <button id="mbbToggle" class="sport-toggle active" onclick="setSport('mbb')">Men's</button>
+        <button id="mbbToggle" class="sport-toggle" onclick="setSport('mbb')">Men's</button>
         <button id="wbbToggle" class="sport-toggle" onclick="setSport('wbb')">Women's</button>
       </div>
       <div class="toggle-group">
@@ -123,364 +77,235 @@
       <span id="update-status" class="status-badge">Loading...</span>
     </div>
   </header>
-  
   <div id="games-container"></div>
 
   <script>
-    let currentSport = 'mbb';
-    let dayOffset = 0;
-    let lastFetchAt = 0;
+    let currentSport = [0, 1, 4].includes(new Date().getDay()) ? 'wbb' : 'mbb';
+    let dayOffset = 0, lastFetchAt = 0;
+    const sportSlug = () => currentSport === 'mbb' ? 'mens-college-basketball' : 'womens-college-basketball';
+    const cleanRank = r => (r && r > 0 && r <= 25) ? r : 99;
+    const hasConf23 = e => (e.competitions?.[0]?.competitors || []).some(c => String(c.team?.conferenceId || c.team?.conference?.id || '') === '23');
 
-    function getInitialSport() {
-      const day = new Date().getDay();
-      if (day === 0 || day === 1 || day === 4) {
-        return 'wbb';
-      }
-      return 'mbb';
+    function syncControls() {
+      document.getElementById('mbbToggle').classList.toggle('active', currentSport === 'mbb');
+      document.getElementById('wbbToggle').classList.toggle('active', currentSport === 'wbb');
+      document.getElementById('page-title').innerText = `Bully's ${currentSport.toUpperCase()} Board`;
+      document.getElementById('datePrev').classList.toggle('active', dayOffset === -1);
+      document.getElementById('dateToday').classList.toggle('active', dayOffset === 0);
+      document.getElementById('dateNext').classList.toggle('active', dayOffset === 1);
     }
 
-    function setSport(sport) {
-      currentSport = sport;
-      document.getElementById('mbbToggle').classList.toggle('active', sport === 'mbb');
-      document.getElementById('wbbToggle').classList.toggle('active', sport === 'wbb');
-      document.getElementById('page-title').innerText = sport === 'mbb' ? "Bully's MBB Board" : "Bully's WBB Board";
-      fetchScores({ force: true });
-    }
+    function setSport(sport) { currentSport = sport; syncControls(); fetchScores({ force: true }); }
+    function setDayOffset(offset) { dayOffset = offset; syncControls(); fetchScores({ force: true }); }
 
-    function setDayOffset(offset) {
-      dayOffset = offset;
-      document.getElementById('datePrev').classList.toggle('active', offset === -1);
-      document.getElementById('dateToday').classList.toggle('active', offset === 0);
-      document.getElementById('dateNext').classList.toggle('active', offset === 1);
-      fetchScores({ force: true });
-    }
-
-    function updateToggleButtonState() {
+    function syncDyslexiaUI() {
+      const on = localStorage.getItem('dyslexiaMode') === 'enabled';
+      document.body.classList.toggle('dyslexia-font', on);
+      document.documentElement.classList.toggle('dyslexia-font', on);
       const btn = document.getElementById('fontToggleBtn');
-      if (!btn) return;
-      const active = localStorage.getItem('dyslexiaMode') === 'enabled';
-      btn.innerText = active ? 'Kate Button: ON' : 'Kate Button: OFF';
-      btn.style.borderColor = active ? '#38bdf8' : '#334155';
+      if (btn) { btn.innerText = `Kate Button: ${on ? 'ON' : 'OFF'}`; btn.style.borderColor = on ? '#38bdf8' : '#334155'; }
     }
 
     function toggleDyslexiaFont() {
-      const active = localStorage.getItem('dyslexiaMode') === 'enabled';
-      localStorage.setItem('dyslexiaMode', active ? 'disabled' : 'enabled');
-      document.body.classList.toggle('dyslexia-font', !active);
-      document.documentElement.classList.toggle('dyslexia-font', !active);
-      updateToggleButtonState();
-    }
-
-    function refreshOnResume() {
-      if (dayOffset === 0) {
-        fetchScores({ force: true });
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      updateToggleButtonState();
-      if (localStorage.getItem('dyslexiaMode') === 'enabled') document.body.classList.add('dyslexia-font');
-      if (typeof renderSharedNav === 'function') renderSharedNav();
-
-      currentSport = getInitialSport();
-      document.getElementById('mbbToggle').classList.toggle('active', currentSport === 'mbb');
-      document.getElementById('wbbToggle').classList.toggle('active', currentSport === 'wbb');
-      document.getElementById('page-title').innerText = currentSport === 'mbb' ? "Bully's MBB Board" : "Bully's WBB Board";
-      fetchScores({ force: true });
-
-      setInterval(() => {
-        if (dayOffset === 0 && document.visibilityState === 'visible') {
-          fetchScores();
-        }
-      }, 30000);
-
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') {
-          refreshOnResume();
-        }
-      });
-
-      window.addEventListener('pageshow', (event) => {
-        if (event.persisted) {
-          refreshOnResume();
-        }
-      });
-
-      window.addEventListener('focus', refreshOnResume);
-    });
-
-    const hasConf23 = e => {
-      const comp = e.competitions?.[0];
-      return (comp?.competitors || []).some(c => {
-        const id = String(c.team?.conferenceId || c.team?.conference?.id || '');
-        return id === '23';
-      });
-    };
-
-    function getCleanRank(rankVal) {
-      return rankVal && rankVal > 0 && rankVal <= 25 ? rankVal : 99;
+      localStorage.setItem('dyslexiaMode', localStorage.getItem('dyslexiaMode') === 'enabled' ? 'disabled' : 'enabled');
+      syncDyslexiaUI();
     }
 
     function evaluateUpset(home, away, hRankRaw, aRankRaw, state) {
-      const hRank = getCleanRank(hRankRaw);
-      const aRank = getCleanRank(aRankRaw);
-
-      let hAhead = false;
-      let aAhead = false;
-
-      if (state === 'post') {
-        hAhead = Boolean(home.winner);
-        aAhead = Boolean(away.winner);
-      } else if (state === 'in') {
-        const hScore = parseInt(home.score || 0, 10);
-        const aScore = parseInt(away.score || 0, 10);
-        hAhead = hScore > aScore;
-        aAhead = aScore > hScore;
-      }
-
-      const upsetAgainstRanks = [];
-      if (hAhead && aRank <= 25 && hRank > aRank) {
-        upsetAgainstRanks.push(aRank);
-      }
-      if (aAhead && hRank <= 25 && aRank > hRank) {
-        upsetAgainstRanks.push(hRank);
-      }
-
-      if (!upsetAgainstRanks.length) {
-        return { isUpset: false, upsetDefeatedRank: 99 };
-      }
-
-      return {
-        isUpset: true,
-        upsetDefeatedRank: Math.min(...upsetAgainstRanks)
-      };
+      const hRank = cleanRank(hRankRaw), aRank = cleanRank(aRankRaw);
+      const hAhead = state === 'post' ? Boolean(home.winner) : state === 'in' && Number(home.score || 0) > Number(away.score || 0);
+      const aAhead = state === 'post' ? Boolean(away.winner) : state === 'in' && Number(away.score || 0) > Number(home.score || 0);
+      const against = [];
+      if (hAhead && aRank <= 25 && hRank > aRank) against.push(aRank);
+      if (aAhead && hRank <= 25 && aRank > hRank) against.push(hRank);
+      return against.length ? { isUpset: true, upsetDefeatedRank: Math.min(...against) } : { isUpset: false, upsetDefeatedRank: 99 };
     }
 
     function getTopRankNumber(g) {
-      let best = 99;
-      (g.rawEvent?.competitions?.[0]?.competitors || []).forEach(c => {
-        const r = c.curatedRank?.current;
-        if (r && r > 0 && r <= 25 && r < best) {
-          best = r;
-        }
-      });
-      return best;
+      return (g.rawEvent?.competitions?.[0]?.competitors || []).reduce((best, c) => {
+        const r = cleanRank(c.curatedRank?.current);
+        return r < best ? r : best;
+      }, 99);
     }
 
     function getScoreColor(score, isUpcomingStart) {
       if (isUpcomingStart) return '#38bdf8';
-      const val = Number(score);
-      if (val >= 9.0) return '#84cc16';
-      if (val >= 6.0) return '#22c55e';
-      if (val >= 2.1) return '#eab308';
-      return '#ef4444';
+      const v = Number(score);
+      return v >= 9 ? '#84cc16' : v >= 6 ? '#22c55e' : v >= 2.1 ? '#eab308' : '#ef4444';
     }
 
-        function sortBucket(bucket, startRank = 1) {
-      bucket.live.sort((a, b) => b.priorityScore - a.priorityScore || new Date(a.gDate) - new Date(b.gDate));
-      bucket.live.forEach((g, idx) => { g.liveRank = startRank + idx; });
-
-      bucket.upcoming.sort((a, b) => new Date(a.gDate) - new Date(b.gDate));
-
+    function sortBucket(bucket, startRank = 1) {
+      bucket.live.sort((a, b) => b.priorityScore - a.priorityScore || a.gDate - b.gDate);
+      bucket.live.forEach((g, i) => { g.liveRank = startRank + i; });
+      bucket.upcoming.sort((a, b) => a.gDate - b.gDate);
       bucket.finals.sort((a, b) => {
         if (a.isUpset !== b.isUpset) return a.isUpset ? -1 : 1;
-        if (a.isUpset && b.isUpset && a.upsetDefeatedRank !== b.upsetDefeatedRank) {
-          return a.upsetDefeatedRank - b.upsetDefeatedRank;
-        }
+        if (a.isUpset && b.isUpset && a.upsetDefeatedRank !== b.upsetDefeatedRank) return a.upsetDefeatedRank - b.upsetDefeatedRank;
         if (dayOffset === 0 || dayOffset === -1) {
-          const rankA = getTopRankNumber(a);
-          const rankB = getTopRankNumber(b);
-          if (rankA !== rankB) return rankA - rankB;
+          const d = getTopRankNumber(a) - getTopRankNumber(b);
+          if (d !== 0) return d;
         }
-        return new Date(a.gDate) - new Date(b.gDate);
+        return a.gDate - b.gDate;
       });
-        }
-    
+    }
+
+    function buildGameObj(e, comp, home, away, targetDate) {
+      const state = e.status?.type?.state;
+      const gDate = new Date(e.date);
+      if (gDate.toDateString() !== targetDate.toDateString() && state !== 'in') return null;
+
+      const hRank = home.curatedRank?.current, aRank = away.curatedRank?.current;
+      const isConf23 = hasConf23(e);
+      const hasRanked = cleanRank(hRank) <= 25 || cleanRank(aRank) <= 25;
+      const rec = c => (c.records?.find(r => r.type === 'total') || c.records?.[0])?.summary || '';
+      const rankTag = r => cleanRank(r) <= 25 ? `<span style="color:#84cc16;font-weight:bold;">#${r}</span> ` : '';
+      const upset = (state === 'post' || state === 'in') ? evaluateUpset(home, away, hRank, aRank, state) : { isUpset: false, upsetDefeatedRank: 99 };
+
+      return {
+        id: e.id,
+        homeTeam: home.team?.shortDisplayName || home.team?.name || 'Home',
+        awayTeam: away.team?.shortDisplayName || away.team?.name || 'Away',
+        homeRecord: rec(home), awayRecord: rec(away),
+        homeRank: rankTag(hRank), awayRank: rankTag(aRank),
+        homeScore: home.score || '0', awayScore: away.score || '0',
+        homeWinner: home.winner, awayWinner: away.winner,
+        ...upset, state,
+        statusDetail: e.status?.type?.shortDetail || '',
+        period: e.status?.period || 0,
+        isConf23, hasRanked, isPriority: isConf23 || hasRanked,
+        tv: comp.broadcasts?.[0]?.names?.[0] || 'TV TBD',
+        gDate, rawEvent: e
+      };
+    }
 
     async function fetchScores({ force = false } = {}) {
       const now = Date.now();
       if (!force && now - lastFetchAt < 5000) return;
       lastFetchAt = now;
 
-      const statusEl = document.getElementById("update-status");
-      statusEl.innerText = "Refreshing...";
+      const statusEl = document.getElementById('update-status');
+      statusEl.innerText = 'Refreshing...';
       try {
-        const sportPath = currentSport === 'mbb' ? 'mens-college-basketball' : 'womens-college-basketball';
-        const targetDate = new Date();
-        targetDate.setDate(targetDate.getDate() + dayOffset);
-        
-        const year = targetDate.getFullYear();
-        const month = String(targetDate.getMonth() + 1).padStart(2, '0');
-        const day = String(targetDate.getDate()).padStart(2, '0');
-        const dateStr = `${year}${month}${day}`;
-        
-        const res = await fetch(
-          `https://site.api.espn.com/apis/site/v2/sports/basketball/${sportPath}/scoreboard?groups=50&limit=600&dates=${dateStr}&_t=${Date.now()}`,
-          { cache: "no-store" }
-        );
+        const d = new Date();
+        d.setDate(d.getDate() + dayOffset);
+        const dateStr = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+        const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/${sportSlug()}/scoreboard?groups=50&limit=600&dates=${dateStr}&_t=${Date.now()}`, { cache: 'no-store' });
         const data = await res.json();
 
         const priority = { live: [], upcoming: [], finals: [] };
         const other = { live: [], upcoming: [], finals: [] };
 
         (data.events || []).forEach(e => {
-          const comp = e.competitions?.[0]; if (!comp) return;
-          const home = comp.competitors?.find(c => c.homeAway === 'home');
-          const away = comp.competitors?.find(c => c.homeAway === 'away');
+          const comp = e.competitions?.[0];
+          const home = comp?.competitors?.find(c => c.homeAway === 'home');
+          const away = comp?.competitors?.find(c => c.homeAway === 'away');
           if (!home || !away) return;
 
-          const state = e.status?.type?.state;
-          const isConf23 = hasConf23(e);
-          const hRank = home.curatedRank?.current, aRank = away.curatedRank?.current;
-          const hasRanked = (hRank && hRank <= 25) || (aRank && aRank <= 25);
-          const isPriority = isConf23 || hasRanked;
+          const g = buildGameObj(e, comp, home, away, d);
+          if (!g) return;
 
-          const gDate = new Date(e.date);
-          if (gDate.toDateString() !== targetDate.toDateString() && state !== 'in') return;
-
-          const getRecord = compObj => (compObj.records?.find(r => r.type === 'total') || compObj.records?.[0])?.summary || '';
-          const upsetInfo = (state === 'post' || state === 'in')
-            ? evaluateUpset(home, away, hRank, aRank, state)
-            : { isUpset: false, upsetDefeatedRank: 99 };
-
-          const gameObj = {
-            id: e.id,
-            homeTeam: home.team?.shortDisplayName || home.team?.name || 'Home',
-            awayTeam: away.team?.shortDisplayName || away.team?.name || 'Away',
-            homeRecord: getRecord(home), awayRecord: getRecord(away),
-            homeRank: hRank && hRank <= 25 ? `<span style="color:#84cc16;font-weight:bold;">#${hRank}</span> ` : '',
-            awayRank: aRank && aRank <= 25 ? `<span style="color:#84cc16;font-weight:bold;">#${aRank}</span> ` : '',
-            homeScore: home.score || "0", awayScore: away.score || "0",
-            homeWinner: home.winner, awayWinner: away.winner,
-            isUpset: upsetInfo.isUpset, upsetDefeatedRank: upsetInfo.upsetDefeatedRank,
-            state, statusDetail: e.status?.type?.shortDetail || '', period: e.status?.period || 0,
-            isConf23, hasRanked, tv: comp.broadcasts?.[0]?.names?.[0] || "TV TBD", gDate, rawEvent: e
-          };
-
-          const targetBucket = isPriority ? priority : other;
-
-          if (state === 'in') {
-            gameObj.priorityScore = calculateLivePriorityScore(gameObj, currentSport);
-            targetBucket.live.push(gameObj);
-          } else if (state === 'pre') {
-            targetBucket.upcoming.push(gameObj);
-          } else if (state === 'post') {
-            targetBucket.finals.push(gameObj);
-          }
+          const bucket = g.isPriority ? priority : other;
+          if (g.state === 'in') { g.priorityScore = calculateLivePriorityScore(g, currentSport); bucket.live.push(g); }
+          else if (g.state === 'pre') bucket.upcoming.push(g);
+          else if (g.state === 'post') bucket.finals.push(g);
         });
 
         sortBucket(priority, 1);
         sortBucket(other, priority.live.length + 1);
-        
+        renderBoard(priority, other);
 
-        renderFlatBoard(priority, other);
-        statusEl.innerText = dayOffset === 0 ? "Live • 30s" : targetDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-      } catch (err) {
-        statusEl.innerText = "Error Loading";
+        statusEl.innerText = dayOffset === 0 ? 'Live • 30s' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      } catch {
+        statusEl.innerText = 'Error Loading';
       }
     }
 
-    function appendGroupSection(container, title, bucket) {
+    function appendTier(container, label, items, completed) {
+      if (!items.length) return;
+      const hdr = document.createElement('div');
+      hdr.className = 'tier-header';
+      hdr.innerText = label;
+      container.appendChild(hdr);
+      items.forEach(g => container.appendChild(createCard(g, completed)));
+    }
+
+    function appendGroup(container, title, bucket) {
       const total = bucket.live.length + bucket.upcoming.length + bucket.finals.length;
       if (!total) return;
-
-      const groupHeader = document.createElement("div");
-      groupHeader.className = "group-header";
-      groupHeader.innerText = `${title} (${total})`;
-      container.appendChild(groupHeader);
-
+      const hdr = document.createElement('div');
+      hdr.className = 'group-header';
+      hdr.innerText = `${title} (${total})`;
+      container.appendChild(hdr);
       bucket.live.forEach(g => container.appendChild(createCard(g, false)));
-
-      if (bucket.upcoming.length) {
-        const upHeader = document.createElement("div");
-        upHeader.className = "tier-header";
-        upHeader.innerText = "Upcoming";
-        container.appendChild(upHeader);
-        bucket.upcoming.forEach(g => container.appendChild(createCard(g, false)));
-      }
-
-      if (bucket.finals.length) {
-        const finHeader = document.createElement("div");
-        finHeader.className = "tier-header";
-        finHeader.innerText = "Final";
-        container.appendChild(finHeader);
-        bucket.finals.forEach(g => container.appendChild(createCard(g, true)));
-      }
+      appendTier(container, 'Upcoming', bucket.upcoming, false);
+      appendTier(container, 'Final', bucket.finals, true);
     }
 
-    function renderFlatBoard(priority, other) {
-      const container = document.getElementById("games-container");
-      container.innerHTML = "";
-
-      const priorityCount = priority.live.length + priority.upcoming.length + priority.finals.length;
-      const otherCount = other.live.length + other.upcoming.length + other.finals.length;
-
-      if (!priorityCount && !otherCount) {
-        container.innerHTML = "<p style='text-align:center; color:var(--sub); margin-top:24px;'>No matching games found.</p>";
+    function renderBoard(priority, other) {
+      const container = document.getElementById('games-container');
+      container.innerHTML = '';
+      const count = b => b.live.length + b.upcoming.length + b.finals.length;
+      if (!count(priority) && !count(other)) {
+        container.innerHTML = "<p style='text-align:center;color:var(--sub);margin-top:24px;'>No matching games found.</p>";
         return;
       }
-
-      appendGroupSection(container, "Priority Matchups", priority);
-      appendGroupSection(container, "All Other Matchups", other);
+      appendGroup(container, 'Priority Matchups', priority);
+      appendGroup(container, 'All Other Matchups', other);
     }
 
     function createCard(g, isCompleted = false) {
-      const card = document.createElement("div");
-      let cardClass = "game-card" + (isCompleted ? " completed-card" : "");
-      if (g.isUpset) cardClass += " upset-card";
-      if (g.isConf23) cardClass += " conf23-game";
-      else if (g.hasRanked) cardClass += " ranked-game";
+      const card = document.createElement('div');
+      const late = currentSport === 'mbb' ? g.period >= 2 : g.period >= 3;
+      card.className = [
+        'game-card',
+        isCompleted ? 'completed-card' : '',
+        g.isUpset ? 'upset-card' : '',
+        g.isConf23 ? 'conf23-game' : g.hasRanked ? 'ranked-game' : '',
+        g.state === 'in' ? (late ? 'live-late' : 'live') : ''
+      ].filter(Boolean).join(' ');
 
-      if (g.state === 'in') {
-        cardClass += ((currentSport === 'mbb' && g.period >= 2) || (currentSport === 'wbb' && g.period >= 3) ? " live-late" : " live");
-      }
-      card.className = cardClass;
+      const awayCls = isCompleted ? (g.awayWinner ? ' winner' : g.homeWinner ? ' loser' : '') : '';
+      const homeCls = isCompleted ? (g.homeWinner ? ' winner' : g.awayWinner ? ' loser' : '') : '';
 
-       let awayClass = '', homeClass = '';
-      if (isCompleted) {
-        if (g.awayWinner) { awayClass = ' winner'; homeClass = ' loser'; }
-        else if (g.homeWinner) { homeClass = ' winner'; awayClass = ' loser'; }
-      }
-
-      const sportSlug = currentSport === 'mbb' ? 'mens-college-basketball' : 'womens-college-basketball';
       let badgeHtml = '';
-
       if (g.state === 'in' && typeof g.priorityScore === 'number') {
-        const formattedScore = g.priorityScore.toFixed(1);
-        const color = getScoreColor(formattedScore, g._isUpcomingStart);
-        badgeHtml = `<span class="rank-pill" style="color:${color};">#${g.liveRank} Score ${formattedScore}</span>`;
-        if (g.isUpset) {
-          badgeHtml += `<span class="upset-pill">UPSET</span>`;
-        }
+        const s = g.priorityScore.toFixed(1);
+        badgeHtml = `<span class="rank-pill" style="color:${getScoreColor(s, g._isUpcomingStart)};">#${g.liveRank} Score ${s}</span>`;
+        if (g.isUpset) badgeHtml += `<span class="upset-pill">UPSET</span>`;
       } else if (isCompleted && g.isUpset) {
         badgeHtml = `<span class="upset-pill">UPSET</span>`;
       }
 
-      const awayScoreText = g.state === 'pre' ? '-' : g.awayScore;
-      const homeScoreText = g.state === 'pre' ? '-' : g.homeScore;
-
       card.innerHTML = `
-        <div class="left-col">
-          ${badgeHtml}
-          <span class="tv-text">${g.tv}</span>
-        </div>
+        <div class="left-col">${badgeHtml}<span class="tv-text">${g.tv}</span></div>
         <div class="matchup-col">
           <div class="team-score-row">
-            <span class="team-line${awayClass}">${g.awayRank}${g.awayTeam} <span class="team-rec">${g.awayRecord ? `(${g.awayRecord})` : ''}</span></span>
-            <span class="score-val${awayClass}">${awayScoreText}</span>
+            <span class="team-line${awayCls}">${g.awayRank}${g.awayTeam} <span class="team-rec">${g.awayRecord ? `(${g.awayRecord})` : ''}</span></span>
+            <span class="score-val${awayCls}">${g.state === 'pre' ? '-' : g.awayScore}</span>
           </div>
           <div class="team-score-row">
-            <span class="team-line${homeClass}">${g.homeRank}${g.homeTeam} <span class="team-rec">${g.homeRecord ? `(${g.homeRecord})` : ''}</span></span>
-            <span class="score-val${homeClass}">${homeScoreText}</span>
+            <span class="team-line${homeCls}">${g.homeRank}${g.homeTeam} <span class="team-rec">${g.homeRecord ? `(${g.homeRecord})` : ''}</span></span>
+            <span class="score-val${homeCls}">${g.state === 'pre' ? '-' : g.homeScore}</span>
           </div>
         </div>
         <div class="right-col">
           <span class="clock-text">${g.statusDetail}</span>
-          <a href="https://www.espn.com/${sportSlug}/game/_/gameId/${g.id}" target="_blank" rel="noopener noreferrer" class="watch-btn">Gamecast</a>
+          <a href="https://www.espn.com/${sportSlug()}/game/_/gameId/${g.id}" target="_blank" rel="noopener noreferrer" class="watch-btn">Gamecast</a>
         </div>
       `;
       return card;
     }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      syncDyslexiaUI();
+      syncControls();
+      if (typeof renderSharedNav === 'function') renderSharedNav();
+      fetchScores({ force: true });
+      setInterval(() => { if (dayOffset === 0 && document.visibilityState === 'visible') fetchScores(); }, 30000);
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && dayOffset === 0) fetchScores({ force: true }); });
+      window.addEventListener('pageshow', e => { if (e.persisted && dayOffset === 0) fetchScores({ force: true }); });
+      window.addEventListener('focus', () => { if (dayOffset === 0) fetchScores({ force: true }); });
+    });
   </script>
 </body>
 </html>
