@@ -276,9 +276,9 @@
       return '#ef4444';
     }
 
-    function sortBucket(bucket) {
+        function sortBucket(bucket, startRank = 1) {
       bucket.live.sort((a, b) => b.priorityScore - a.priorityScore || new Date(a.gDate) - new Date(b.gDate));
-      bucket.live.forEach((g, idx) => { g.liveRank = idx + 1; });
+      bucket.live.forEach((g, idx) => { g.liveRank = startRank + idx; });
 
       bucket.upcoming.sort((a, b) => new Date(a.gDate) - new Date(b.gDate));
 
@@ -294,7 +294,8 @@
         }
         return new Date(a.gDate) - new Date(b.gDate);
       });
-    }
+        }
+    
 
     async function fetchScores({ force = false } = {}) {
       const now = Date.now();
