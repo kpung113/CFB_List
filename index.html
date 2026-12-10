@@ -57,7 +57,8 @@
     .game-card.conf23-game{border-left-color:#f59e0b;}
     .game-card.ranked-game{border-left-color:#ef4444;}
     .game-card.completed-card{opacity:.85;background:#172033;}
-    .game-card.completed-card.upset-card{opacity:1;border-left-color:#f97316;background:linear-gradient(135deg,#172033 0%,#291915 100%);}
+    .game-card.upset-card{border-left-color:#f97316;}
+    .game-card.completed-card.upset-card{opacity:1;background:linear-gradient(135deg,#172033 0%,#291915 100%);}
 
     .left-col{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:74px;}
     .rank-pill{
@@ -220,28 +221,38 @@
       return rankVal && rankVal > 0 && rankVal <= 25 ? rankVal : 99;
     }
 
-    function evaluateCompletedUpset(home, away, hRankRaw, aRankRaw) {
+    function evaluateUpset(home, away, hRankRaw, aRankRaw, state) {
       const hRank = getCleanRank(hRankRaw);
       const aRank = getCleanRank(aRankRaw);
-      const hWon = Boolean(home.winner);
-      const aWon = Boolean(away.winner);
 
-      const upsetLosses = [];
+      let hAhead = false;
+      let aAhead = false;
 
-      if (hWon && aRank <= 25 && hRank > aRank) {
-        upsetLosses.push(aRank);
+      if (state === 'post') {
+        hAhead = Boolean(home.winner);
+        aAhead = Boolean(away.winner);
+      } else if (state === 'in') {
+        const hScore = parseInt(home.score || 0, 10);
+        const aScore = parseInt(away.score || 0, 10);
+        hAhead = hScore > aScore;
+        aAhead = aScore > hScore;
       }
-      if (aWon && hRank <= 25 && aRank > hRank) {
-        upsetLosses.push(hRank);
+
+      const upsetAgainstRanks = [];
+      if (hAhead && aRank <= 25 && hRank > aRank) {
+        upsetAgainstRanks.push(aRank);
+      }
+      if (aAhead && hRank <= 25 && aRank > hRank) {
+        upsetAgainstRanks.push(hRank);
       }
 
-      if (!upsetLosses.length) {
+      if (!upsetAgainstRanks.length) {
         return { isUpset: false, upsetDefeatedRank: 99 };
       }
 
       return {
         isUpset: true,
-        upsetDefeatedRank: Math.min(...upsetLosses)
+        upsetDefeatedRank: Math.min(...upsetAgainstRanks)
       };
     }
 
@@ -327,8 +338,8 @@
           if (gDate.toDateString() !== targetDate.toDateString() && state !== 'in') return;
 
           const getRecord = compObj => (compObj.records?.find(r => r.type === 'total') || compObj.records?.[0])?.summary || '';
-          const upsetInfo = state === 'post'
-            ? evaluateCompletedUpset(home, away, hRank, aRank)
+          const upsetInfo = (state === 'post' || state === 'in')
+            ? evaluateUpset(home, away, hRank, aRank, state)
             : { isUpset: false, upsetDefeatedRank: 99 };
 
           const gameObj = {
@@ -414,7 +425,7 @@
     function createCard(g, isCompleted = false) {
       const card = document.createElement("div");
       let cardClass = "game-card" + (isCompleted ? " completed-card" : "");
-      if (isCompleted && g.isUpset) cardClass += " upset-card";
+      if (g.isUpset) cardClass += " upset-card";
       if (g.isConf23) cardClass += " conf23-game";
       else if (g.hasRanked) cardClass += " ranked-game";
 
@@ -423,20 +434,7 @@
       }
       card.className = cardClass;
 
-      let awayClass = '', homeClass = '';
-      if (isCompleted) {
-        if (g.awayWinner) { awayClass = ' winner'; homeClass = ' loser'; }
-        else if (g.homeWinner) { homeClass = ' winner'; awayClass = ' loser'; }
-      }
-
-      const sportSlug = currentSport === 'mbb' ? 'mens-college-basketball' : 'womens-college-basketball';
-      let badgeHtml = '';
-if (g.state === 'in') {
-        cardClass += ((currentSport === 'mbb' && g.period >= 2) || (currentSport === 'wbb' && g.period >= 3) ? " live-late" : " live");
-      }
-      card.className = cardClass;
-
-      let awayClass = '', homeClass = '';
+       let awayClass = '', homeClass = '';
       if (isCompleted) {
         if (g.awayWinner) { awayClass = ' winner'; homeClass = ' loser'; }
         else if (g.homeWinner) { homeClass = ' winner'; awayClass = ' loser'; }
@@ -449,6 +447,9 @@ if (g.state === 'in') {
         const formattedScore = g.priorityScore.toFixed(1);
         const color = getScoreColor(formattedScore, g._isUpcomingStart);
         badgeHtml = `<span class="rank-pill" style="color:${color};">#${g.liveRank} Score ${formattedScore}</span>`;
+        if (g.isUpset) {
+          badgeHtml += `<span class="upset-pill">UPSET</span>`;
+        }
       } else if (isCompleted && g.isUpset) {
         badgeHtml = `<span class="upset-pill">UPSET</span>`;
       }
