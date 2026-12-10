@@ -162,7 +162,7 @@ function calculateLivePriorityScore(g, currentSport = 'mbb') {
     ((hRnk > 10 && hRnk <= 25 && homeScore < awayScore) ||
      (aRnk > 10 && aRnk <= 25 && awayScore < homeScore));
 
-  // First half: keep existing surge / minimum-8 rules
+  // First half: keep surge / minimum-8 rules
   if (isFirstHalf && margin > 15) {
     if (isNonTop10LeadingTop10) {
       const extra = Math.min(1.0, Math.max(0, (margin - 15) * 0.08));
@@ -175,37 +175,26 @@ function calculateLivePriorityScore(g, currentSport = 'mbb') {
     }
   }
 
-  // Second half / late game when margin stays > 15:
-  // Hold steady until 10:00 (600s) left in final regulation period, then walk down to 0.0
-  if (!isFirstHalf && margin > 15) {
+  // Second half / late game walk-down from 8 or 9 when margin stays > 15:
+  // Holds steady until 10:00 (600s) left in final regulation period, then walks down to 0.0
+  if (!isFirstHalf && margin > 15 && (isNonTop10LeadingTop10 || isRankedOutsideTop10Trailing)) {
     if (/^final\b/i.test(String(g.statusDetail || '').trim()) || period > totalRegulationPeriods) {
       return 0.0;
     }
 
-    let startScore = prestige;
-    if (isNonTop10LeadingTop10) {
-      startScore = 9.0;
-    } else if (isRankedOutsideTop10Trailing) {
-      startScore = 8.0;
-    } else if (margin > 25) {
-      startScore = Math.max(4.0, prestige);
-    } else {
-      const ratio = (margin - 15) / 10;
-      startScore = Math.max(2.0 * (1 - ratio), prestige * 0.75);
-    }
-
+    const startScore = isNonTop10LeadingTop10 ? 9.0 : 8.0;
     const rampWindowSeconds = 600; // last 10 minutes
     const secLeftInPeriod = parseSecondsRemainingInPeriod(g.statusDetail, periodSeconds);
 
     if (!isFinalRegulationPeriod || secLeftInPeriod >= rampWindowSeconds) {
-      return Number(Math.min(10.0, Math.max(0.0, startScore)).toFixed(1));
+      return Number(startScore.toFixed(1));
     }
 
     const remainingFraction = Math.max(0, Math.min(1, secLeftInPeriod / rampWindowSeconds));
-    return Number(Math.min(10.0, Math.max(0.0, startScore * remainingFraction)).toFixed(1));
+    return Number((startScore * remainingFraction).toFixed(1));
   }
 
-  // Blowout decay for margins > 15 (outside the cases above)
+  // Blowout decay for margins > 15
   if (margin > 15) {
     if (margin > 25) return 0.0;
     const ratio = (margin - 15) / 10; // 0 at 15pt, 1 at 25pt
