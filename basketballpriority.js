@@ -146,34 +146,66 @@ function calculateLivePriorityScore(g, currentSport = 'mbb') {
   const awayScore = parseInt(g.awayScore || 0, 10);
   const margin = Math.abs(homeScore - awayScore);
   const isWomens = currentSport === 'wbb';
+  const totalRegulationPeriods = isWomens ? 4 : 2;
+  const periodSeconds = isWomens ? 600 : 1200;
   const period = getEffectivePeriodForEndState(g.period, g.statusDetail, isWomens);
   const isFirstHalf = isWomens ? period <= 2 : period === 1;
+  const isFinalRegulationPeriod = period === totalRegulationPeriods;
 
-  // Non-Top-10 team leading a Top-10 team by >15 in the 1st half -> 9.0–10.0 surge
-  const nonTop10LeadingTop10FirstHalf =
-    isFirstHalf &&
+  const isNonTop10LeadingTop10 =
     margin > 15 &&
     ((hRnk > 10 && aRnk <= 10 && homeScore > awayScore) ||
      (aRnk > 10 && hRnk <= 10 && awayScore > homeScore));
 
-  if (nonTop10LeadingTop10FirstHalf) {
-    const extra = Math.min(1.0, Math.max(0, (margin - 15) * 0.08));
-    return Number(Math.min(10.0, 9.0 + extra).toFixed(1));
-  }
-
-  // Ranked team outside Top 10 (11–25) trailing by >15 in the 1st half -> minimum 8.0
-  const rankedOutsideTop10TrailingFirstHalf =
-    isFirstHalf &&
+  const isRankedOutsideTop10Trailing =
     margin > 15 &&
     ((hRnk > 10 && hRnk <= 25 && homeScore < awayScore) ||
      (aRnk > 10 && aRnk <= 25 && awayScore < homeScore));
 
-  if (rankedOutsideTop10TrailingFirstHalf) {
-    const extra = Math.min(1.0, Math.max(0, (margin - 15) * 0.05));
-    return Number(Math.max(8.0, Math.min(9.0, 8.0 + extra)).toFixed(1));
+  // First half: keep existing surge / minimum-8 rules
+  if (isFirstHalf && margin > 15) {
+    if (isNonTop10LeadingTop10) {
+      const extra = Math.min(1.0, Math.max(0, (margin - 15) * 0.08));
+      return Number(Math.min(10.0, 9.0 + extra).toFixed(1));
+    }
+
+    if (isRankedOutsideTop10Trailing) {
+      const extra = Math.min(1.0, Math.max(0, (margin - 15) * 0.05));
+      return Number(Math.max(8.0, Math.min(9.0, 8.0 + extra)).toFixed(1));
+    }
   }
 
-  // Blowout decay for margins > 15
+  // Second half / late game when margin stays > 15:
+  // Hold steady until 10:00 (600s) left in final regulation period, then walk down to 0.0
+  if (!isFirstHalf && margin > 15) {
+    if (/^final\b/i.test(String(g.statusDetail || '').trim()) || period > totalRegulationPeriods) {
+      return 0.0;
+    }
+
+    let startScore = prestige;
+    if (isNonTop10LeadingTop10) {
+      startScore = 9.0;
+    } else if (isRankedOutsideTop10Trailing) {
+      startScore = 8.0;
+    } else if (margin > 25) {
+      startScore = Math.max(4.0, prestige);
+    } else {
+      const ratio = (margin - 15) / 10;
+      startScore = Math.max(2.0 * (1 - ratio), prestige * 0.75);
+    }
+
+    const rampWindowSeconds = 600; // last 10 minutes
+    const secLeftInPeriod = parseSecondsRemainingInPeriod(g.statusDetail, periodSeconds);
+
+    if (!isFinalRegulationPeriod || secLeftInPeriod >= rampWindowSeconds) {
+      return Number(Math.min(10.0, Math.max(0.0, startScore)).toFixed(1));
+    }
+
+    const remainingFraction = Math.max(0, Math.min(1, secLeftInPeriod / rampWindowSeconds));
+    return Number(Math.min(10.0, Math.max(0.0, startScore * remainingFraction)).toFixed(1));
+  }
+
+  // Blowout decay for margins > 15 (outside the cases above)
   if (margin > 15) {
     if (margin > 25) return 0.0;
     const ratio = (margin - 15) / 10; // 0 at 15pt, 1 at 25pt
