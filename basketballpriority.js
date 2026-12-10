@@ -205,14 +205,18 @@ function calculateLivePriorityScore(g, currentSport = 'mbb') {
   const progress = getGameProgress(g, isWomens);
   const wp = extractWinProbability(comp, g);
 
-  // Soften early-game margin penalty: effective blowout threshold scales from 22 pts early down to 15 pts late
-  const effectiveBlowoutMargin = 22 - (7 * Math.min(progress, 1.0));
-  const rawCloseness = Math.max(0, 1 - margin / effectiveBlowoutMargin);
+  // Treat any margin <= 5 points as identical (max closeness = 1.0); start decaying above 5 points
+  const effectiveMargin = Math.max(0, margin - 5);
+  const effectiveBlowoutSpan = Math.max(1, (22 - (7 * Math.min(progress, 1.0))) - 5);
+  const rawCloseness = Math.max(0, 1 - effectiveMargin / effectiveBlowoutSpan);
   const marginCloseness = Math.pow(rawCloseness, 0.75);
 
-  const wpCloseness = wp !== null
-    ? Math.max(0, 1 - Math.abs(wp - 0.5) * 2)
-    : marginCloseness;
+  // Within a 5-point game, keep win-probability tension at full/near-full weight so clock drives the score
+  const wpCloseness = margin <= 5
+    ? 1.0
+    : wp !== null
+      ? Math.max(0, 1 - Math.abs(wp - 0.5) * 2)
+      : marginCloseness;
 
   // Combine win-probability tension and score-margin tension
   const tension = wp !== null
@@ -233,4 +237,4 @@ function calculateLivePriorityScore(g, currentSport = 'mbb') {
   const blended = (prestige * (1 - excitementWeight)) + (excitement * excitementWeight);
 
   return Number(Math.min(Math.max(blended, 0.0), 10.0).toFixed(1));
-}
+    }
