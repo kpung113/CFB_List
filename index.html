@@ -111,14 +111,39 @@
       syncDyslexiaUI();
     }
 
-    function evaluateUpset(home, away, hRankRaw, aRankRaw, state) {
+    function evaluateUpset(home, away, hRankRaw, aRankRaw, state, period = 0, statusDetail = '') {
       const hRank = cleanRank(hRankRaw), aRank = cleanRank(aRankRaw);
-      const hAhead = state === 'post' ? Boolean(home.winner) : state === 'in' && Number(home.score || 0) > Number(away.score || 0);
-      const aAhead = state === 'post' ? Boolean(away.winner) : state === 'in' && Number(away.score || 0) > Number(home.score || 0);
-      const against = [];
-      if (hAhead && aRank <= 25 && hRank > aRank) against.push(aRank);
-      if (aAhead && hRank <= 25 && aRank > hRank) against.push(hRank);
-      return against.length ? { isUpset: true, upsetDefeatedRank: Math.min(...against) } : { isUpset: false, upsetDefeatedRank: 99 };
+
+      if (state === 'post') {
+        const against = [];
+        if (Boolean(home.winner) && aRank <= 25 && hRank > aRank) against.push(aRank);
+        if (Boolean(away.winner) && hRank <= 25 && aRank > hRank) against.push(hRank);
+        return against.length ? { isUpset: true, upsetDefeatedRank: Math.min(...against) } : { isUpset: false, upsetDefeatedRank: 99 };
+      }
+
+      if (state === 'in') {
+        const hScore = Number(home.score || 0), aScore = Number(away.score || 0);
+        const effPeriod = typeof getEffectivePeriodForEndState === 'function'
+          ? getEffectivePeriodForEndState(period, statusDetail, currentSport === 'wbb')
+          : period;
+        const isFirstHalf = currentSport === 'wbb' ? effPeriod <= 2 : effPeriod === 1;
+
+        const against = [];
+        // Home is underdog/lower-ranked vs ranked away team
+        if (aRank <= 25 && hRank > aRank) {
+          const homeDiff = hScore - aScore;
+          if (isFirstHalf ? homeDiff > 5 : homeDiff > -5) against.push(aRank);
+        }
+        // Away is underdog/lower-ranked vs ranked home team
+        if (hRank <= 25 && aRank > hRank) {
+          const awayDiff = aScore - hScore;
+          if (isFirstHalf ? awayDiff > 5 : awayDiff > -5) against.push(hRank);
+        }
+
+        return against.length ? { isUpset: true, upsetDefeatedRank: Math.min(...against) } : { isUpset: false, upsetDefeatedRank: 99 };
+      }
+
+      return { isUpset: false, upsetDefeatedRank: 99 };
     }
 
     function getTopRankNumber(g) {
@@ -159,7 +184,11 @@
       const hasRanked = cleanRank(hRank) <= 25 || cleanRank(aRank) <= 25;
       const rec = c => (c.records?.find(r => r.type === 'total') || c.records?.[0])?.summary || '';
       const rankTag = r => cleanRank(r) <= 25 ? `<span style="color:#84cc16;font-weight:bold;">#${r}</span> ` : '';
-      const upset = (state === 'post' || state === 'in') ? evaluateUpset(home, away, hRank, aRank, state) : { isUpset: false, upsetDefeatedRank: 99 };
+      const statusDetail = e.status?.type?.shortDetail || '';
+      const period = e.status?.period || 0;
+      const upset = (state === 'post' || state === 'in')
+        ? evaluateUpset(home, away, hRank, aRank, state, period, statusDetail)
+        : { isUpset: false, upsetDefeatedRank: 99 };
 
       return {
         id: e.id,
@@ -169,9 +198,7 @@
         homeRank: rankTag(hRank), awayRank: rankTag(aRank),
         homeScore: home.score || '0', awayScore: away.score || '0',
         homeWinner: home.winner, awayWinner: away.winner,
-        ...upset, state,
-        statusDetail: e.status?.type?.shortDetail || '',
-        period: e.status?.period || 0,
+        ...upset, state, statusDetail, period,
         isConf23, hasRanked, isPriority: isConf23 || hasRanked,
         tv: comp.broadcasts?.[0]?.names?.[0] || 'TV TBD',
         gDate, rawEvent: e
@@ -271,7 +298,7 @@
       if (g.state === 'in' && typeof g.priorityScore === 'number') {
         const s = g.priorityScore.toFixed(1);
         badgeHtml = `<span class="rank-pill" style="color:${getScoreColor(s, g._isUpcomingStart)};">#${g.liveRank} Score ${s}</span>`;
-        if (g.isUpset) badgeHtml += `<span class="upset-pill">UPSET</span>`;
+        if (g.isUpset) badgeHtml += `<span class="upset-pill">UPSET ALERT</span>`;
       } else if (isCompleted && g.isUpset) {
         badgeHtml = `<span class="upset-pill">UPSET</span>`;
       }
