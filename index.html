@@ -369,8 +369,9 @@
           }
         });
 
-        sortBucket(priority);
-        sortBucket(other);
+        sortBucket(priority, 1);
+        sortBucket(other, priority.live.length + 1);
+        
 
         renderFlatBoard(priority, other);
         statusEl.innerText = dayOffset === 0 ? "Live • 30s" : targetDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
