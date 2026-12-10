@@ -36,6 +36,7 @@
     h1{margin:0;font-size:1.05rem;font-weight:800;}
     .status-badge{font-size:.7rem;padding:3px 8px;background:#222530;border:1px solid var(--border);border-radius:10px;color:var(--sub);}
     .toggle-group{display:flex;gap:4px;}
+    .group-header{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:#38bdf8;margin:14px 0 6px 2px;padding-bottom:3px;border-bottom:2px solid #272935;}
     .tier-header{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gold);margin:8px 0 4px 2px;padding-bottom:2px;border-bottom:1px solid #222530;}
 
     /* 3-Column Realigned Card: [Priority/Score + TV] | [Rank/Team/Record + Score] | [Clock + Gamecast] */
@@ -222,6 +223,24 @@
       return '#ef4444';
     }
 
+    function sortBucket(bucket) {
+      bucket.live.sort((a, b) => b.priorityScore - a.priorityScore || new Date(a.gDate) - new Date(b.gDate));
+      bucket.live.forEach((g, idx) => { g.liveRank = idx + 1; });
+
+      bucket.upcoming.sort((a, b) => new Date(a.gDate) - new Date(b.gDate));
+
+      if (dayOffset === 0 || dayOffset === -1) {
+        bucket.finals.sort((a, b) => {
+          const rankA = getTopRankNumber(a);
+          const rankB = getTopRankNumber(b);
+          if (rankA !== rankB) return rankA - rankB;
+          return new Date(a.gDate) - new Date(b.gDate);
+        });
+      } else {
+        bucket.finals.sort((a, b) => new Date(a.gDate) - new Date(b.gDate));
+      }
+    }
+
     async function fetchScores({ force = false } = {}) {
       const now = Date.now();
       if (!force && now - lastFetchAt < 5000) return;
@@ -244,7 +263,9 @@
           { cache: "no-store" }
         );
         const data = await res.json();
-        const live = [], upcoming = [], finals = [];
+
+        const priority = { live: [], upcoming: [], finals: [] };
+        const other = { live: [], upcoming: [], finals: [] };
 
         (data.events || []).forEach(e => {
           const comp = e.competitions?.[0]; if (!comp) return;
@@ -256,8 +277,7 @@
           const isConf23 = hasConf23(e);
           const hRank = home.curatedRank?.current, aRank = away.curatedRank?.current;
           const hasRanked = (hRank && hRank <= 25) || (aRank && aRank <= 25);
-
-          if (!isConf23 && !hasRanked) return;
+          const isPriority = isConf23 || hasRanked;
 
           const gDate = new Date(e.date);
           if (gDate.toDateString() !== targetDate.toDateString() && state !== 'in') return;
@@ -277,64 +297,70 @@
             isConf23, hasRanked, tv: comp.broadcasts?.[0]?.names?.[0] || "TV TBD", gDate, rawEvent: e
           };
 
+          const targetBucket = isPriority ? priority : other;
+
           if (state === 'in') {
             gameObj.priorityScore = calculateLivePriorityScore(gameObj, currentSport);
-            live.push(gameObj);
+            targetBucket.live.push(gameObj);
           } else if (state === 'pre') {
-            upcoming.push(gameObj);
+            targetBucket.upcoming.push(gameObj);
           } else if (state === 'post') {
-            finals.push(gameObj);
+            targetBucket.finals.push(gameObj);
           }
         });
 
-        live.sort((a, b) => b.priorityScore - a.priorityScore || new Date(a.gDate) - new Date(b.gDate));
-        live.forEach((g, idx) => { g.liveRank = idx + 1; });
+        sortBucket(priority);
+        sortBucket(other);
 
-        upcoming.sort((a, b) => new Date(a.gDate) - new Date(b.gDate));
-
-        if (dayOffset === 0 || dayOffset === -1) {
-          finals.sort((a, b) => {
-            const rankA = getTopRankNumber(a);
-            const rankB = getTopRankNumber(b);
-            if (rankA !== rankB) return rankA - rankB;
-            return new Date(a.gDate) - new Date(b.gDate);
-          });
-        } else {
-          finals.sort((a, b) => new Date(a.gDate) - new Date(b.gDate));
-        }
-
-        renderFlatBoard(live, upcoming, finals);
+        renderFlatBoard(priority, other);
         statusEl.innerText = dayOffset === 0 ? "Live • 30s" : targetDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
       } catch (err) {
         statusEl.innerText = "Error Loading";
       }
     }
 
-    function renderFlatBoard(live, upcoming, finals) {
-      const container = document.getElementById("games-container");
-      container.innerHTML = "";
-      if (!live.length && !upcoming.length && !finals.length) {
-        container.innerHTML = "<p style='text-align:center; color:var(--sub); margin-top:24px;'>No matching games found.</p>";
-        return;
-      }
+    function appendGroupSection(container, title, bucket) {
+      const total = bucket.live.length + bucket.upcoming.length + bucket.finals.length;
+      if (!total) return;
 
-      live.forEach(g => container.appendChild(createCard(g, false)));
+      const groupHeader = document.createElement("div");
+      groupHeader.className = "group-header";
+      groupHeader.innerText = `${title} (${total})`;
+      container.appendChild(groupHeader);
 
-      if (upcoming.length) {
+      bucket.live.forEach(g => container.appendChild(createCard(g, false)));
+
+      if (bucket.upcoming.length) {
         const upHeader = document.createElement("div");
         upHeader.className = "tier-header";
         upHeader.innerText = "Upcoming";
         container.appendChild(upHeader);
-        upcoming.forEach(g => container.appendChild(createCard(g, false)));
+        bucket.upcoming.forEach(g => container.appendChild(createCard(g, false)));
       }
 
-      if (finals.length) {
+      if (bucket.finals.length) {
         const finHeader = document.createElement("div");
         finHeader.className = "tier-header";
         finHeader.innerText = "Final";
         container.appendChild(finHeader);
-        finals.forEach(g => container.appendChild(createCard(g, true)));
+        bucket.finals.forEach(g => container.appendChild(createCard(g, true)));
       }
+    }
+
+    function renderFlatBoard(priority, other) {
+      const container = document.getElementById("games-container");
+      container.innerHTML = "";
+
+      const priorityCount = priority.live.length + priority.upcoming.length + priority.finals.length;
+      const otherCount = other.live.length + other.upcoming.length + other.finals.length;
+
+      if (!priorityCount && !otherCount) {
+        container.innerHTML = "<p style='text-align:center; color:var(--sub); margin-top:24px;'>No matching games found.</p>";
+        return;
+      }
+
+      appendGroupSection(container, "Priority Matchups", priority);
+      appendGroupSection(container, "All Other Matchups", other);
     }
 
     function createCard(g, isCompleted = false) {
