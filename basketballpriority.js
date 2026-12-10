@@ -211,7 +211,7 @@ function calculateLivePriorityScore(g, currentSport = 'mbb') {
   const rawCloseness = Math.max(0, 1 - effectiveMargin / effectiveBlowoutSpan);
   const marginCloseness = Math.pow(rawCloseness, 0.75);
 
-  // Within a 5-point game, keep win-probability tension at full/near-full weight so clock drives the score
+  // Within a 5-point game, keep win-probability tension at full weight so clock drives the score
   const wpCloseness = margin <= 5
     ? 1.0
     : wp !== null
@@ -223,8 +223,12 @@ function calculateLivePriorityScore(g, currentSport = 'mbb') {
     ? (wpCloseness * 0.6) + (marginCloseness * 0.4)
     : marginCloseness;
 
-  // Late-game urgency ramps up smoothly in the 2nd half / 4th quarter
-  const lateFactor = Math.min(1.3, Math.pow(Math.min(progress, 1.15), 1.6));
+  // Late-game urgency ramps up smoothly, with extra crunch-time boost when margin <= 5 in final stretch
+  const isCrunchTime = margin <= 5 && progress >= 0.75;
+  const crunchBoost = isCrunchTime
+    ? Math.min(0.65, ((progress - 0.75) / 0.25) * 0.5 + (period > totalRegulationPeriods ? 0.15 : 0))
+    : 0;
+  const lateFactor = Math.min(1.85, Math.pow(Math.min(progress, 1.15), 1.6) + crunchBoost);
 
   // In-game excitement score (0–10)
   const excitement = Math.min(
@@ -232,9 +236,10 @@ function calculateLivePriorityScore(g, currentSport = 'mbb') {
     2.5 + (tension * 5.0) + (lateFactor * tension * 2.5)
   );
 
-  // Keep prestige dominant early (~92% at tip) before shifting to live tension
-  const excitementWeight = Math.min(0.85, 0.08 + Math.pow(progress, 1.25) * 0.77);
+  // Let crunch-time close games outweigh early prestige (up to 95% live weight)
+  const maxExcitementWeight = isCrunchTime ? 0.95 : 0.85;
+  const excitementWeight = Math.min(maxExcitementWeight, 0.08 + Math.pow(progress, 1.25) * (maxExcitementWeight - 0.08));
   const blended = (prestige * (1 - excitementWeight)) + (excitement * excitementWeight);
 
   return Number(Math.min(Math.max(blended, 0.0), 10.0).toFixed(1));
-    }
+}
