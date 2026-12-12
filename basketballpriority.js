@@ -153,20 +153,29 @@ function calculateLivePriorityScore(g, currentSport = 'mbb') {
   const isFinalRegulationPeriod = period === totalRegulationPeriods;
 
   const isNonTop10LeadingTop10 =
-    margin > 15 &&
+    margin >= 15 &&
     ((hRnk > 10 && aRnk <= 10 && homeScore > awayScore) ||
      (aRnk > 10 && hRnk <= 10 && awayScore > homeScore));
 
+  const isUnderdogLeadingRanked =
+    margin >= 15 &&
+    ((hRnk <= 25 && aRnk > hRnk && awayScore > homeScore) ||
+     (aRnk <= 25 && hRnk > aRnk && homeScore > awayScore));
+
   const isRankedOutsideTop10Trailing =
-    margin > 15 &&
+    margin >= 15 &&
     ((hRnk > 10 && hRnk <= 25 && homeScore < awayScore) ||
      (aRnk > 10 && aRnk <= 25 && awayScore < homeScore));
 
   // First half: keep surge / minimum-8 rules
-  if (isFirstHalf && margin > 15) {
+  if (isFirstHalf && margin >= 15) {
     if (isNonTop10LeadingTop10) {
       const extra = Math.min(1.0, Math.max(0, (margin - 15) * 0.08));
       return Number(Math.min(10.0, 9.0 + extra).toFixed(1));
+    }
+
+    if (isUnderdogLeadingRanked) {
+      return Number(Math.max(6.5, prestige).toFixed(1));
     }
 
     if (isRankedOutsideTop10Trailing) {
@@ -175,14 +184,18 @@ function calculateLivePriorityScore(g, currentSport = 'mbb') {
     }
   }
 
-  // Second half / late game walk-down from 8 or 9 when margin stays > 15:
+  // Second half / late game walk-down when margin stays >= 15:
   // Holds steady until 10:00 (600s) left in final regulation period, then walks down to 0.0
-  if (!isFirstHalf && margin > 15 && (isNonTop10LeadingTop10 || isRankedOutsideTop10Trailing)) {
+  if (!isFirstHalf && margin >= 15 && (isNonTop10LeadingTop10 || isUnderdogLeadingRanked || isRankedOutsideTop10Trailing)) {
     if (/^final\b/i.test(String(g.statusDetail || '').trim()) || period > totalRegulationPeriods) {
       return 0.0;
     }
 
-    const startScore = isNonTop10LeadingTop10 ? 9.0 : 8.0;
+    const startScore = isNonTop10LeadingTop10
+      ? 9.0
+      : isUnderdogLeadingRanked
+        ? 6.5
+        : 8.0;
     const rampWindowSeconds = 600; // last 10 minutes
     const secLeftInPeriod = parseSecondsRemainingInPeriod(g.statusDetail, periodSeconds);
 
