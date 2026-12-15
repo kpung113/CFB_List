@@ -37,6 +37,7 @@
     .status-badge{font-size:.7rem;padding:3px 8px;background:#222530;border:1px solid var(--border);border-radius:10px;color:var(--sub);}
     .toggle-group{display:flex;gap:4px;}
     .group-header{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:#38bdf8;margin:14px 0 6px 2px;padding-bottom:3px;border-bottom:2px solid #272935;}
+    .empty-priority{font-size:.78rem;color:var(--sub);background:var(--card);border:1px dashed var(--border);border-radius:8px;padding:10px 12px;margin-bottom:6px;}
     .tier-header{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gold);margin:8px 0 4px 2px;padding-bottom:2px;border-bottom:1px solid #222530;}
     .game-card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 10px;margin-bottom:5px;border-left:4px solid var(--border);}
     .game-card.live-late{border-left-color:var(--red);background:linear-gradient(135deg,#181920 0%,#221518 100%);}
@@ -263,13 +264,22 @@
       items.forEach(g => container.appendChild(createCard(g, completed)));
     }
 
-    function appendGroup(container, title, bucket) {
+    function appendGroup(container, title, bucket, showEmptyMessage = false) {
       const total = bucket.live.length + bucket.upcoming.length + bucket.finals.length;
-      if (!total) return;
+      if (!total && !showEmptyMessage) return;
       const hdr = document.createElement('div');
       hdr.className = 'group-header';
       hdr.innerText = `${title} (${total})`;
       container.appendChild(hdr);
+
+      if (!total && showEmptyMessage) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-priority';
+        empty.innerText = 'No priority matchups for the day';
+        container.appendChild(empty);
+        return;
+      }
+
       bucket.live.forEach(g => container.appendChild(createCard(g, false)));
       appendTier(container, 'Upcoming', bucket.upcoming, false);
       appendTier(container, 'Final', bucket.finals, true);
@@ -280,11 +290,12 @@
       container.innerHTML = '';
       const count = b => b.live.length + b.upcoming.length + b.finals.length;
       if (!count(priority) && !count(other)) {
-        container.innerHTML = "<p style='text-align:center;color:var(--sub);margin-top:24px;'>No matching games found.</p>";
+        appendGroup(container, 'Priority Matchups', priority, true);
+        container.innerHTML += "<p style='text-align:center;color:var(--sub);margin-top:24px;'>No matching games found.</p>";
         return;
       }
-      appendGroup(container, 'Priority Matchups', priority);
-      appendGroup(container, 'All Other Matchups', other);
+      appendGroup(container, 'Priority Matchups', priority, true);
+      appendGroup(container, 'All Other Matchups', other, false);
     }
 
     function createCard(g, isCompleted = false) {
