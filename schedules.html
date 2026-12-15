@@ -41,7 +41,7 @@
     .filter-bar { background: var(--card); border: 1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
     .filter-label { font-size:0.8rem; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:0.04em; }
     select { background:#10141b; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:8px 10px; font-size:0.85rem; font-weight:700; min-width:180px; }
-    .summary-bar { background: rgba(132,204,22,0.08); border:1px solid rgba(132,204,22,0.25); border-radius:8px; padding:10px 12px; margin-bottom:16px; color:var(--sub); font-size:0.8rem; font-weight:600; }
+    .summary-bar { background: rgba(132,204,22,0.08); border:1px solid rgba(132,204,22,0.25); border-radius:8px; padding:10px 12px; margin-bottom:16px; color:var(--sub); font-size:0.8rem; font-weight:600; white-space:nowrap; overflow-x:auto; }
     
     /* Compact Schedule Card Layout */
     .schedule-card { 
@@ -271,19 +271,18 @@
 
     function buildSummaryText(games, selectedSport) {
       if (!games.length) {
-        return selectedSport === 'all' ? 'No future games found for the selected sport.' : 'No games found for the selected sport.';
+        return selectedSport === 'all' ? 'No future games found.' : 'No games found.';
       }
 
       const totalGames = games.length;
       const homeGames = games.filter(g => g.isHome).length;
       const awayGames = games.filter(g => !g.isHome).length;
-      const sportText = selectedSport === 'all' ? 'All sports' : sportLabels[selectedSport];
-      const futureText = selectedSport === 'all' ? 'future games' : 'games';
-
+      const countLabel = selectedSport === 'all' ? 'future games' : 'games';
       const { overallW, overallL, confW, confL, hasResults } = calculateRecords(games);
+      const prefix = selectedSport === 'all' ? 'All Sports • ' : '';
       const recordPart = hasResults ? ` • Record: ${overallW}-${overallL} (${confW}-${confL})` : '';
 
-      return `${sportText}: ${totalGames} ${futureText} • ${homeGames} home • ${awayGames} away${recordPart}`;
+      return `${prefix}${totalGames} ${countLabel} • ${homeGames} home • ${awayGames} away${recordPart}`;
     }
 
     async function renderSchedule() {
@@ -345,10 +344,13 @@
 
         const abbrev = getOpponentAbbrev(game);
         const actionRowId = `action-row-${game.sportKey}-${game.isoDate}-${abbrev}`;
+        const sportTagHtml = selectedSport === 'all'
+          ? `<span class="sport-tag">${sportLabels[game.sportKey] || game.sportKey}</span>`
+          : '';
 
         card.innerHTML = `
           <div class="game-left">
-            <span class="sport-tag">${sportLabels[game.sportKey] || game.sportKey}</span>
+            ${sportTagHtml}
             <span class="game-date">${dateStr}</span>
             <div class="opponent-name">
               <span class="homeaway">${game.isHome ? 'vs' : '@'}</span>
