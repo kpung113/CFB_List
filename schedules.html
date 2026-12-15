@@ -118,40 +118,6 @@
       border: 1px solid var(--border);
       white-space: nowrap;
     }
-
-    /* Compact Game Notes & Presser Button Styles */
-    .card-notes-btn {
-      display: inline-block;
-      background-color: rgba(56, 189, 248, 0.12);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 3px 7px;
-      border-radius: 4px;
-      text-decoration: none;
-      font-size: 0.68rem;
-      font-weight: 700;
-      white-space: nowrap;
-      transition: opacity 0.2s ease;
-    }
-    .card-notes-btn:hover {
-      opacity: 0.85;
-    }
-    .card-presser-btn {
-      display: inline-block;
-      background-color: rgba(132, 204, 22, 0.14);
-      color: #a3e635;
-      border: 1px solid rgba(132, 204, 22, 0.35);
-      padding: 3px 7px;
-      border-radius: 4px;
-      text-decoration: none;
-      font-size: 0.68rem;
-      font-weight: 700;
-      white-space: nowrap;
-      transition: opacity 0.2s ease;
-    }
-    .card-presser-btn:hover {
-      opacity: 0.85;
-    }
   </style>
 </head>
 <body>
@@ -196,6 +162,8 @@
       softball: 'Softball'
     };
 
+    const SEC_ABBREVS = new Set(['ALA', 'ARK', 'AUB', 'FLA', 'UGA', 'UK', 'LSU', 'OM', 'MIZZ', 'OU', 'SC', 'TENN', 'TAMU', 'TEXAS', 'VANDY']);
+
     function getOpponentAbbrev(game) {
       if (game.abbrev) return game.abbrev;
       if (game.opponentAbbrev) return game.opponentAbbrev;
@@ -219,107 +187,24 @@
       return 'MSST';
     }
 
+    function isConferenceGame(game) {
+      if (typeof game.isConference === 'boolean') return game.isConference;
+      if (typeof game.conferenceGame === 'boolean') return game.conferenceGame;
+      if (typeof game.isSec === 'boolean') return game.isSec;
+
+      const confVal = String(game.conference || game.conf || game.gameType || '').toLowerCase();
+      if (confVal.includes('sec') || confVal.includes('conf')) return true;
+      if (confVal.includes('non-conf') || confVal.includes('nonconf')) return false;
+
+      return SEC_ABBREVS.has(getOpponentAbbrev(game));
+    }
+
     function getLocalTodayStr() {
       const now = new Date();
       const year = now.getFullYear();
       const month = String(now.getMonth() + 1).padStart(2, '0');
       const day = String(now.getDate()).padStart(2, '0');
       return `${year}-${month}-${day}`;
-    }
-
-    /**
-     * Parses game.isoDate and game.timeStr (e.g. "7:00 PM") into a Date timestamp.
-     * Returns null if timeStr is missing or unparsable (like "TBD").
-     */
-    function getGameTipoffTimestamp(game) {
-      if (!game.isoDate || !game.timeStr) return null;
-      const dateParts = game.isoDate.split('-');
-      if (dateParts.length !== 3) return null;
-
-      const timeMatch = game.timeStr.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
-      if (!timeMatch) return null;
-
-      let hours = parseInt(timeMatch[1], 10);
-      const minutes = parseInt(timeMatch[2], 10);
-      const meridian = timeMatch[3].toUpperCase();
-
-      if (meridian === 'PM' && hours !== 12) hours += 12;
-      if (meridian === 'AM' && hours === 12) hours = 0;
-
-      return new Date(
-        parseInt(dateParts[0], 10),
-        parseInt(dateParts[1], 10) - 1,
-        parseInt(dateParts[2], 10),
-        hours,
-        minutes,
-        0
-      ).getTime();
-    }
-
-    /**
-     * Checks if at least 3.5 hours have passed since tipoff (or if the game date is prior to today).
-     */
-    function isPresserReady(game, todayStr) {
-      const tipoffTs = getGameTipoffTimestamp(game);
-      if (tipoffTs) {
-        const delayMs = 3.5 * 60 * 60 * 1000;
-        return Date.now() >= (tipoffTs + delayMs);
-      }
-      return game.isoDate < todayStr;
-    }
-
-    /**
-     * Predicts the Hail State Football Game Notes PDF URL.
-     */
-    function getPredictedNotesUrl(game) {
-      if ((game.sportKey || '').toLowerCase() !== 'football') return null;
-      if (game.result) return null; // Suppress completed games
-
-      const todayStr = getLocalTodayStr();
-      if (game.isoDate < todayStr) return null; // Suppress past games
-
-      const dateParts = (game.isoDate || '').split('-');
-      if (dateParts.length !== 3) return null;
-
-      const yyyy = dateParts[0];
-      const yy = yyyy.slice(-2);
-      const mm = dateParts[1];
-      const dd = dateParts[2];
-
-      // Calculate Wednesday of game week (3 days prior to Saturday)
-      const gameDate = new Date(parseInt(yyyy), parseInt(mm) - 1, parseInt(dd));
-      const wednesdayGameWeek = new Date(gameDate);
-      wednesdayGameWeek.setDate(gameDate.getDate() - 3);
-
-      const today = new Date();
-      today.setHours(0,0,0,0);
-
-      // Block notes if current date is before Wednesday of game week
-      if (today < wednesdayGameWeek) return null;
-
-      const abbrev = getOpponentAbbrev(game);
-      return `https://static.hailstate.com/custompages/pdf/fb/${yyyy}/${yy}FB_${mm}${dd}_${abbrev}_Notes.pdf`;
-    }
-
-    /**
-     * Verifies PDF availability asynchronously. Suppresses/hides button if unavailable.
-     */
-    function renderNotesButton(containerElement, notesUrl) {
-      if (!notesUrl || !containerElement) return;
-
-      fetch(notesUrl, { method: 'HEAD', mode: 'no-cors' })
-        .then(() => {
-          const link = document.createElement('a');
-          link.href = notesUrl;
-          link.target = '_blank';
-          link.rel = 'noopener';
-          link.className = 'card-notes-btn';
-          link.innerHTML = '📄 Notes';
-          containerElement.appendChild(link);
-        })
-        .catch(() => {
-          // Silently suppress button on missing notes or fetch errors
-        });
     }
 
     function updateToggleButtonState() {
@@ -358,6 +243,32 @@
         });
     }
 
+    function calculateRecords(games) {
+      let overallW = 0;
+      let overallL = 0;
+      let confW = 0;
+      let confL = 0;
+
+      games.forEach(game => {
+        if (!game.result) return;
+        const res = String(game.result).trim().toUpperCase();
+        const isWin = res.startsWith('W');
+        const isLoss = res.startsWith('L');
+        if (!isWin && !isLoss) return;
+
+        const isConf = isConferenceGame(game);
+        if (isWin) {
+          overallW += 1;
+          if (isConf) confW += 1;
+        } else if (isLoss) {
+          overallL += 1;
+          if (isConf) confL += 1;
+        }
+      });
+
+      return { overallW, overallL, confW, confL, hasResults: (overallW + overallL) > 0 };
+    }
+
     function buildSummaryText(games, selectedSport) {
       if (!games.length) {
         return selectedSport === 'all' ? 'No future games found for the selected sport.' : 'No games found for the selected sport.';
@@ -369,7 +280,10 @@
       const sportText = selectedSport === 'all' ? 'All sports' : sportLabels[selectedSport];
       const futureText = selectedSport === 'all' ? 'future games' : 'games';
 
-      return `${sportText}: ${totalGames} ${futureText} • ${homeGames} home • ${awayGames} away`;
+      const { overallW, overallL, confW, confL, hasResults } = calculateRecords(games);
+      const recordPart = hasResults ? ` • Record: ${overallW}-${overallL} (${confW}-${confL})` : '';
+
+      return `${sportText}: ${totalGames} ${futureText} • ${homeGames} home • ${awayGames} away${recordPart}`;
     }
 
     async function renderSchedule() {
@@ -390,15 +304,6 @@
       container.innerHTML = '';
 
       const todayStr = getLocalTodayStr();
-
-      // Identify the most recent completed basketball game (Jans or Purcell)
-      let latestCompletedBballGame = null;
-      if (selectedSport === 'mens-basketball' || selectedSport === 'womens-basketball') {
-        const completedBballGames = games.filter(g => Boolean(g.result));
-        if (completedBballGames.length > 0) {
-          latestCompletedBballGame = completedBballGames[completedBballGames.length - 1];
-        }
-      }
 
       games.forEach(game => {
         const broadcast = game.network || '';
@@ -438,14 +343,8 @@
           travelActionHtml = getTravelButtonHtml(abbrev, game.isoDate, !game.isHome);
         }
 
-        // Post-game Press Conference button (most recent completed MBB/WBB game after 3.5h delay)
-        let presserActionHtml = '';
-        if (latestCompletedBballGame && game === latestCompletedBballGame && isPresserReady(game, todayStr)) {
-          presserActionHtml = `<a href="https://www.youtube.com/@hailstate/videos" target="_blank" rel="noopener noreferrer" class="card-presser-btn">🎙️ Presser</a>`;
-        }
-
         const abbrev = getOpponentAbbrev(game);
-        const actionRowId = `action-row-${game.isoDate}-${abbrev}`;
+        const actionRowId = `action-row-${game.sportKey}-${game.isoDate}-${abbrev}`;
 
         card.innerHTML = `
           <div class="game-left">
@@ -462,19 +361,11 @@
             <span class="location-text">${game.location || 'Location TBD'}</span>
             <div class="action-row" id="${actionRowId}">
               ${travelActionHtml}
-              ${presserActionHtml}
             </div>
           </div>
         `;
 
         container.appendChild(card);
-
-        // Asynchronously check and append notes button side-by-side with travel action
-        const predictedNotesUrl = getPredictedNotesUrl(game);
-        if (predictedNotesUrl) {
-          const actionRow = card.querySelector(`#${actionRowId}`);
-          renderNotesButton(actionRow, predictedNotesUrl);
-        }
       });
     }
 
