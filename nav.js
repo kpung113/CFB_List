@@ -1,18 +1,19 @@
 // Shared Navigation Drawer & Header Menu Management
 const NAV_LINKS = [
   { title: "Basketball Board", url: "index.html" },
- { title: "CFB Board", url: "CFBBoard.html" },
+  { title: "CFB Board", url: "CFBBoard.html" },
   { title: "Game Grid", url: "grid.html" },
   { title: "MSU Schedule", url: "schedules.html" },
   { title: "Closest Away Games", url: "away.html" },
-  { title: "MSU Trip", url: "visit.html" }
+  { title: "MSU Trip", url: "visit.html" },
+  { title: "Press Conferences", url: "https://www.youtube.com/@hailstate/videos", external: true }
 ];
 
 function renderSharedNav() {
   // 1. Inject Nav Overlay & Drawer if missing
   if (!document.getElementById('navDrawer')) {
     const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-    
+
     const overlay = document.createElement('div');
     overlay.className = 'nav-overlay';
     overlay.id = 'navOverlay';
@@ -23,8 +24,10 @@ function renderSharedNav() {
     drawer.id = 'navDrawer';
 
     const linksHtml = NAV_LINKS.map(link => {
-      const isActive = currentPage === link.url ? 'class="active"' : '';
-      return `<li><a href="${link.url}" ${isActive}>${link.title}</a></li>`;
+      const isExternal = Boolean(link.external) || /^https?:\/\//i.test(link.url);
+      const isActive = !isExternal && currentPage === link.url ? 'class="active"' : '';
+      const extAttrs = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
+      return `<li><a href="${link.url}" ${isActive} ${extAttrs}>${link.title}</a></li>`;
     }).join('');
 
     drawer.innerHTML = `
