@@ -360,6 +360,14 @@
     // Global variable to store current computed windows for sorting
     let lastComputedWindows = [];
 
+    function getLocalTodayStr() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
     function updateToggleButtonState() {
       const btn = document.getElementById('fontToggleBtn');
       if (!btn) return;
@@ -407,10 +415,15 @@
         return;
       }
 
-      const homeGames = masterDataset.filter(ev => ev.isHome && checkedSports.includes(ev.sportKey));
+      const todayStr = getLocalTodayStr();
+      const homeGames = masterDataset.filter(ev =>
+        ev.isHome &&
+        checkedSports.includes(ev.sportKey) &&
+        ev.isoDate >= todayStr
+      );
 
       if (homeGames.length === 0) {
-        container.innerHTML = "<p style='color:var(--subtext);'>No home games found for selected filters.</p>";
+        container.innerHTML = "<p style='color:var(--subtext);'>No upcoming home games found for selected filters.</p>";
         return;
       }
 
