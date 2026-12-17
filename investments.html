@@ -9,23 +9,32 @@
     :root { --bg: #0b0c10; --card: #181920; --border: #272935; --text: #f8fafc; --sub: #94a3b8; --accent: #38bdf8; --gold: #84cc16; }
     * { box-sizing: border-box; }
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 16px; max-width: 680px; }
-    h1 { margin: 0 0 6px; font-size: 1.25rem; }
+    .nav-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 99; opacity: 0; visibility: hidden; pointer-events: none; transition: 0.2s; }
+    .nav-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .nav-drawer { position: fixed; top: 0; left: -260px; width: 260px; height: 100vh; background: #181920; border-right: 1px solid var(--border); z-index: 100; display: flex; flex-direction: column; transition: 0.3s; box-shadow: 4px 0 15px rgba(0, 0, 0, 0.5); }
+    .nav-drawer.open { left: 0; }
+    .drawer-header { padding: 14px 16px; font-weight: 800; font-size: 0.9rem; text-transform: uppercase; color: var(--accent); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-close { background: none; border: none; color: var(--sub); font-size: 1.3rem; cursor: pointer; }
+    .drawer-links { list-style: none; padding: 8px 0; margin: 0; display: flex; flex-direction: column; }
+    .drawer-links a { padding: 12px 18px; color: var(--text); text-decoration: none; font-size: 0.85rem; font-weight: 700; display: block; border-left: 3px solid transparent; }
+    .drawer-links a:hover, .drawer-links a.active { background: #222530; border-left-color: var(--accent); color: var(--accent); }
+    h1 { margin: 0 0 4px; font-size: 1.25rem; }
     .sub { color: var(--sub); font-size: 0.85rem; margin-bottom: 16px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .metric-label { font-size: 0.75rem; color: var(--sub); text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric-label { font-size: 0.72rem; color: var(--sub); text-transform: uppercase; letter-spacing: 0.04em; }
     .metric-val { font-size: 1.35rem; font-weight: 800; margin-top: 4px; }
     .discount-val { color: var(--gold); }
     .inputs { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
     label { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; color: var(--sub); }
     input { background: #10141b; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 0.9rem; width: 150px; }
-    button { background: var(--accent); color: #0b0c10; border: none; border-radius: 6px; padding: 9px 14px; font-weight: 800; font-size: 0.85rem; cursor: pointer; }
+    button.action-btn { background: var(--accent); color: #0b0c10; border: none; border-radius: 6px; padding: 9px 14px; font-weight: 800; font-size: 0.85rem; cursor: pointer; }
     .status { font-size: 0.78rem; color: var(--sub); margin-top: 10px; }
   </style>
 </head>
 <body>
   <h1>S&amp;P 500 52-Week High Test</h1>
-  <div class="sub">Standalone test page (not in navigation)</div>
+  <div class="sub">Personal test page</div>
 
   <div class="card">
     <div class="grid">
@@ -46,7 +55,7 @@
         <div class="metric-val discount-val" id="discountPct">—</div>
       </div>
     </div>
-    <div class="status" id="statusText">Loading...</div>
+    <div class="status" id="statusText">Enter prices below or tap Fetch Live.</div>
   </div>
 
   <div class="card">
@@ -59,8 +68,8 @@
         52-Week High
         <input type="number" id="inputHigh" step="0.01" placeholder="e.g. 7844.52">
       </label>
-      <button type="button" onclick="applyManualValues()">Recalculate</button>
-      <button type="button" onclick="loadLiveData()">Fetch Live</button>
+      <button type="button" class="action-btn" onclick="applyManualValues()">Recalculate</button>
+      <button type="button" class="action-btn" onclick="loadLiveData()">Fetch Live</button>
     </div>
   </div>
 
@@ -69,7 +78,7 @@
       const p = Number(price);
       const h = Number(high52w);
       if (!Number.isFinite(p) || !Number.isFinite(h) || p <= 0 || h <= 0) {
-        document.getElementById('statusText').innerText = 'Invalid price or 52-week high values.';
+        document.getElementById('statusText').innerText = 'Enter valid positive numbers for both Current Price and 52-Week High.';
         return;
       }
 
@@ -127,7 +136,7 @@
         }
       }
 
-      statusEl.innerText = 'Live endpoint blocked or unreachable in browser—enter values manually above.';
+      statusEl.innerText = 'Live data unavailable in browser—enter Current Price and 52-Week High manually and tap Recalculate.';
     }
 
     document.addEventListener('DOMContentLoaded', loadLiveData);
