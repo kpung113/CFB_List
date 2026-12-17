@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SPYM 52-Week High Test</title>
+  <title>SPYM 52-Week High &amp; 250-DMA Test</title>
   <script src="nav.js"></script>
   <style>
-    :root { --bg: #0b0c10; --card: #181920; --border: #272935; --text: #f8fafc; --sub: #94a3b8; --accent: #38bdf8; --gold: #84cc16; }
+    :root { --bg: #0b0c10; --card: #181920; --border: #272935; --text: #f8fafc; --sub: #94a3b8; --accent: #38bdf8; --gold: #84cc16; --green: #22c55e; --red: #ef4444; }
     * { box-sizing: border-box; }
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 16px; max-width: 680px; }
     .nav-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 99; opacity: 0; visibility: hidden; pointer-events: none; transition: 0.2s; }
@@ -23,17 +23,20 @@
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .metric-label { font-size: 0.72rem; color: var(--sub); text-transform: uppercase; letter-spacing: 0.04em; }
-    .metric-val { font-size: 1.35rem; font-weight: 800; margin-top: 4px; }
+    .metric-val { font-size: 1.3rem; font-weight: 800; margin-top: 4px; }
     .discount-val { color: var(--gold); }
+    .above-val { color: var(--green); }
+    .below-val { color: var(--red); }
+    .spread-sub { font-size: 0.75rem; color: var(--sub); margin-top: 2px; }
     .inputs { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
     label { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; color: var(--sub); }
-    input { background: #10141b; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 0.9rem; width: 150px; }
+    input { background: #10141b; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 0.9rem; width: 140px; }
     button.action-btn { background: var(--accent); color: #0b0c10; border: none; border-radius: 6px; padding: 9px 14px; font-weight: 800; font-size: 0.85rem; cursor: pointer; }
-    .status { font-size: 0.78rem; color: var(--sub); margin-top: 10px; }
+    .status { font-size: 0.78rem; color: var(--sub); margin-top: 12px; }
   </style>
 </head>
 <body>
-  <h1>SPYM 52-Week High Test</h1>
+  <h1>SPYM 52-Week High &amp; 250-DMA Test</h1>
   <div class="sub">Personal test page (not in navigation)</div>
 
   <div class="card">
@@ -54,6 +57,15 @@
         <div class="metric-label">Discount % (1 - Price / 52W High)</div>
         <div class="metric-val discount-val" id="discountPct">—</div>
       </div>
+      <div>
+        <div class="metric-label">250-Day Moving Average</div>
+        <div class="metric-val" id="ma250Val">—</div>
+      </div>
+      <div>
+        <div class="metric-label">vs. 250-Day MA</div>
+        <div class="metric-val" id="ma250Position">—</div>
+        <div class="spread-sub" id="ma250Spread"></div>
+      </div>
     </div>
     <div class="status" id="statusText">Loading...</div>
   </div>
@@ -68,17 +80,41 @@
         52-Week High
         <input type="number" id="inputHigh" step="0.01" value="92.00">
       </label>
+      <label>
+        250-Day MA
+        <input type="number" id="inputMa250" step="0.01" value="84.50">
+      </label>
       <button type="button" class="action-btn" onclick="applyManualValues()">Recalculate</button>
       <button type="button" class="action-btn" onclick="loadLiveData()">Fetch Live</button>
     </div>
   </div>
 
   <script>
-    function renderMetrics(price, high52w, sourceNote) {
+    function compute250Dma(closes, currentPrice) {
+      const validCloses = (closes || []).filter(v => typeof v === 'number' && Number.isFinite(v) && v > 0);
+      if (!validCloses.length) return null;
+
+      // Replace the final bar's close with live market price if available
+      const series = validCloses.slice();
+      if (typeof currentPrice === 'number' && Number.isFinite(currentPrice) && currentPrice > 0) {
+        series[series.length - 1] = currentPrice;
+      }
+
+      const slice250 = series.slice(-250);
+      const sum = slice250.reduce((acc, val) => acc + val, 0);
+      return {
+        value: sum / slice250.length,
+        count: slice250.length
+      };
+    }
+
+    function renderMetrics(price, high52w, ma250, sourceNote, maSampleCount = null) {
       const p = Number(price);
       const h = Number(high52w);
-      if (!Number.isFinite(p) || !Number.isFinite(h) || p <= 0 || h <= 0) {
-        document.getElementById('statusText').innerText = 'Enter valid positive numbers for both Current Price and 52-Week High.';
+      const ma = Number(ma250);
+
+      if (!Number.isFinite(p) || !Number.isFinite(h) || !Number.isFinite(ma) || p <= 0 || h <= 0 || ma <= 0) {
+        document.getElementById('statusText').innerText = 'Enter valid positive numbers for Current Price, 52-Week High, and 250-Day MA.';
         return;
       }
 
@@ -86,19 +122,44 @@
       const pctOfHigh = ratio * 100;
       const discountPct = (1 - ratio) * 100;
 
+      const diff = p - ma;
+      const diffPct = (diff / ma) * 100;
+      const posEl = document.getElementById('ma250Position');
+      const spreadEl = document.getElementById('ma250Spread');
+
+      posEl.classList.remove('above-val', 'below-val');
+      if (diff > 0.0001) {
+        posEl.innerText = 'ABOVE';
+        posEl.classList.add('above-val');
+      } else if (diff < -0.0001) {
+        posEl.innerText = 'BELOW';
+        posEl.classList.add('below-val');
+      } else {
+        posEl.innerText = 'AT MA';
+      }
+
+      const sign = diff >= 0 ? '+' : '-';
+      spreadEl.innerText = `${sign}$${Math.abs(diff).toFixed(2)} (${sign}${Math.abs(diffPct).toFixed(2)}%)`;
+
       document.getElementById('currentPrice').innerText = `$${p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       document.getElementById('high52w').innerText = `$${h.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       document.getElementById('pctOfHigh').innerText = `${pctOfHigh.toFixed(2)}%`;
       document.getElementById('discountPct').innerText = `${discountPct.toFixed(2)}%`;
+      document.getElementById('ma250Val').innerText = `$${ma.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
       document.getElementById('inputPrice').value = p.toFixed(2);
       document.getElementById('inputHigh').value = h.toFixed(2);
-      document.getElementById('statusText').innerText = sourceNote;
+      document.getElementById('inputMa250').value = ma.toFixed(2);
+
+      const sampleNote = maSampleCount ? ` (${maSampleCount}-day SMA)` : '';
+      document.getElementById('statusText').innerText = `${sourceNote}${sampleNote}`;
     }
 
     function applyManualValues() {
       const p = document.getElementById('inputPrice').value;
       const h = document.getElementById('inputHigh').value;
-      renderMetrics(p, h, 'Calculated from manual inputs');
+      const ma = document.getElementById('inputMa250').value;
+      renderMetrics(p, h, ma, 'Calculated from manual inputs');
     }
 
     async function fetchChartJson(url) {
@@ -123,12 +184,16 @@
           const data = await fetchChartJson(ep);
           const result = data?.chart?.result?.[0];
           const metaPrice = result?.meta?.regularMarketPrice;
-          const highs = result?.indicators?.quote?.[0]?.high || [];
+          const quote = result?.indicators?.quote?.[0] || {};
+          const highs = quote.high || [];
+          const closes = quote.close || [];
+
           const validHighs = highs.filter(v => typeof v === 'number' && Number.isFinite(v));
           const computedHigh = validHighs.length ? Math.max(...validHighs) : result?.meta?.fiftyTwoWeekHigh;
+          const maCalc = compute250Dma(closes, metaPrice);
 
-          if (typeof metaPrice === 'number' && typeof computedHigh === 'number') {
-            renderMetrics(metaPrice, computedHigh, `Live via ${new URL(ep).hostname}`);
+          if (typeof metaPrice === 'number' && typeof computedHigh === 'number' && maCalc) {
+            renderMetrics(metaPrice, computedHigh, maCalc.value, `Live via ${new URL(ep).hostname}`, maCalc.count);
             return;
           }
         } catch (_) {
@@ -138,7 +203,8 @@
 
       const fallbackPrice = document.getElementById('inputPrice').value || '81.60';
       const fallbackHigh = document.getElementById('inputHigh').value || '92.00';
-      renderMetrics(fallbackPrice, fallbackHigh, 'Live fetch blocked in browser—showing baseline SPYM snapshot');
+      const fallbackMa = document.getElementById('inputMa250').value || '84.50';
+      renderMetrics(fallbackPrice, fallbackHigh, fallbackMa, 'Live fetch blocked in browser—showing baseline SPYM values');
     }
 
     document.addEventListener('DOMContentLoaded', loadLiveData);
