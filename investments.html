@@ -3,41 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SPYM 52-Week High &amp; 250-DMA Test</title>
-  <script src="nav.js"></script>
+  <title>SPYM Drawdown, 250-DMA &amp; Returns</title>
   <style>
     :root { --bg: #0b0c10; --card: #181920; --border: #272935; --text: #f8fafc; --sub: #94a3b8; --accent: #38bdf8; --gold: #84cc16; --green: #22c55e; --red: #ef4444; }
     * { box-sizing: border-box; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 16px; max-width: 680px; }
-    .nav-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 99; opacity: 0; visibility: hidden; pointer-events: none; transition: 0.2s; }
-    .nav-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
-    .nav-drawer { position: fixed; top: 0; left: -260px; width: 260px; height: 100vh; background: #181920; border-right: 1px solid var(--border); z-index: 100; display: flex; flex-direction: column; transition: 0.3s; box-shadow: 4px 0 15px rgba(0, 0, 0, 0.5); }
-    .nav-drawer.open { left: 0; }
-    .drawer-header { padding: 14px 16px; font-weight: 800; font-size: 0.9rem; text-transform: uppercase; color: var(--accent); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    .drawer-close { background: none; border: none; color: var(--sub); font-size: 1.3rem; cursor: pointer; }
-    .drawer-links { list-style: none; padding: 8px 0; margin: 0; display: flex; flex-direction: column; }
-    .drawer-links a { padding: 12px 18px; color: var(--text); text-decoration: none; font-size: 0.85rem; font-weight: 700; display: block; border-left: 3px solid transparent; }
-    .drawer-links a:hover, .drawer-links a.active { background: #222530; border-left-color: var(--accent); color: var(--accent); }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 16px; max-width: 720px; }
     h1 { margin: 0 0 4px; font-size: 1.25rem; }
     .sub { color: var(--sub); font-size: 0.85rem; margin-bottom: 16px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .metric-label { font-size: 0.72rem; color: var(--sub); text-transform: uppercase; letter-spacing: 0.04em; }
-    .metric-val { font-size: 1.3rem; font-weight: 800; margin-top: 4px; }
+    .metric-val { font-size: 1.25rem; font-weight: 800; margin-top: 4px; }
     .discount-val { color: var(--gold); }
     .above-val { color: var(--green); }
     .below-val { color: var(--red); }
     .spread-sub { font-size: 0.75rem; color: var(--sub); margin-top: 2px; }
-    .inputs { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
-    label { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; color: var(--sub); }
-    input { background: #10141b; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 0.9rem; width: 140px; }
-    button.action-btn { background: var(--accent); color: #0b0c10; border: none; border-radius: 6px; padding: 9px 14px; font-weight: 800; font-size: 0.85rem; cursor: pointer; }
-    .status { font-size: 0.78rem; color: var(--sub); margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th { padding: 6px 0; color: var(--sub); font-size: 0.75rem; text-transform: uppercase; border-bottom: 1px solid var(--border); text-align: left; }
+    td { padding: 7px 0; border-bottom: 1px solid #222530; }
+    tr:last-child td { border-bottom: none; }
+    .num-col { text-align: right; font-weight: 700; }
+    .inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 0.75rem; color: var(--sub); }
+    input { background: #10141b; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 7px 9px; font-size: 0.88rem; width: 100%; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    button { background: var(--accent); color: #0b0c10; border: none; border-radius: 6px; padding: 8px 12px; font-weight: 800; font-size: 0.82rem; cursor: pointer; }
+    button.secondary { background: #222530; color: var(--text); border: 1px solid var(--border); }
+    .status { font-size: 0.78rem; color: var(--sub); margin-top: 10px; }
   </style>
 </head>
 <body>
-  <h1>SPYM 52-Week High &amp; 250-DMA Test</h1>
-  <div class="sub">Personal test page (not in navigation)</div>
+  <h1>SPYM Drawdown, 250-DMA &amp; Returns</h1>
+  <div class="sub">Single-file HTML test • Dividends reinvested (DRIP)</div>
 
   <div class="card">
     <div class="grid">
@@ -50,164 +47,272 @@
         <div class="metric-val" id="high52w">—</div>
       </div>
       <div>
-        <div class="metric-label">% of 52-Week High</div>
-        <div class="metric-val" id="pctOfHigh">—</div>
+        <div class="metric-label">52-Week Low</div>
+        <div class="metric-val" id="low52w">—</div>
       </div>
       <div>
         <div class="metric-label">Discount % (1 - Price / 52W High)</div>
         <div class="metric-val discount-val" id="discountPct">—</div>
       </div>
       <div>
-        <div class="metric-label">250-Day Moving Average</div>
-        <div class="metric-val" id="ma250Val">—</div>
+        <div class="metric-label">% of 52-Week High</div>
+        <div class="metric-val" id="pctOfHigh">—</div>
       </div>
       <div>
-        <div class="metric-label">vs. 250-Day MA</div>
-        <div class="metric-val" id="ma250Position">—</div>
-        <div class="spread-sub" id="ma250Spread"></div>
+        <div class="metric-label">250-Day MA &amp; Position</div>
+        <div class="metric-val" id="ma250Val">—</div>
+        <div class="spread-sub" id="ma250Status"></div>
       </div>
     </div>
     <div class="status" id="statusText">Loading...</div>
   </div>
 
   <div class="card">
+    <div class="metric-label" style="margin-bottom: 6px;">Annualized Total Return (Dividends Reinvested)</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Period</th>
+          <th class="num-col">Annualized Return</th>
+        </tr>
+      </thead>
+      <tbody id="returnsBody"></tbody>
+    </table>
+    <div class="status" id="returnsNote"></div>
+  </div>
+
+  <div class="card">
+    <div class="metric-label" style="margin-bottom: 8px;">Overrides (Saved Locally in Browser)</div>
     <div class="inputs">
-      <label>
-        Current Price
-        <input type="number" id="inputPrice" step="0.01" value="81.60">
-      </label>
-      <label>
-        52-Week High
-        <input type="number" id="inputHigh" step="0.01" value="92.00">
-      </label>
-      <label>
-        250-Day MA
-        <input type="number" id="inputMa250" step="0.01" value="84.50">
-      </label>
-      <button type="button" class="action-btn" onclick="applyManualValues()">Recalculate</button>
-      <button type="button" class="action-btn" onclick="loadLiveData()">Fetch Live</button>
+      <label>Current Price<input type="number" id="inPrice" step="0.01"></label>
+      <label>52-Week High<input type="number" id="inHigh" step="0.01"></label>
+      <label>52-Week Low<input type="number" id="inLow" step="0.01"></label>
+      <label>250-Day MA<input type="number" id="inMa250" step="0.01"></label>
+      <label>1Y Return %<input type="number" id="inR1" step="0.01"></label>
+      <label>3Y Return %<input type="number" id="inR3" step="0.01"></label>
+      <label>5Y Return %<input type="number" id="inR5" step="0.01"></label>
+      <label>10Y Return %<input type="number" id="inR10" step="0.01"></label>
+      <label>15Y Return %<input type="number" id="inR15" step="0.01"></label>
+    </div>
+    <div class="btn-row">
+      <button type="button" onclick="saveManualOverrides()">Save &amp; Recalculate</button>
+      <button type="button" class="secondary" onclick="tryLiveFetch()">Try Live Fetch</button>
+      <button type="button" class="secondary" onclick="resetDefaults()">Reset Defaults</button>
     </div>
   </div>
 
   <script>
-    function compute250Dma(closes, currentPrice) {
-      const validCloses = (closes || []).filter(v => typeof v === 'number' && Number.isFinite(v) && v > 0);
-      if (!validCloses.length) return null;
+    const STORAGE_KEY = 'spymStandaloneTestState_v1';
+    const DEFAULTS = {
+      asOf: '2026-12-15',
+      currentPrice: 81.60,
+      high52w: 92.00,
+      low52w: 74.06,
+      ma250: 84.50,
+      returns: { 1: 2.31, 3: 14.93, 5: 9.43, 10: 13.62, 15: 14.28 },
+      source: 'Baseline SPYM snapshot'
+    };
 
-      // Replace the final bar's close with live market price if available
-      const series = validCloses.slice();
-      if (typeof currentPrice === 'number' && Number.isFinite(currentPrice) && currentPrice > 0) {
-        series[series.length - 1] = currentPrice;
-      }
-
-      const slice250 = series.slice(-250);
-      const sum = slice250.reduce((acc, val) => acc + val, 0);
-      return {
-        value: sum / slice250.length,
-        count: slice250.length
-      };
+    function fmtMoney(n) {
+      return `$${Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
 
-    function renderMetrics(price, high52w, ma250, sourceNote, maSampleCount = null) {
-      const p = Number(price);
-      const h = Number(high52w);
-      const ma = Number(ma250);
+    function fillInputs(state) {
+      document.getElementById('inPrice').value = state.currentPrice;
+      document.getElementById('inHigh').value = state.high52w;
+      document.getElementById('inLow').value = state.low52w;
+      document.getElementById('inMa250').value = state.ma250;
+      document.getElementById('inR1').value = state.returns[1] ?? '';
+      document.getElementById('inR3').value = state.returns[3] ?? '';
+      document.getElementById('inR5').value = state.returns[5] ?? '';
+      document.getElementById('inR10').value = state.returns[10] ?? '';
+      document.getElementById('inR15').value = state.returns[15] ?? '';
+    }
 
-      if (!Number.isFinite(p) || !Number.isFinite(h) || !Number.isFinite(ma) || p <= 0 || h <= 0 || ma <= 0) {
-        document.getElementById('statusText').innerText = 'Enter valid positive numbers for Current Price, 52-Week High, and 250-Day MA.';
+    function render(state) {
+      const p = Number(state.currentPrice);
+      const h = Number(state.high52w);
+      const l = Number(state.low52w);
+      const ma = Number(state.ma250);
+
+      const pctOfHigh = (p / h) * 100;
+      const discountPct = (1 - (p / h)) * 100;
+      const diff = p - ma;
+      const diffPct = (diff / ma) * 100;
+      const sign = diff >= 0 ? '+' : '-';
+
+      document.getElementById('currentPrice').innerText = fmtMoney(p);
+      document.getElementById('high52w').innerText = fmtMoney(h);
+      document.getElementById('low52w').innerText = Number.isFinite(l) && l > 0 ? fmtMoney(l) : '—';
+      document.getElementById('pctOfHigh').innerText = `${pctOfHigh.toFixed(2)}%`;
+      document.getElementById('discountPct').innerText = `${discountPct.toFixed(2)}%`;
+      document.getElementById('ma250Val').innerText = fmtMoney(ma);
+
+      const posEl = document.getElementById('ma250Status');
+      posEl.classList.remove('above-val', 'below-val');
+      if (diff > 0.0001) {
+        posEl.innerText = `ABOVE (${sign}${fmtMoney(Math.abs(diff))} / ${sign}${Math.abs(diffPct).toFixed(2)}%)`;
+        posEl.classList.add('above-val');
+      } else if (diff < -0.0001) {
+        posEl.innerText = `BELOW (${sign}${fmtMoney(Math.abs(diff))} / ${sign}${Math.abs(diffPct).toFixed(2)}%)`;
+        posEl.classList.add('below-val');
+      } else {
+        posEl.innerText = 'AT 250-DMA (0.00%)';
+      }
+
+      const periods = [1, 3, 5, 10, 15];
+      document.getElementById('returnsBody').innerHTML = periods.map(yr => {
+        const val = state.returns[yr];
+        const text = (typeof val === 'number' && Number.isFinite(val)) ? `${val.toFixed(2)}%` : '—';
+        return `<tr><td>${yr}-Year</td><td class="num-col">${text}</td></tr>`;
+      }).join('');
+
+      document.getElementById('statusText').innerText = `${state.source} • As of ${state.asOf}`;
+      document.getElementById('returnsNote').innerText = 'Annualized total return with dividends reinvested (DRIP)';
+      fillInputs(state);
+    }
+
+    function saveManualOverrides() {
+      const parseOpt = id => {
+        const raw = document.getElementById(id).value.trim();
+        if (raw === '') return null;
+        const n = Number(raw);
+        return Number.isFinite(n) ? n : null;
+      };
+
+      const p = parseOpt('inPrice');
+      const h = parseOpt('inHigh');
+      const l = parseOpt('inLow');
+      const ma = parseOpt('inMa250');
+
+      if (!p || !h || !ma || p <= 0 || h <= 0 || ma <= 0) {
+        document.getElementById('statusText').innerText = 'Current Price, 52-Week High, and 250-Day MA must be positive numbers.';
         return;
       }
 
-      const ratio = p / h;
-      const pctOfHigh = ratio * 100;
-      const discountPct = (1 - ratio) * 100;
+      const state = {
+        asOf: new Date().toISOString().slice(0, 10),
+        currentPrice: p,
+        high52w: h,
+        low52w: l && l > 0 ? l : DEFAULTS.low52w,
+        ma250: ma,
+        returns: {
+          1: parseOpt('inR1'),
+          3: parseOpt('inR3'),
+          5: parseOpt('inR5'),
+          10: parseOpt('inR10'),
+          15: parseOpt('inR15')
+        },
+        source: 'Saved browser override'
+      };
 
-      const diff = p - ma;
-      const diffPct = (diff / ma) * 100;
-      const posEl = document.getElementById('ma250Position');
-      const spreadEl = document.getElementById('ma250Spread');
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      render(state);
+    }
 
-      posEl.classList.remove('above-val', 'below-val');
-      if (diff > 0.0001) {
-        posEl.innerText = 'ABOVE';
-        posEl.classList.add('above-val');
-      } else if (diff < -0.0001) {
-        posEl.innerText = 'BELOW';
-        posEl.classList.add('below-val');
-      } else {
-        posEl.innerText = 'AT MA';
+    function resetDefaults() {
+      localStorage.removeItem(STORAGE_KEY);
+      render(DEFAULTS);
+    }
+
+    function computeAnnualizedFromSeries(timestamps, adjCloses, endPrice, years) {
+      if (!Array.isArray(adjCloses) || !adjCloses.length || !Number.isFinite(endPrice) || endPrice <= 0) return null;
+      const lastIdx = adjCloses.length - 1;
+      const lastTs = timestamps?.[lastIdx] || Math.floor(Date.now() / 1000);
+      const targetTs = lastTs - (years * 365.25 * 24 * 3600);
+
+      let bestIdx = -1;
+      let bestDiff = Infinity;
+      for (let i = 0; i < adjCloses.length; i++) {
+        const val = adjCloses[i];
+        const ts = timestamps?.[i];
+        if (typeof val === 'number' && Number.isFinite(val) && val > 0 && typeof ts === 'number') {
+          const diff = Math.abs(ts - targetTs);
+          if (diff < bestDiff) {
+            bestDiff = diff;
+            bestIdx = i;
+          }
+        }
       }
 
-      const sign = diff >= 0 ? '+' : '-';
-      spreadEl.innerText = `${sign}$${Math.abs(diff).toFixed(2)} (${sign}${Math.abs(diffPct).toFixed(2)}%)`;
-
-      document.getElementById('currentPrice').innerText = `$${p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      document.getElementById('high52w').innerText = `$${h.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      document.getElementById('pctOfHigh').innerText = `${pctOfHigh.toFixed(2)}%`;
-      document.getElementById('discountPct').innerText = `${discountPct.toFixed(2)}%`;
-      document.getElementById('ma250Val').innerText = `$${ma.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-
-      document.getElementById('inputPrice').value = p.toFixed(2);
-      document.getElementById('inputHigh').value = h.toFixed(2);
-      document.getElementById('inputMa250').value = ma.toFixed(2);
-
-      const sampleNote = maSampleCount ? ` (${maSampleCount}-day SMA)` : '';
-      document.getElementById('statusText').innerText = `${sourceNote}${sampleNote}`;
+      // Only accept if history actually reaches within 45 days of the target lookback
+      if (bestIdx < 0 || bestDiff > 45 * 24 * 3600) return null;
+      const startVal = adjCloses[bestIdx];
+      const endVal = adjCloses[lastIdx];
+      const scale = endPrice / endVal;
+      const adjustedEnd = endVal * scale;
+      return ((Math.pow(adjustedEnd / startVal, 1 / years) - 1) * 100);
     }
 
-    function applyManualValues() {
-      const p = document.getElementById('inputPrice').value;
-      const h = document.getElementById('inputHigh').value;
-      const ma = document.getElementById('inputMa250').value;
-      renderMetrics(p, h, ma, 'Calculated from manual inputs');
-    }
-
-    async function fetchChartJson(url) {
-      const res = await fetch(url, { cache: 'no-store' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json();
-    }
-
-    async function loadLiveData() {
+    async function tryLiveFetch() {
       const statusEl = document.getElementById('statusText');
-      statusEl.innerText = 'Fetching SPYM 1-year history...';
+      statusEl.innerText = 'Attempting live browser fetch for SPYM...';
 
-      const yahooUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/SPYM?range=1y&interval=1d';
-      const endpoints = [
-        yahooUrl,
-        `https://corsproxy.io/?${encodeURIComponent(yahooUrl)}`,
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(yahooUrl)}`
+      const yUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/SPYM?range=15y&interval=1d';
+      const urls = [
+        yUrl,
+        `https://corsproxy.io/?${encodeURIComponent(yUrl)}`,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(yUrl)}`
       ];
 
-      for (const ep of endpoints) {
+      for (const u of urls) {
         try {
-          const data = await fetchChartJson(ep);
-          const result = data?.chart?.result?.[0];
-          const metaPrice = result?.meta?.regularMarketPrice;
-          const quote = result?.indicators?.quote?.[0] || {};
-          const highs = quote.high || [];
-          const closes = quote.close || [];
+          const res = await fetch(u, { cache: 'no-store' });
+          if (!res.ok) continue;
+          const json = await res.json();
+          const r = json?.chart?.result?.[0];
+          const price = r?.meta?.regularMarketPrice;
+          const highs = (r?.indicators?.quote?.[0]?.high || []).filter(v => typeof v === 'number' && Number.isFinite(v));
+          const lows = (r?.indicators?.quote?.[0]?.low || []).filter(v => typeof v === 'number' && Number.isFinite(v) && v > 0);
+          const closes = (r?.indicators?.quote?.[0]?.close || []).filter(v => typeof v === 'number' && Number.isFinite(v) && v > 0);
+          const adjCloses = r?.indicators?.adjclose?.[0]?.adjclose || closes;
+          const timestamps = r?.timestamp || [];
 
-          const validHighs = highs.filter(v => typeof v === 'number' && Number.isFinite(v));
-          const computedHigh = validHighs.length ? Math.max(...validHighs) : result?.meta?.fiftyTwoWeekHigh;
-          const maCalc = compute250Dma(closes, metaPrice);
+          if (typeof price !== 'number' || closes.length < 20) continue;
 
-          if (typeof metaPrice === 'number' && typeof computedHigh === 'number' && maCalc) {
-            renderMetrics(metaPrice, computedHigh, maCalc.value, `Live via ${new URL(ep).hostname}`, maCalc.count);
-            return;
-          }
+          // Approximate last 252 trading sessions for 52-week range & 250-DMA
+          const lastYearHighs = highs.slice(-252);
+          const lastYearLows = lows.slice(-252);
+          const maSlice = closes.slice(-250);
+          const ma250 = maSlice.reduce((a, b) => a + b, 0) / maSlice.length;
+
+          const currentSaved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          const baseReturns = currentSaved?.returns || DEFAULTS.returns;
+          const fetchedReturns = {
+            1: computeAnnualizedFromSeries(timestamps, adjCloses, price, 1) ?? baseReturns[1],
+            3: computeAnnualizedFromSeries(timestamps, adjCloses, price, 3) ?? baseReturns[3],
+            5: computeAnnualizedFromSeries(timestamps, adjCloses, price, 5) ?? baseReturns[5],
+            10: computeAnnualizedFromSeries(timestamps, adjCloses, price, 10) ?? baseReturns[10],
+            15: computeAnnualizedFromSeries(timestamps, adjCloses, price, 15) ?? baseReturns[15]
+          };
+
+          const nextState = {
+            asOf: new Date().toISOString().slice(0, 10),
+            currentPrice: price,
+            high52w: lastYearHighs.length ? Math.max(...lastYearHighs) : DEFAULTS.high52w,
+            low52w: lastYearLows.length ? Math.min(...lastYearLows) : DEFAULTS.low52w,
+            ma250,
+            returns: fetchedReturns,
+            source: `Live via ${new URL(u).hostname}`
+          };
+
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+          render(nextState);
+          return;
         } catch (_) {
           // Try next endpoint
         }
       }
 
-      const fallbackPrice = document.getElementById('inputPrice').value || '81.60';
-      const fallbackHigh = document.getElementById('inputHigh').value || '92.00';
-      const fallbackMa = document.getElementById('inputMa250').value || '84.50';
-      renderMetrics(fallbackPrice, fallbackHigh, fallbackMa, 'Live fetch blocked in browser—showing baseline SPYM values');
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      render({ ...(saved || DEFAULTS), source: saved ? `${saved.source} (live fetch unavailable)` : `${DEFAULTS.source} (live fetch unavailable)` });
     }
 
-    document.addEventListener('DOMContentLoaded', loadLiveData);
+    document.addEventListener('DOMContentLoaded', () => {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      render(saved || DEFAULTS);
+      tryLiveFetch();
+    });
   </script>
 </body>
 </html>
