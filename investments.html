@@ -3,408 +3,208 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SPYM, SCHG &amp; SCHD Drawdown, 250-DMA &amp; Returns</title>
+  <title>ETF Drawdown, 250-DMA &amp; Returns</title>
   <style>
     :root { --bg: #0b0c10; --card: #181920; --border: #272935; --text: #f8fafc; --sub: #94a3b8; --accent: #38bdf8; --gold: #84cc16; --green: #22c55e; --red: #ef4444; }
     * { box-sizing: border-box; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 16px; max-width: 760px; }
-    h1 { margin: 0 0 4px; font-size: 1.25rem; }
-    .sub { color: var(--sub); font-size: 0.85rem; margin-bottom: 14px; }
-    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .ticker-section { border: 1px solid #2e3242; border-radius: 12px; padding: 14px; margin-bottom: 20px; background: rgba(24, 25, 32, 0.55); }
-    .ticker-heading { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
-    .ticker-heading h2 { margin: 0; font-size: 1.1rem; color: var(--accent); }
-    .ticker-meta { font-size: 0.75rem; color: var(--sub); }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 14px; max-width: 740px; }
+    h1 { margin: 0 0 4px; font-size: 1.2rem; }
+    h2 { margin: 0; font-size: 1.05rem; color: var(--accent); }
+    .sub, .meta, .status, .spread { color: var(--sub); font-size: 0.76rem; }
+    .sub { margin-bottom: 12px; font-size: 0.84rem; }
+    .bar, .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .sec { border: 1px solid #2e3242; border-radius: 12px; padding: 12px; margin-bottom: 16px; background: rgba(24,25,32,0.55); }
+    .sec-hd { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
     .card:last-child { margin-bottom: 0; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .metric-label { font-size: 0.72rem; color: var(--sub); text-transform: uppercase; letter-spacing: 0.04em; }
-    .metric-val { font-size: 1.25rem; font-weight: 800; margin-top: 4px; }
-    .discount-val { color: var(--gold); }
-    .above-val { color: var(--green); }
-    .below-val { color: var(--red); }
-    .spread-sub { font-size: 0.75rem; color: var(--sub); margin-top: 2px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th { padding: 6px 0; color: var(--sub); font-size: 0.75rem; text-transform: uppercase; border-bottom: 1px solid var(--border); text-align: left; }
-    td { padding: 7px 0; border-bottom: 1px solid #222530; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .lbl { font-size: 0.7rem; color: var(--sub); text-transform: uppercase; }
+    .val { font-size: 1.2rem; font-weight: 800; margin-top: 2px; }
+    .gold { color: var(--gold); }
+    .up { color: var(--green); }
+    .dn { color: var(--red); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 6px 0; border-bottom: 1px solid #222530; }
+    th { color: var(--sub); font-size: 0.72rem; text-transform: uppercase; text-align: left; }
     tr:last-child td { border-bottom: none; }
-    .num-col { text-align: right; font-weight: 700; }
-    .inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 10px; }
-    label { display: flex; flex-direction: column; gap: 4px; font-size: 0.74rem; color: var(--sub); }
-    input { background: #10141b; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 7px 9px; font-size: 0.86rem; width: 100%; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    button { background: var(--accent); color: #0b0c10; border: none; border-radius: 6px; padding: 8px 12px; font-weight: 800; font-size: 0.82rem; cursor: pointer; }
-    button.secondary { background: #222530; color: var(--text); border: 1px solid var(--border); }
-    .status { font-size: 0.78rem; color: var(--sub); margin-top: 10px; }
+    .r { text-align: right; font-weight: 700; }
+    .inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    label { display: flex; flex-direction: column; gap: 3px; font-size: 0.72rem; color: var(--sub); }
+    input { background: #10141b; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font-size: 0.85rem; width: 100%; }
+    button { background: var(--accent); color: #0b0c10; border: 0; border-radius: 6px; padding: 7px 11px; font-weight: 800; font-size: 0.8rem; cursor: pointer; }
+    button.alt { background: #222530; color: var(--text); border: 1px solid var(--border); }
+    .status { margin-top: 8px; }
   </style>
 </head>
 <body>
-  <h1>SPYM, SCHG &amp; SCHD Tracker</h1>
-  <div class="sub">Single-file HTML test • Stacked by ticker • Dividends reinvested (DRIP)</div>
-
-  <div class="top-actions">
-    <button type="button" onclick="fetchAllLive()">Fetch Live (All 3)</button>
-    <button type="button" class="secondary" onclick="resetAllDefaults()">Reset All Defaults</button>
+  <h1>SPYM, SCHG, SCHD, SGOV &amp; VUSB</h1>
+  <div class="sub">Compact single-file test • DRIP total returns</div>
+  <div class="bar">
+    <button type="button" onclick="fetchAll()">Fetch Live (All 5)</button>
+    <button type="button" class="alt" onclick="resetAll()">Reset All</button>
   </div>
-
-  <div id="stackedContainer"></div>
+  <div id="app"></div>
 
   <script>
-    const TICKERS = ['SPYM', 'SCHG', 'SCHD'];
-    const STORAGE_PREFIX = 'etfStackedTestState_v1_';
-
+    const KEY_PREFIX = 'etfTestCompact_v1_';
     const DEFAULTS = {
-      SPYM: {
-        symbol: 'SPYM',
-        name: 'SPDR Portfolio S&P 500 ETF',
-        asOf: '2026-12-15',
-        currentPrice: 81.60,
-        high52w: 92.00,
-        low52w: 74.06,
-        ma250: 84.50,
-        returns: { 1: 2.31, 3: 14.93, 5: 9.43, 10: 13.62, 15: 14.28 },
-        source: 'Baseline SPYM snapshot'
-      },
-      SCHG: {
-        symbol: 'SCHG',
-        name: 'Schwab U.S. Large-Cap Growth ETF',
-        asOf: '2026-12-15',
-        currentPrice: 31.50,
-        high52w: 36.20,
-        low52w: 26.40,
-        ma250: 32.10,
-        returns: { 1: null, 3: null, 5: null, 10: null, 15: null },
-        source: 'Baseline SCHG placeholder (update or fetch live)'
-      },
-      SCHD: {
-        symbol: 'SCHD',
-        name: 'Schwab U.S. Dividend Equity ETF',
-        asOf: '2026-12-15',
-        currentPrice: 28.40,
-        high52w: 31.00,
-        low52w: 25.20,
-        ma250: 28.10,
-        returns: { 1: null, 3: null, 5: null, 10: null, 15: null },
-        source: 'Baseline SCHD placeholder (update or fetch live)'
-      }
+      SPYM: { type: 'eq', name: 'SPDR Portfolio S&P 500 ETF', asOf: '2026-12-15', price: 81.60, high52w: 92.00, low52w: 74.06, ma250: 84.50, r: { 1: 2.31, 3: 14.93, 5: 9.43, 10: 13.62, 15: 14.28 }, src: 'Baseline SPYM' },
+      SCHG: { type: 'eq', name: 'Schwab U.S. Large-Cap Growth ETF', asOf: '2026-12-16', price: 31.50, high52w: 36.20, low52w: 26.40, ma250: 32.10, r: { 1: 0, 3: 0, 5: 0, 10: 0, 15: 0 }, src: 'Baseline SCHG' },
+      SCHD: { type: 'eq', name: 'Schwab U.S. Dividend Equity ETF', asOf: '2026-12-16', price: 28.40, high52w: 31.00, low52w: 25.20, ma250: 28.10, r: { 1: 0, 3: 0, 5: 0, 10: 0, 15: 0 }, src: 'Baseline SCHD' },
+      SGOV: { type: 'bd', name: 'iShares 0-3 Month Treasury Bond ETF', asOf: '2026-12-16', price: 100.56, high52w: 100.74, low52w: 100.27, ma250: 100.42, r30d: 3.98, rTtm: 3.64, src: 'Baseline SGOV' },
+      VUSB: { type: 'bd', name: 'Vanguard Ultra-Short Bond ETF', asOf: '2026-12-16', price: 49.44, high52w: 50.00, low52w: 49.32, ma250: 49.55, r30d: 4.30, rTtm: 3.45, src: 'Baseline VUSB' }
     };
+    const SYMS = Object.keys(DEFAULTS);
+    const money = n => `$${Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    const numOr = (v, fb) => (typeof v === 'number' && Number.isFinite(v)) ? v : fb;
 
-    function fmtMoney(n) {
-      return `$${Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-    }
-
-    function storageKey(sym) {
-      return `${STORAGE_PREFIX}${sym}`;
-    }
-
-    function loadState(sym) {
-      const base = DEFAULTS[sym];
+    function load(s) {
+      const b = DEFAULTS[s];
       try {
-        const raw = localStorage.getItem(storageKey(sym));
-        if (!raw) return { ...base, returns: { ...base.returns } };
-        const parsed = JSON.parse(raw);
-        return {
-          ...base,
-          ...parsed,
-          returns: { ...base.returns, ...(parsed.returns || {}) }
-        };
-      } catch (_) {
-        return { ...base, returns: { ...base.returns } };
-      }
+        const d = JSON.parse(localStorage.getItem(KEY_PREFIX + s) || 'null') || {};
+        return b.type === 'bd'
+          ? { ...b, ...d, r30d: numOr(d.r30d, b.r30d), rTtm: numOr(d.rTtm, b.rTtm) }
+          : { ...b, ...d, r: { ...b.r, ...(d.r || {}) } };
+      } catch { return { ...b, r: b.r ? { ...b.r } : undefined }; }
     }
 
-    function saveState(sym, state) {
-      localStorage.setItem(storageKey(sym), JSON.stringify(state));
-    }
+    function save(s, d) { localStorage.setItem(KEY_PREFIX + s, JSON.stringify(d)); }
 
-    function buildSections() {
-      const container = document.getElementById('stackedContainer');
-      container.innerHTML = TICKERS.map(sym => {
-        const base = DEFAULTS[sym];
-        return `
-          <section class="ticker-section" id="section-${sym}">
-            <div class="ticker-heading">
-              <h2>${sym}</h2>
-              <span class="ticker-meta">${base.name}</span>
+    function buildUI() {
+      document.getElementById('app').innerHTML = SYMS.map(s => {
+        const b = DEFAULTS[s], isBd = b.type === 'bd';
+        const retInputs = isBd
+          ? `<label>30-Day %<input type="number" step="0.01" id="r30-${s}"></label><label>TTM %<input type="number" step="0.01" id="rttm-${s}"></label>`
+          : [1,3,5,10,15].map(y => `<label>${y}Y %<input type="number" step="0.01" id="r${y}-${s}"></label>`).join('');
+        return `<section class="sec">
+          <div class="sec-hd"><h2>${s}</h2><span class="meta">${b.name}</span></div>
+          <div class="card"><div class="grid">
+            <div><div class="lbl">Current Price</div><div class="val" id="p-${s}">—</div></div>
+            <div><div class="lbl">52-Week High</div><div class="val" id="h-${s}">—</div></div>
+            <div><div class="lbl">52-Week Low</div><div class="val" id="l-${s}">—</div></div>
+            <div><div class="lbl">Discount %</div><div class="val gold" id="disc-${s}">—</div></div>
+            <div><div class="lbl">% of 52W High</div><div class="val" id="pcth-${s}">—</div></div>
+            <div><div class="lbl">250-Day MA</div><div class="val" id="ma-${s}">—</div><div class="spread" id="mas-${s}"></div></div>
+          </div><div class="status" id="st-${s}"></div></div>
+          <div class="card"><div class="lbl" style="margin-bottom:6px">${isBd ? '30-Day & TTM Return / Yield' : 'Annualized DRIP Return'}</div>
+            <table><thead><tr><th>Period</th><th class="r">Return</th></tr></thead><tbody id="tb-${s}"></tbody></table>
+          </div>
+          <div class="card"><div class="lbl" style="margin-bottom:8px">${s} Overrides</div>
+            <div class="inputs">
+              <label>Price<input type="number" step="0.01" id="ip-${s}"></label>
+              <label>52W High<input type="number" step="0.01" id="ih-${s}"></label>
+              <label>52W Low<input type="number" step="0.01" id="il-${s}"></label>
+              <label>250-DMA<input type="number" step="0.01" id="ima-${s}"></label>
+              ${retInputs}
             </div>
-
-            <div class="card">
-              <div class="grid">
-                <div>
-                  <div class="metric-label">Current Price (${sym})</div>
-                  <div class="metric-val" id="currentPrice-${sym}">—</div>
-                </div>
-                <div>
-                  <div class="metric-label">52-Week High</div>
-                  <div class="metric-val" id="high52w-${sym}">—</div>
-                </div>
-                <div>
-                  <div class="metric-label">52-Week Low</div>
-                  <div class="metric-val" id="low52w-${sym}">—</div>
-                </div>
-                <div>
-                  <div class="metric-label">Discount % (1 - Price / 52W High)</div>
-                  <div class="metric-val discount-val" id="discountPct-${sym}">—</div>
-                </div>
-                <div>
-                  <div class="metric-label">% of 52-Week High</div>
-                  <div class="metric-val" id="pctOfHigh-${sym}">—</div>
-                </div>
-                <div>
-                  <div class="metric-label">250-Day MA &amp; Position</div>
-                  <div class="metric-val" id="ma250Val-${sym}">—</div>
-                  <div class="spread-sub" id="ma250Status-${sym}"></div>
-                </div>
-              </div>
-              <div class="status" id="statusText-${sym}">Loading...</div>
+            <div class="btns">
+              <button type="button" onclick="saveOverride('${s}')">Save ${s}</button>
+              <button type="button" class="alt" onclick="fetchOne('${s}')">Fetch ${s}</button>
+              <button type="button" class="alt" onclick="resetOne('${s}')">Reset ${s}</button>
             </div>
-
-            <div class="card">
-              <div class="metric-label" style="margin-bottom: 6px;">${sym} Annualized Total Return (Dividends Reinvested)</div>
-              <table>
-                <thead>
-                  <tr>
-                    <th>Period</th>
-                    <th class="num-col">Annualized Return</th>
-                  </tr>
-                </thead>
-                <tbody id="returnsBody-${sym}"></tbody>
-              </table>
-              <div class="status" id="returnsNote-${sym}"></div>
-            </div>
-
-            <div class="card">
-              <div class="metric-label" style="margin-bottom: 8px;">${sym} Overrides (Saved Locally in Browser)</div>
-              <div class="inputs">
-                <label>Current Price<input type="number" id="inPrice-${sym}" step="0.01"></label>
-                <label>52-Week High<input type="number" id="inHigh-${sym}" step="0.01"></label>
-                <label>52-Week Low<input type="number" id="inLow-${sym}" step="0.01"></label>
-                <label>250-Day MA<input type="number" id="inMa250-${sym}" step="0.01"></label>
-                <label>1Y Return %<input type="number" id="inR1-${sym}" step="0.01"></label>
-                <label>3Y Return %<input type="number" id="inR3-${sym}" step="0.01"></label>
-                <label>5Y Return %<input type="number" id="inR5-${sym}" step="0.01"></label>
-                <label>10Y Return %<input type="number" id="inR10-${sym}" step="0.01"></label>
-                <label>15Y Return %<input type="number" id="inR15-${sym}" step="0.01"></label>
-              </div>
-              <div class="btn-row">
-                <button type="button" onclick="saveTickerOverrides('${sym}')">Save &amp; Recalculate ${sym}</button>
-                <button type="button" class="secondary" onclick="fetchTickerLive('${sym}')">Fetch ${sym}</button>
-                <button type="button" class="secondary" onclick="resetTickerDefault('${sym}')">Reset ${sym}</button>
-              </div>
-            </div>
-          </section>
-        `;
+          </div>
+        </section>`;
       }).join('');
     }
 
-    function fillTickerInputs(sym, state) {
-      document.getElementById(`inPrice-${sym}`).value = state.currentPrice ?? '';
-      document.getElementById(`inHigh-${sym}`).value = state.high52w ?? '';
-      document.getElementById(`inLow-${sym}`).value = state.low52w ?? '';
-      document.getElementById(`inMa250-${sym}`).value = state.ma250 ?? '';
-      [1, 3, 5, 10, 15].forEach(yr => {
-        const val = state.returns?.[yr];
-        document.getElementById(`inR${yr}-${sym}`).value = (typeof val === 'number' && Number.isFinite(val)) ? val : '';
-      });
-    }
+    function renderOne(s, d) {
+      const p = Number(d.price), h = Number(d.high52w), l = Number(d.low52w), ma = Number(d.ma250);
+      const diff = p - ma, diffPct = (diff / ma) * 100, sgn = diff >= 0 ? '+' : '-';
+      document.getElementById(`p-${s}`).textContent = money(p);
+      document.getElementById(`h-${s}`).textContent = money(h);
+      document.getElementById(`l-${s}`).textContent = l > 0 ? money(l) : '—';
+      document.getElementById(`disc-${s}`).textContent = `${((1 - p / h) * 100).toFixed(2)}%`;
+      document.getElementById(`pcth-${s}`).textContent = `${((p / h) * 100).toFixed(2)}%`;
+      document.getElementById(`ma-${s}`).textContent = money(ma);
+      const mas = document.getElementById(`mas-${s}`);
+      mas.className = `spread ${diff > 0.0001 ? 'up' : diff < -0.0001 ? 'dn' : ''}`;
+      mas.textContent = `${diff > 0.0001 ? 'ABOVE' : diff < -0.0001 ? 'BELOW' : 'AT MA'} (${sgn}${money(Math.abs(diff))} / ${sgn}${Math.abs(diffPct).toFixed(2)}%)`;
 
-    function renderTicker(sym, state) {
-      const p = Number(state.currentPrice);
-      const h = Number(state.high52w);
-      const l = Number(state.low52w);
-      const ma = Number(state.ma250);
+      const rows = d.type === 'bd'
+        ? [['30-Day Return / Yield', d.r30d], ['Trailing 12M (TTM)', d.rTtm]]
+        : [1,3,5,10,15].map(y => [`${y}-Year`, d.r?.[y]]);
+      document.getElementById(`tb-${s}`).innerHTML = rows.map(([k, v]) => `<tr><td>${k}</td><td class="r">${Number.isFinite(Number(v)) ? Number(v).toFixed(2) + '%' : '0.00%'}</td></tr>`).join('');
+      document.getElementById(`st-${s}`).textContent = `${d.src} • ${d.asOf}`;
 
-      const pctOfHigh = (p / h) * 100;
-      const discountPct = (1 - (p / h)) * 100;
-      const diff = p - ma;
-      const diffPct = (diff / ma) * 100;
-      const sign = diff >= 0 ? '+' : '-';
-
-      document.getElementById(`currentPrice-${sym}`).innerText = Number.isFinite(p) && p > 0 ? fmtMoney(p) : '—';
-      document.getElementById(`high52w-${sym}`).innerText = Number.isFinite(h) && h > 0 ? fmtMoney(h) : '—';
-      document.getElementById(`low52w-${sym}`).innerText = Number.isFinite(l) && l > 0 ? fmtMoney(l) : '—';
-      document.getElementById(`pctOfHigh-${sym}`).innerText = Number.isFinite(pctOfHigh) ? `${pctOfHigh.toFixed(2)}%` : '—';
-      document.getElementById(`discountPct-${sym}`).innerText = Number.isFinite(discountPct) ? `${discountPct.toFixed(2)}%` : '—';
-      document.getElementById(`ma250Val-${sym}`).innerText = Number.isFinite(ma) && ma > 0 ? fmtMoney(ma) : '—';
-
-      const posEl = document.getElementById(`ma250Status-${sym}`);
-      posEl.classList.remove('above-val', 'below-val');
-      if (Number.isFinite(diff)) {
-        if (diff > 0.0001) {
-          posEl.innerText = `ABOVE (${sign}${fmtMoney(Math.abs(diff))} / ${sign}${Math.abs(diffPct).toFixed(2)}%)`;
-          posEl.classList.add('above-val');
-        } else if (diff < -0.0001) {
-          posEl.innerText = `BELOW (${sign}${fmtMoney(Math.abs(diff))} / ${sign}${Math.abs(diffPct).toFixed(2)}%)`;
-          posEl.classList.add('below-val');
-        } else {
-          posEl.innerText = 'AT 250-DMA (0.00%)';
-        }
+      document.getElementById(`ip-${s}`).value = p;
+      document.getElementById(`ih-${s}`).value = h;
+      document.getElementById(`il-${s}`).value = l || '';
+      document.getElementById(`ima-${s}`).value = ma;
+      if (d.type === 'bd') {
+        document.getElementById(`r30-${s}`).value = d.r30d ?? '';
+        document.getElementById(`rttm-${s}`).value = d.rTtm ?? '';
       } else {
-        posEl.innerText = '';
+        [1,3,5,10,15].forEach(y => { document.getElementById(`r${y}-${s}`).value = d.r?.[y] ?? ''; });
       }
-
-      const periods = [1, 3, 5, 10, 15];
-      document.getElementById(`returnsBody-${sym}`).innerHTML = periods.map(yr => {
-        const val = state.returns?.[yr];
-        const text = (typeof val === 'number' && Number.isFinite(val)) ? `${val.toFixed(2)}%` : '—';
-        return `<tr><td>${yr}-Year</td><td class="num-col">${text}</td></tr>`;
-      }).join('');
-
-      document.getElementById(`statusText-${sym}`).innerText = `${state.source} • As of ${state.asOf || '—'}`;
-      document.getElementById(`returnsNote-${sym}`).innerText = `${sym} annualized total return with dividends reinvested (DRIP)`;
-      fillTickerInputs(sym, state);
     }
 
-    function saveTickerOverrides(sym) {
-      const parseOpt = id => {
-        const raw = document.getElementById(id).value.trim();
-        if (raw === '') return null;
-        const n = Number(raw);
-        return Number.isFinite(n) ? n : null;
-      };
+    const numInput = id => { const t = document.getElementById(id).value.trim(); return t === '' || !Number.isFinite(Number(t)) ? null : Number(t); };
 
-      const p = parseOpt(`inPrice-${sym}`);
-      const h = parseOpt(`inHigh-${sym}`);
-      const l = parseOpt(`inLow-${sym}`);
-      const ma = parseOpt(`inMa250-${sym}`);
-
-      if (!p || !h || !ma || p <= 0 || h <= 0 || ma <= 0) {
-        document.getElementById(`statusText-${sym}`).innerText = 'Current Price, 52-Week High, and 250-Day MA must be positive numbers.';
-        return;
+    function saveOverride(s) {
+      const prev = load(s), p = numInput(`ip-${s}`), h = numInput(`ih-${s}`), ma = numInput(`ima-${s}`);
+      if (!p || !h || !ma || p <= 0 || h <= 0 || ma <= 0) return;
+      const next = { ...prev, asOf: new Date().toISOString().slice(0, 10), price: p, high52w: h, low52w: numInput(`il-${s}`) || prev.low52w, ma250: ma, src: `Override ${s}` };
+      if (prev.type === 'bd') {
+        next.r30d = numInput(`r30-${s}`) ?? prev.r30d ?? 0;
+        next.rTtm = numInput(`rttm-${s}`) ?? prev.rTtm ?? 0;
+      } else {
+        next.r = { ...prev.r };
+        [1,3,5,10,15].forEach(y => { next.r[y] = numInput(`r${y}-${s}`) ?? prev.r?.[y] ?? 0; });
       }
-
-      const state = {
-        ...DEFAULTS[sym],
-        asOf: new Date().toISOString().slice(0, 10),
-        currentPrice: p,
-        high52w: h,
-        low52w: l && l > 0 ? l : DEFAULTS[sym].low52w,
-        ma250: ma,
-        returns: {
-          1: parseOpt(`inR1-${sym}`),
-          3: parseOpt(`inR3-${sym}`),
-          5: parseOpt(`inR5-${sym}`),
-          10: parseOpt(`inR10-${sym}`),
-          15: parseOpt(`inR15-${sym}`)
-        },
-        source: `Saved ${sym} browser override`
-      };
-
-      saveState(sym, state);
-      renderTicker(sym, state);
+      save(s, next); renderOne(s, next);
     }
 
-    function resetTickerDefault(sym) {
-      localStorage.removeItem(storageKey(sym));
-      const fresh = { ...DEFAULTS[sym], returns: { ...DEFAULTS[sym].returns } };
-      renderTicker(sym, fresh);
+    function resetOne(s) { localStorage.removeItem(KEY_PREFIX + s); renderOne(s, load(s)); }
+    function resetAll() { SYMS.forEach(resetOne); }
+
+    function calcReturn(ts, adj, endP, yrs) {
+      const pts = adj.map((v, i) => ({ t: ts[i], v })).filter(x => typeof x.v === 'number' && x.v > 0 && typeof x.t === 'number');
+      if (pts.length < 2) return null;
+      const last = pts[pts.length - 1], target = last.t - yrs * 365.25 * 86400;
+      if (pts[0].t > target + 15 * 86400) return null;
+      const hit = pts.reduce((a, b) => Math.abs(b.t - target) < Math.abs(a.t - target) ? b : a);
+      const ratio = (last.v * (endP / last.v)) / hit.v;
+      return yrs < 1 ? (ratio - 1) * 100 : (Math.pow(ratio, 1 / yrs) - 1) * 100;
     }
 
-    function resetAllDefaults() {
-      TICKERS.forEach(resetTickerDefault);
-    }
-
-    function computeAnnualizedFromSeries(timestamps, adjCloses, endPrice, years) {
-      if (!Array.isArray(adjCloses) || !adjCloses.length || !Number.isFinite(endPrice) || endPrice <= 0) return null;
-      const lastIdx = adjCloses.length - 1;
-      const lastTs = timestamps?.[lastIdx] || Math.floor(Date.now() / 1000);
-      const targetTs = lastTs - (years * 365.25 * 24 * 3600);
-
-      let bestIdx = -1;
-      let bestDiff = Infinity;
-      for (let i = 0; i < adjCloses.length; i++) {
-        const val = adjCloses[i];
-        const ts = timestamps?.[i];
-        if (typeof val === 'number' && Number.isFinite(val) && val > 0 && typeof ts === 'number') {
-          const diff = Math.abs(ts - targetTs);
-          if (diff < bestDiff) {
-            bestDiff = diff;
-            bestIdx = i;
-          }
+    async function fetchOne(s) {
+      const prev = load(s), isBd = prev.type === 'bd', range = isBd ? '2y' : '15y';
+      document.getElementById(`st-${s}`).textContent = `Fetching ${s}...`;
+      for (const iv of ['1d', '1mo']) {
+        const yUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?range=${range}&interval=${iv}`;
+        for (const u of [yUrl, `https://corsproxy.io/?${encodeURIComponent(yUrl)}`, `https://api.allorigins.win/raw?url=${encodeURIComponent(yUrl)}`]) {
+          try {
+            const res = await fetch(u, { cache: 'no-store' });
+            if (!res.ok) continue;
+            const r = (await res.json())?.chart?.result?.[0];
+            const p = r?.meta?.regularMarketPrice, q = r?.indicators?.quote?.[0] || {};
+            const closes = (q.close || []).filter(v => typeof v === 'number' && v > 0);
+            if (typeof p !== 'number' || !closes.length) continue;
+            const highs = (q.high || []).filter(v => typeof v === 'number' && v > 0).slice(-(iv === '1d' ? 252 : 12));
+            const lows = (q.low || []).filter(v => typeof v === 'number' && v > 0).slice(-(iv === '1d' ? 252 : 12));
+            const maSlice = closes.slice(-(iv === '1d' ? 250 : 12));
+            const adj = (r?.indicators?.adjclose?.[0]?.adjclose || closes), ts = r.timestamp || [];
+            const next = { ...prev, asOf: new Date().toISOString().slice(0, 10), price: p, high52w: highs.length ? Math.max(...highs) : prev.high52w, low52w: lows.length ? Math.min(...lows) : prev.low52w, ma250: maSlice.reduce((a,b)=>a+b,0)/maSlice.length, src: `Live (${new URL(u).hostname})` };
+            if (isBd) {
+              next.r30d = calcReturn(ts, adj, p, 30 / 365.25) ?? prev.r30d;
+              next.rTtm = calcReturn(ts, adj, p, 1) ?? prev.rTtm;
+            } else {
+              next.r = { ...prev.r };
+              [1,3,5,10,15].forEach(y => { next.r[y] = calcReturn(ts, adj, p, y) ?? prev.r?.[y]; });
+            }
+            save(s, next); renderOne(s, next); return;
+          } catch {}
         }
       }
-
-      if (bestIdx < 0 || bestDiff > 45 * 24 * 3600) return null;
-      const startVal = adjCloses[bestIdx];
-      const endVal = adjCloses[lastIdx];
-      const adjustedEnd = endVal * (endPrice / endVal);
-      return ((Math.pow(adjustedEnd / startVal, 1 / years) - 1) * 100);
+      renderOne(s, { ...prev, src: `${prev.src} (offline/blocked)` });
     }
 
-    async function fetchTickerLive(sym) {
-      const statusEl = document.getElementById(`statusText-${sym}`);
-      statusEl.innerText = `Attempting live browser fetch for ${sym}...`;
-
-      const yUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=15y&interval=1d`;
-      const urls = [
-        yUrl,
-        `https://corsproxy.io/?${encodeURIComponent(yUrl)}`,
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(yUrl)}`
-      ];
-
-      for (const u of urls) {
-        try {
-          const res = await fetch(u, { cache: 'no-store' });
-          if (!res.ok) continue;
-          const json = await res.json();
-          const r = json?.chart?.result?.[0];
-          const price = r?.meta?.regularMarketPrice;
-          const highs = (r?.indicators?.quote?.[0]?.high || []).filter(v => typeof v === 'number' && Number.isFinite(v));
-          const lows = (r?.indicators?.quote?.[0]?.low || []).filter(v => typeof v === 'number' && Number.isFinite(v) && v > 0);
-          const closes = (r?.indicators?.quote?.[0]?.close || []).filter(v => typeof v === 'number' && Number.isFinite(v) && v > 0);
-          const adjCloses = r?.indicators?.adjclose?.[0]?.adjclose || closes;
-          const timestamps = r?.timestamp || [];
-
-          if (typeof price !== 'number' || closes.length < 20) continue;
-
-          const lastYearHighs = highs.slice(-252);
-          const lastYearLows = lows.slice(-252);
-          const maSlice = closes.slice(-250);
-          const ma250 = maSlice.reduce((a, b) => a + b, 0) / maSlice.length;
-
-          const prev = loadState(sym);
-          const fetchedReturns = {
-            1: computeAnnualizedFromSeries(timestamps, adjCloses, price, 1) ?? prev.returns[1],
-            3: computeAnnualizedFromSeries(timestamps, adjCloses, price, 3) ?? prev.returns[3],
-            5: computeAnnualizedFromSeries(timestamps, adjCloses, price, 5) ?? prev.returns[5],
-            10: computeAnnualizedFromSeries(timestamps, adjCloses, price, 10) ?? prev.returns[10],
-            15: computeAnnualizedFromSeries(timestamps, adjCloses, price, 15) ?? prev.returns[15]
-          };
-
-          const nextState = {
-            ...prev,
-            asOf: new Date().toISOString().slice(0, 10),
-            currentPrice: price,
-            high52w: lastYearHighs.length ? Math.max(...lastYearHighs) : prev.high52w,
-            low52w: lastYearLows.length ? Math.min(...lastYearLows) : prev.low52w,
-            ma250,
-            returns: fetchedReturns,
-            source: `Live via ${new URL(u).hostname}`
-          };
-
-          saveState(sym, nextState);
-          renderTicker(sym, nextState);
-          return;
-        } catch (_) {
-          // Try next endpoint
-        }
-      }
-
-      const current = loadState(sym);
-      renderTicker({
-        ...current,
-        source: `${current.source} (live fetch unavailable)`
-      });
-    }
-
-    async function fetchAllLive() {
-      await Promise.all(TICKERS.map(fetchTickerLive));
-    }
+    const fetchAll = () => Promise.all(SYMS.map(fetchOne));
 
     document.addEventListener('DOMContentLoaded', () => {
-      buildSections();
-      TICKERS.forEach(sym => renderTicker(sym, loadState(sym)));
-      fetchAllLive();
+      buildUI();
+      SYMS.forEach(s => renderOne(s, load(s)));
+      fetchAll();
     });
   </script>
 </body>
