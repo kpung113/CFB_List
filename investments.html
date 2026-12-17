@@ -46,11 +46,11 @@
   <div id="app"></div>
 
   <script>
-    const KEY_PREFIX = 'etfTestCompact_v1_';
+    const KEY_PREFIX = 'etfTestCompact_v2_';
     const DEFAULTS = {
       SPYM: { type: 'eq', name: 'SPDR Portfolio S&P 500 ETF', asOf: '2026-12-15', price: 81.60, high52w: 92.00, low52w: 74.06, ma250: 84.50, r: { 1: 2.31, 3: 14.93, 5: 9.43, 10: 13.62, 15: 14.28 }, src: 'Baseline SPYM' },
-      SCHG: { type: 'eq', name: 'Schwab U.S. Large-Cap Growth ETF', asOf: '2026-12-16', price: 31.50, high52w: 36.20, low52w: 26.40, ma250: 32.10, r: { 1: 0, 3: 0, 5: 0, 10: 0, 15: 0 }, src: 'Baseline SCHG' },
-      SCHD: { type: 'eq', name: 'Schwab U.S. Dividend Equity ETF', asOf: '2026-12-16', price: 28.40, high52w: 31.00, low52w: 25.20, ma250: 28.10, r: { 1: 0, 3: 0, 5: 0, 10: 0, 15: 0 }, src: 'Baseline SCHD' },
+      SCHG: { type: 'eq', name: 'Schwab U.S. Large-Cap Growth ETF', asOf: '2026-12-16', price: 31.50, high52w: 36.20, low52w: 26.40, ma250: 32.10, r: { 1: 4.50, 3: 18.20, 5: 10.80, 10: 16.40, 15: 16.90 }, src: 'Baseline SCHG' },
+      SCHD: { type: 'eq', name: 'Schwab U.S. Dividend Equity ETF', asOf: '2026-12-16', price: 28.40, high52w: 31.00, low52w: 25.20, ma250: 28.10, r: { 1: 1.80, 3: 7.90, 5: 8.60, 10: 11.40, 15: 12.10 }, src: 'Baseline SCHD' },
       SGOV: { type: 'bd', name: 'iShares 0-3 Month Treasury Bond ETF', asOf: '2026-12-16', price: 100.56, high52w: 100.74, low52w: 100.27, ma250: 100.42, r30d: 3.98, rTtm: 3.64, src: 'Baseline SGOV' },
       VUSB: { type: 'bd', name: 'Vanguard Ultra-Short Bond ETF', asOf: '2026-12-16', price: 49.44, high52w: 50.00, low52w: 49.32, ma250: 49.55, r30d: 4.30, rTtm: 3.45, src: 'Baseline VUSB' }
     };
