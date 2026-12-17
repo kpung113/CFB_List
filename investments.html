@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Equity Drawdown, Returns &amp; Bond Yields</title>
+  <title>Equity Drawdown, P/E, Returns &amp; Bond Yields</title>
   <style>
     :root { --bg: #0b0c10; --card: #181920; --border: #272935; --text: #f8fafc; --sub: #94a3b8; --accent: #38bdf8; --gold: #84cc16; --green: #22c55e; --red: #ef4444; }
     * { box-sizing: border-box; }
@@ -35,7 +35,7 @@
 </head>
 <body>
   <h1>SPYM, SCHG, SCHD + SGOV &amp; VUSB Yields</h1>
-  <div class="sub">Compact single-file view • Live daily calculation</div>
+  <div class="sub">Compact single-file view • Daily Est. P/E vs. 5-Yr Avg</div>
   <div class="bar">
     <button type="button" onclick="fetchAll()">Fetch Live (All 5)</button>
     <button type="button" class="alt" onclick="resetAll()">Reset All</button>
@@ -43,11 +43,26 @@
   <div id="app"></div>
 
   <script>
-    const KEY_PREFIX = 'etfLeanView_v1_';
+    const KEY_PREFIX = 'etfLeanView_v3_';
     const DEFAULTS = {
-      SPYM: { type: 'eq', name: 'SPDR Portfolio S&P 500 ETF', asOf: '2026-12-15', price: 81.60, high52w: 92.00, low52w: 74.06, ma250: 84.50, r: { 1: 2.31, 3: 14.93, 5: 9.43, 10: 13.62, 15: 14.28 }, src: 'Baseline SPYM' },
-      SCHG: { type: 'eq', name: 'Schwab U.S. Large-Cap Growth ETF', asOf: '2026-12-16', price: 31.50, high52w: 36.20, low52w: 26.40, ma250: 32.10, r: { 1: 4.50, 3: 18.20, 5: 10.80, 10: 16.40, 15: 16.90 }, src: 'Baseline SCHG' },
-      SCHD: { type: 'eq', name: 'Schwab U.S. Dividend Equity ETF', asOf: '2026-12-16', price: 28.40, high52w: 31.00, low52w: 25.20, ma250: 28.10, r: { 1: 1.80, 3: 7.90, 5: 8.60, 10: 11.40, 15: 12.10 }, src: 'Baseline SCHD' },
+      SPYM: {
+        type: 'eq', name: 'SPDR Portfolio S&P 500 ETF', asOf: '2026-12-15',
+        price: 80.72, high52w: 92.00, low52w: 74.06, ma250: 84.50,
+        peAnchor: 20.99, pePrice: 80.72, pe5yAvg: 21.00,
+        r: { 1: 2.31, 3: 14.93, 5: 9.43, 10: 13.62, 15: 14.28 }, src: 'Baseline SPYM'
+      },
+      SCHG: {
+        type: 'eq', name: 'Schwab U.S. Large-Cap Growth ETF', asOf: '2026-12-16',
+        price: 31.34, high52w: 36.20, low52w: 26.40, ma250: 32.10,
+        peAnchor: 25.79, pePrice: 31.34, pe5yAvg: 27.50,
+        r: { 1: 4.50, 3: 18.20, 5: 10.80, 10: 16.40, 15: 16.90 }, src: 'Baseline SCHG'
+      },
+      SCHD: {
+        type: 'eq', name: 'Schwab U.S. Dividend Equity ETF', asOf: '2026-12-16',
+        price: 33.17, high52w: 36.38, low52w: 27.28, ma250: 31.50,
+        peAnchor: 14.93, pePrice: 33.17, pe5yAvg: 16.78,
+        r: { 1: 1.80, 3: 7.90, 5: 8.60, 10: 11.40, 15: 12.10 }, src: 'Baseline SCHD'
+      },
       SGOV: { type: 'bd', name: 'iShares 0-3 Month Treasury Bond ETF', asOf: '2026-12-16', price: 100.56, r30d: 3.98, rTtm: 3.64, src: 'Baseline SGOV' },
       VUSB: { type: 'bd', name: 'Vanguard Ultra-Short Bond ETF', asOf: '2026-12-16', price: 49.44, r30d: 4.86, rTtm: 4.27, src: 'Baseline VUSB' }
     };
@@ -55,6 +70,7 @@
     const r2 = n => Math.round(Number(n) * 100) / 100;
     const money = n => `$${Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     const numOr = (v, fb) => (typeof v === 'number' && Number.isFinite(v)) ? v : fb;
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
 
     function load(s) {
       const b = DEFAULTS[s];
@@ -90,6 +106,8 @@
             <div><div class="lbl">Discount %</div><div class="val gold" id="disc-${s}">—</div></div>
             <div><div class="lbl">% of 52W High</div><div class="val" id="pcth-${s}">—</div></div>
             <div><div class="lbl">250-Day MA</div><div class="val" id="ma-${s}">—</div><div class="spread" id="mas-${s}"></div></div>
+            <div><div class="lbl">Est. P/E (Daily)</div><div class="val" id="pe-${s}">—</div><div class="spread" id="pe-diff-${s}"></div></div>
+            <div><div class="lbl">5-Yr Avg P/E</div><div class="val" id="pe5-${s}">—</div><div class="spread">Anchor: $${b.pePrice.toFixed(2)}</div></div>
           </div><div class="status" id="st-${s}"></div></div>
           <div class="card"><div class="lbl" style="margin-bottom:6px">Annualized DRIP Return</div>
             <table><thead><tr><th>Period</th><th class="r">Annualized Return</th></tr></thead><tbody id="tb-${s}"></tbody></table>
@@ -116,6 +134,15 @@
       const mas = document.getElementById(`mas-${s}`);
       mas.className = `spread ${diff > 0.0001 ? 'up' : diff < -0.0001 ? 'dn' : ''}`;
       mas.textContent = `${diff > 0.0001 ? 'ABOVE' : diff < -0.0001 ? 'BELOW' : 'AT MA'} (${sgn}${money(Math.abs(diff))} / ${sgn}${Math.abs(diffPct).toFixed(2)}%)`;
+
+      const estPe = d.peAnchor * (p / d.pePrice);
+      const peDiffPct = ((estPe / d.pe5yAvg) - 1) * 100;
+      const peSgn = peDiffPct >= 0 ? '+' : '';
+      document.getElementById(`pe-${s}`).textContent = estPe.toFixed(2);
+      document.getElementById(`pe5-${s}`).textContent = d.pe5yAvg.toFixed(2);
+      const peEl = document.getElementById(`pe-diff-${s}`);
+      peEl.className = `spread ${peDiffPct < 0 ? 'up' : peDiffPct > 0 ? 'dn' : ''}`;
+      peEl.textContent = `${peDiffPct < 0 ? 'CHEAPER' : 'PRICIER'} (${peSgn}${peDiffPct.toFixed(1)}% vs 5-Yr)`;
 
       const rows = [1,3,5,10,15].map(y => [`${y}-Year`, d.r?.[y]]);
       document.getElementById(`tb-${s}`).innerHTML = rows.map(([k, v]) => `<tr><td>${k}</td><td class="r">${Number.isFinite(Number(v)) ? Number(v).toFixed(2) + '%' : '0.00%'}</td></tr>`).join('');
@@ -167,7 +194,8 @@
             const lows = (q.low || []).filter(v => typeof v === 'number' && v > 0).slice(-(iv === '1d' ? 252 : 12));
             const maSlice = closes.slice(-(iv === '1d' ? 250 : 12));
             const adj = (r?.indicators?.adjclose?.[0]?.adjclose || closes), ts = r.timestamp || [];
-            const next = { ...prev, asOf: new Date().toISOString().slice(0, 10), price: r2(p), high52w: highs.length ? r2(Math.max(...highs)) : prev.high52w, low52w: lows.length ? r2(Math.min(...lows)) : prev.low52w, ma250: r2(maSlice.reduce((a,b)=>a+b,0)/maSlice.length), src: `Live (${new URL(u).hostname})` };
+            const baseSrc = prev.src.replace(/\s*\(offline\/blocked\)$/i, '');
+            const next = { ...prev, asOf: new Date().toISOString().slice(0, 10), price: r2(p), high52w: highs.length ? r2(Math.max(...highs)) : prev.high52w, low52w: lows.length ? r2(Math.min(...lows)) : prev.low52w, ma250: r2(maSlice.reduce((a,b)=>a+b,0)/maSlice.length), src: `Live (${new URL(u).hostname}) • prev: ${baseSrc}` };
             if (isBd) {
               const bondY = calcBondYieldsFromDivs(r?.events?.dividends, p, ts[ts.length - 1]);
               if (bondY) {
@@ -182,10 +210,16 @@
           } catch {}
         }
       }
-      renderOne(s, { ...prev, src: `${prev.src} (offline/blocked)` });
+      const cleanSrc = prev.src.replace(/\s*\(offline\/blocked\)$/i, '');
+      renderOne(s, { ...prev, src: `${cleanSrc} (offline/blocked)` });
     }
 
-    const fetchAll = () => Promise.all(SYMS.map(fetchOne));
+    async function fetchAll() {
+      for (const s of SYMS) {
+        await fetchOne(s);
+        await sleep(150);
+      }
+    }
 
     document.addEventListener('DOMContentLoaded', () => {
       buildUI();
