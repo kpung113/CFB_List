@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ETF Drawdown, 250-DMA &amp; Returns</title>
+  <title>Equity Drawdown, Returns &amp; Bond Yields</title>
   <style>
     :root { --bg: #0b0c10; --card: #181920; --border: #272935; --text: #f8fafc; --sub: #94a3b8; --accent: #38bdf8; --gold: #84cc16; --green: #22c55e; --red: #ef4444; }
     * { box-sizing: border-box; }
-    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 14px; max-width: 740px; }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 14px; max-width: 720px; }
     h1 { margin: 0 0 4px; font-size: 1.2rem; }
     h2 { margin: 0; font-size: 1.05rem; color: var(--accent); }
     .sub, .meta, .status, .spread { color: var(--sub); font-size: 0.76rem; }
     .sub { margin-bottom: 12px; font-size: 0.84rem; }
-    .bar, .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .sec { border: 1px solid #2e3242; border-radius: 12px; padding: 12px; margin-bottom: 16px; background: rgba(24,25,32,0.55); }
     .sec-hd { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
@@ -28,17 +28,14 @@
     th { color: var(--sub); font-size: 0.72rem; text-transform: uppercase; text-align: left; }
     tr:last-child td { border-bottom: none; }
     .r { text-align: right; font-weight: 700; }
-    .inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 8px; margin-bottom: 10px; }
-    label { display: flex; flex-direction: column; gap: 3px; font-size: 0.72rem; color: var(--sub); }
-    input { background: #10141b; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font-size: 0.85rem; width: 100%; }
     button { background: var(--accent); color: #0b0c10; border: 0; border-radius: 6px; padding: 7px 11px; font-weight: 800; font-size: 0.8rem; cursor: pointer; }
     button.alt { background: #222530; color: var(--text); border: 1px solid var(--border); }
     .status { margin-top: 8px; }
   </style>
 </head>
 <body>
-  <h1>SPYM, SCHG, SCHD, SGOV &amp; VUSB</h1>
-  <div class="sub">Compact single-file test • Daily auto-calc from price &amp; dividends</div>
+  <h1>SPYM, SCHG, SCHD + SGOV &amp; VUSB Yields</h1>
+  <div class="sub">Compact single-file view • Live daily calculation</div>
   <div class="bar">
     <button type="button" onclick="fetchAll()">Fetch Live (All 5)</button>
     <button type="button" class="alt" onclick="resetAll()">Reset All</button>
@@ -46,13 +43,13 @@
   <div id="app"></div>
 
   <script>
-    const KEY_PREFIX = 'etfTestCompact_v5_';
+    const KEY_PREFIX = 'etfLeanView_v1_';
     const DEFAULTS = {
       SPYM: { type: 'eq', name: 'SPDR Portfolio S&P 500 ETF', asOf: '2026-12-15', price: 81.60, high52w: 92.00, low52w: 74.06, ma250: 84.50, r: { 1: 2.31, 3: 14.93, 5: 9.43, 10: 13.62, 15: 14.28 }, src: 'Baseline SPYM' },
       SCHG: { type: 'eq', name: 'Schwab U.S. Large-Cap Growth ETF', asOf: '2026-12-16', price: 31.50, high52w: 36.20, low52w: 26.40, ma250: 32.10, r: { 1: 4.50, 3: 18.20, 5: 10.80, 10: 16.40, 15: 16.90 }, src: 'Baseline SCHG' },
       SCHD: { type: 'eq', name: 'Schwab U.S. Dividend Equity ETF', asOf: '2026-12-16', price: 28.40, high52w: 31.00, low52w: 25.20, ma250: 28.10, r: { 1: 1.80, 3: 7.90, 5: 8.60, 10: 11.40, 15: 12.10 }, src: 'Baseline SCHD' },
-      SGOV: { type: 'bd', name: 'iShares 0-3 Month Treasury Bond ETF', asOf: '2026-12-16', price: 100.56, high52w: 100.74, low52w: 100.27, ma250: 100.42, r30d: 3.98, rTtm: 3.64, src: 'Baseline SGOV' },
-      VUSB: { type: 'bd', name: 'Vanguard Ultra-Short Bond ETF', asOf: '2026-12-16', price: 49.44, high52w: 50.03, low52w: 49.31, ma250: 49.69, r30d: 4.86, rTtm: 4.27, src: 'Baseline VUSB' }
+      SGOV: { type: 'bd', name: 'iShares 0-3 Month Treasury Bond ETF', asOf: '2026-12-16', price: 100.56, r30d: 3.98, rTtm: 3.64, src: 'Baseline SGOV' },
+      VUSB: { type: 'bd', name: 'Vanguard Ultra-Short Bond ETF', asOf: '2026-12-16', price: 49.44, r30d: 4.86, rTtm: 4.27, src: 'Baseline VUSB' }
     };
     const SYMS = Object.keys(DEFAULTS);
     const r2 = n => Math.round(Number(n) * 100) / 100;
@@ -74,9 +71,16 @@
     function buildUI() {
       document.getElementById('app').innerHTML = SYMS.map(s => {
         const b = DEFAULTS[s], isBd = b.type === 'bd';
-        const retInputs = isBd
-          ? `<label>30D Ann. Dist. %<input type="number" step="0.01" id="r30-${s}"></label><label>TTM Dist. %<input type="number" step="0.01" id="rttm-${s}"></label>`
-          : [1,3,5,10,15].map(y => `<label>${y}Y %<input type="number" step="0.01" id="r${y}-${s}"></label>`).join('');
+        if (isBd) {
+          return `<section class="sec">
+            <div class="sec-hd"><h2>${s}</h2><span class="meta">${b.name}</span></div>
+            <div class="card">
+              <div class="lbl" style="margin-bottom:6px">30-Day Annualized &amp; TTM Yield</div>
+              <table><thead><tr><th>Metric</th><th class="r">Rate</th></tr></thead><tbody id="tb-${s}"></tbody></table>
+              <div class="status" id="st-${s}"></div>
+            </div>
+          </section>`;
+        }
         return `<section class="sec">
           <div class="sec-hd"><h2>${s}</h2><span class="meta">${b.name}</span></div>
           <div class="card"><div class="grid">
@@ -87,28 +91,20 @@
             <div><div class="lbl">% of 52W High</div><div class="val" id="pcth-${s}">—</div></div>
             <div><div class="lbl">250-Day MA</div><div class="val" id="ma-${s}">—</div><div class="spread" id="mas-${s}"></div></div>
           </div><div class="status" id="st-${s}"></div></div>
-          <div class="card"><div class="lbl" style="margin-bottom:6px">${isBd ? '30-Day Ann. & TTM Yield (From Price + Dividends)' : 'Annualized DRIP Return'}</div>
-            <table><thead><tr><th>Period</th><th class="r">Return / Yield</th></tr></thead><tbody id="tb-${s}"></tbody></table>
-          </div>
-          <div class="card"><div class="lbl" style="margin-bottom:8px">${s} Overrides</div>
-            <div class="inputs">
-              <label>Price<input type="number" step="0.01" id="ip-${s}"></label>
-              <label>52W High<input type="number" step="0.01" id="ih-${s}"></label>
-              <label>52W Low<input type="number" step="0.01" id="il-${s}"></label>
-              <label>250-DMA<input type="number" step="0.01" id="ima-${s}"></label>
-              ${retInputs}
-            </div>
-            <div class="btns">
-              <button type="button" onclick="saveOverride('${s}')">Save ${s}</button>
-              <button type="button" class="alt" onclick="fetchOne('${s}')">Fetch ${s}</button>
-              <button type="button" class="alt" onclick="resetOne('${s}')">Reset ${s}</button>
-            </div>
+          <div class="card"><div class="lbl" style="margin-bottom:6px">Annualized DRIP Return</div>
+            <table><thead><tr><th>Period</th><th class="r">Annualized Return</th></tr></thead><tbody id="tb-${s}"></tbody></table>
           </div>
         </section>`;
       }).join('');
     }
 
     function renderOne(s, d) {
+      document.getElementById(`st-${s}`).textContent = `${d.src} • ${d.asOf}`;
+      if (d.type === 'bd') {
+        const rows = [['30-Day Ann. Dist. Yield', d.r30d], ['Trailing 12M (TTM) Yield', d.rTtm]];
+        document.getElementById(`tb-${s}`).innerHTML = rows.map(([k, v]) => `<tr><td>${k}</td><td class="r">${Number.isFinite(Number(v)) ? Number(v).toFixed(2) + '%' : '0.00%'}</td></tr>`).join('');
+        return;
+      }
       const p = Number(d.price), h = Number(d.high52w), l = Number(d.low52w), ma = Number(d.ma250);
       const diff = p - ma, diffPct = (diff / ma) * 100, sgn = diff >= 0 ? '+' : '-';
       document.getElementById(`p-${s}`).textContent = money(p);
@@ -121,38 +117,8 @@
       mas.className = `spread ${diff > 0.0001 ? 'up' : diff < -0.0001 ? 'dn' : ''}`;
       mas.textContent = `${diff > 0.0001 ? 'ABOVE' : diff < -0.0001 ? 'BELOW' : 'AT MA'} (${sgn}${money(Math.abs(diff))} / ${sgn}${Math.abs(diffPct).toFixed(2)}%)`;
 
-      const rows = d.type === 'bd'
-        ? [['30-Day Ann. Dist. Yield', d.r30d], ['Trailing 12M (TTM) Yield', d.rTtm]]
-        : [1,3,5,10,15].map(y => [`${y}-Year`, d.r?.[y]]);
+      const rows = [1,3,5,10,15].map(y => [`${y}-Year`, d.r?.[y]]);
       document.getElementById(`tb-${s}`).innerHTML = rows.map(([k, v]) => `<tr><td>${k}</td><td class="r">${Number.isFinite(Number(v)) ? Number(v).toFixed(2) + '%' : '0.00%'}</td></tr>`).join('');
-      document.getElementById(`st-${s}`).textContent = `${d.src} • ${d.asOf}`;
-
-      document.getElementById(`ip-${s}`).value = r2(p);
-      document.getElementById(`ih-${s}`).value = r2(h);
-      document.getElementById(`il-${s}`).value = l ? r2(l) : '';
-      document.getElementById(`ima-${s}`).value = r2(ma);
-      if (d.type === 'bd') {
-        document.getElementById(`r30-${s}`).value = d.r30d != null ? r2(d.r30d) : '';
-        document.getElementById(`rttm-${s}`).value = d.rTtm != null ? r2(d.rTtm) : '';
-      } else {
-        [1,3,5,10,15].forEach(y => { document.getElementById(`r${y}-${s}`).value = d.r?.[y] != null ? r2(d.r[y]) : ''; });
-      }
-    }
-
-    const numInput = id => { const t = document.getElementById(id).value.trim(); return t === '' || !Number.isFinite(Number(t)) ? null : Number(t); };
-
-    function saveOverride(s) {
-      const prev = load(s), p = numInput(`ip-${s}`), h = numInput(`ih-${s}`), ma = numInput(`ima-${s}`);
-      if (!p || !h || !ma || p <= 0 || h <= 0 || ma <= 0) return;
-      const next = { ...prev, asOf: new Date().toISOString().slice(0, 10), price: p, high52w: h, low52w: numInput(`il-${s}`) || prev.low52w, ma250: ma, src: `Override ${s}` };
-      if (prev.type === 'bd') {
-        next.r30d = numInput(`r30-${s}`) ?? prev.r30d ?? 0;
-        next.rTtm = numInput(`rttm-${s}`) ?? prev.rTtm ?? 0;
-      } else {
-        next.r = { ...prev.r };
-        [1,3,5,10,15].forEach(y => { next.r[y] = numInput(`r${y}-${s}`) ?? prev.r?.[y] ?? 0; });
-      }
-      save(s, next); renderOne(s, next);
     }
 
     function resetOne(s) { localStorage.removeItem(KEY_PREFIX + s); renderOne(s, load(s)); }
