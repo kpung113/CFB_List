@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>S&amp;P 500 Drawdown Test</title>
+  <title>SPYM 52-Week High Test</title>
   <script src="nav.js"></script>
   <style>
     :root { --bg: #0b0c10; --card: #181920; --border: #272935; --text: #f8fafc; --sub: #94a3b8; --accent: #38bdf8; --gold: #84cc16; }
@@ -33,13 +33,13 @@
   </style>
 </head>
 <body>
-  <h1>S&amp;P 500 52-Week High Test</h1>
-  <div class="sub">Personal test page</div>
+  <h1>SPYM 52-Week High Test</h1>
+  <div class="sub">Personal test page (not in navigation)</div>
 
   <div class="card">
     <div class="grid">
       <div>
-        <div class="metric-label">Current Price (^GSPC)</div>
+        <div class="metric-label">Current Price (SPYM)</div>
         <div class="metric-val" id="currentPrice">—</div>
       </div>
       <div>
@@ -55,18 +55,18 @@
         <div class="metric-val discount-val" id="discountPct">—</div>
       </div>
     </div>
-    <div class="status" id="statusText">Enter prices below or tap Fetch Live.</div>
+    <div class="status" id="statusText">Loading...</div>
   </div>
 
   <div class="card">
     <div class="inputs">
       <label>
         Current Price
-        <input type="number" id="inputPrice" step="0.01" placeholder="e.g. 6974.08">
+        <input type="number" id="inputPrice" step="0.01" value="81.60">
       </label>
       <label>
         52-Week High
-        <input type="number" id="inputHigh" step="0.01" placeholder="e.g. 7844.52">
+        <input type="number" id="inputHigh" step="0.01" value="92.00">
       </label>
       <button type="button" class="action-btn" onclick="applyManualValues()">Recalculate</button>
       <button type="button" class="action-btn" onclick="loadLiveData()">Fetch Live</button>
@@ -86,8 +86,8 @@
       const pctOfHigh = ratio * 100;
       const discountPct = (1 - ratio) * 100;
 
-      document.getElementById('currentPrice').innerText = p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById('high52w').innerText = h.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('currentPrice').innerText = `$${p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('high52w').innerText = `$${h.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       document.getElementById('pctOfHigh').innerText = `${pctOfHigh.toFixed(2)}%`;
       document.getElementById('discountPct').innerText = `${discountPct.toFixed(2)}%`;
       document.getElementById('inputPrice').value = p.toFixed(2);
@@ -109,9 +109,9 @@
 
     async function loadLiveData() {
       const statusEl = document.getElementById('statusText');
-      statusEl.innerText = 'Fetching ^GSPC 1-year history...';
+      statusEl.innerText = 'Fetching SPYM 1-year history...';
 
-      const yahooUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=1y&interval=1d';
+      const yahooUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/SPYM?range=1y&interval=1d';
       const endpoints = [
         yahooUrl,
         `https://corsproxy.io/?${encodeURIComponent(yahooUrl)}`,
@@ -136,7 +136,9 @@
         }
       }
 
-      statusEl.innerText = 'Live data unavailable in browser—enter Current Price and 52-Week High manually and tap Recalculate.';
+      const fallbackPrice = document.getElementById('inputPrice').value || '81.60';
+      const fallbackHigh = document.getElementById('inputHigh').value || '92.00';
+      renderMetrics(fallbackPrice, fallbackHigh, 'Live fetch blocked in browser—showing baseline SPYM snapshot');
     }
 
     document.addEventListener('DOMContentLoaded', loadLiveData);
