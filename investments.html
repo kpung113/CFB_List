@@ -3,14 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SPYM Drawdown, 250-DMA &amp; Returns</title>
+  <title>SPYM, SCHG &amp; SCHD Drawdown, 250-DMA &amp; Returns</title>
   <style>
     :root { --bg: #0b0c10; --card: #181920; --border: #272935; --text: #f8fafc; --sub: #94a3b8; --accent: #38bdf8; --gold: #84cc16; --green: #22c55e; --red: #ef4444; }
     * { box-sizing: border-box; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 16px; max-width: 720px; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 16px; max-width: 760px; }
     h1 { margin: 0 0 4px; font-size: 1.25rem; }
-    .sub { color: var(--sub); font-size: 0.85rem; margin-bottom: 16px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+    .sub { color: var(--sub); font-size: 0.85rem; margin-bottom: 14px; }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .ticker-section { border: 1px solid #2e3242; border-radius: 12px; padding: 14px; margin-bottom: 20px; background: rgba(24, 25, 32, 0.55); }
+    .ticker-heading { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+    .ticker-heading h2 { margin: 0; font-size: 1.1rem; color: var(--accent); }
+    .ticker-meta { font-size: 0.75rem; color: var(--sub); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+    .card:last-child { margin-bottom: 0; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .metric-label { font-size: 0.72rem; color: var(--sub); text-transform: uppercase; letter-spacing: 0.04em; }
     .metric-val { font-size: 1.25rem; font-weight: 800; margin-top: 4px; }
@@ -23,9 +29,9 @@
     td { padding: 7px 0; border-bottom: 1px solid #222530; }
     tr:last-child td { border-bottom: none; }
     .num-col { text-align: right; font-weight: 700; }
-    .inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 10px; }
-    label { display: flex; flex-direction: column; gap: 4px; font-size: 0.75rem; color: var(--sub); }
-    input { background: #10141b; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 7px 9px; font-size: 0.88rem; width: 100%; }
+    .inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 0.74rem; color: var(--sub); }
+    input { background: #10141b; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 7px 9px; font-size: 0.86rem; width: 100%; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
     button { background: var(--accent); color: #0b0c10; border: none; border-radius: 6px; padding: 8px 12px; font-weight: 800; font-size: 0.82rem; cursor: pointer; }
     button.secondary { background: #222530; color: var(--text); border: 1px solid var(--border); }
@@ -33,103 +39,176 @@
   </style>
 </head>
 <body>
-  <h1>SPYM Drawdown, 250-DMA &amp; Returns</h1>
-  <div class="sub">Single-file HTML test • Dividends reinvested (DRIP)</div>
+  <h1>SPYM, SCHG &amp; SCHD Tracker</h1>
+  <div class="sub">Single-file HTML test • Stacked by ticker • Dividends reinvested (DRIP)</div>
 
-  <div class="card">
-    <div class="grid">
-      <div>
-        <div class="metric-label">Current Price (SPYM)</div>
-        <div class="metric-val" id="currentPrice">—</div>
-      </div>
-      <div>
-        <div class="metric-label">52-Week High</div>
-        <div class="metric-val" id="high52w">—</div>
-      </div>
-      <div>
-        <div class="metric-label">52-Week Low</div>
-        <div class="metric-val" id="low52w">—</div>
-      </div>
-      <div>
-        <div class="metric-label">Discount % (1 - Price / 52W High)</div>
-        <div class="metric-val discount-val" id="discountPct">—</div>
-      </div>
-      <div>
-        <div class="metric-label">% of 52-Week High</div>
-        <div class="metric-val" id="pctOfHigh">—</div>
-      </div>
-      <div>
-        <div class="metric-label">250-Day MA &amp; Position</div>
-        <div class="metric-val" id="ma250Val">—</div>
-        <div class="spread-sub" id="ma250Status"></div>
-      </div>
-    </div>
-    <div class="status" id="statusText">Loading...</div>
+  <div class="top-actions">
+    <button type="button" onclick="fetchAllLive()">Fetch Live (All 3)</button>
+    <button type="button" class="secondary" onclick="resetAllDefaults()">Reset All Defaults</button>
   </div>
 
-  <div class="card">
-    <div class="metric-label" style="margin-bottom: 6px;">Annualized Total Return (Dividends Reinvested)</div>
-    <table>
-      <thead>
-        <tr>
-          <th>Period</th>
-          <th class="num-col">Annualized Return</th>
-        </tr>
-      </thead>
-      <tbody id="returnsBody"></tbody>
-    </table>
-    <div class="status" id="returnsNote"></div>
-  </div>
-
-  <div class="card">
-    <div class="metric-label" style="margin-bottom: 8px;">Overrides (Saved Locally in Browser)</div>
-    <div class="inputs">
-      <label>Current Price<input type="number" id="inPrice" step="0.01"></label>
-      <label>52-Week High<input type="number" id="inHigh" step="0.01"></label>
-      <label>52-Week Low<input type="number" id="inLow" step="0.01"></label>
-      <label>250-Day MA<input type="number" id="inMa250" step="0.01"></label>
-      <label>1Y Return %<input type="number" id="inR1" step="0.01"></label>
-      <label>3Y Return %<input type="number" id="inR3" step="0.01"></label>
-      <label>5Y Return %<input type="number" id="inR5" step="0.01"></label>
-      <label>10Y Return %<input type="number" id="inR10" step="0.01"></label>
-      <label>15Y Return %<input type="number" id="inR15" step="0.01"></label>
-    </div>
-    <div class="btn-row">
-      <button type="button" onclick="saveManualOverrides()">Save &amp; Recalculate</button>
-      <button type="button" class="secondary" onclick="tryLiveFetch()">Try Live Fetch</button>
-      <button type="button" class="secondary" onclick="resetDefaults()">Reset Defaults</button>
-    </div>
-  </div>
+  <div id="stackedContainer"></div>
 
   <script>
-    const STORAGE_KEY = 'spymStandaloneTestState_v1';
+    const TICKERS = ['SPYM', 'SCHG', 'SCHD'];
+    const STORAGE_PREFIX = 'etfStackedTestState_v1_';
+
     const DEFAULTS = {
-      asOf: '2026-12-15',
-      currentPrice: 81.60,
-      high52w: 92.00,
-      low52w: 74.06,
-      ma250: 84.50,
-      returns: { 1: 2.31, 3: 14.93, 5: 9.43, 10: 13.62, 15: 14.28 },
-      source: 'Baseline SPYM snapshot'
+      SPYM: {
+        symbol: 'SPYM',
+        name: 'SPDR Portfolio S&P 500 ETF',
+        asOf: '2026-12-15',
+        currentPrice: 81.60,
+        high52w: 92.00,
+        low52w: 74.06,
+        ma250: 84.50,
+        returns: { 1: 2.31, 3: 14.93, 5: 9.43, 10: 13.62, 15: 14.28 },
+        source: 'Baseline SPYM snapshot'
+      },
+      SCHG: {
+        symbol: 'SCHG',
+        name: 'Schwab U.S. Large-Cap Growth ETF',
+        asOf: '2026-12-15',
+        currentPrice: 31.50,
+        high52w: 36.20,
+        low52w: 26.40,
+        ma250: 32.10,
+        returns: { 1: null, 3: null, 5: null, 10: null, 15: null },
+        source: 'Baseline SCHG placeholder (update or fetch live)'
+      },
+      SCHD: {
+        symbol: 'SCHD',
+        name: 'Schwab U.S. Dividend Equity ETF',
+        asOf: '2026-12-15',
+        currentPrice: 28.40,
+        high52w: 31.00,
+        low52w: 25.20,
+        ma250: 28.10,
+        returns: { 1: null, 3: null, 5: null, 10: null, 15: null },
+        source: 'Baseline SCHD placeholder (update or fetch live)'
+      }
     };
 
     function fmtMoney(n) {
       return `$${Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
 
-    function fillInputs(state) {
-      document.getElementById('inPrice').value = state.currentPrice;
-      document.getElementById('inHigh').value = state.high52w;
-      document.getElementById('inLow').value = state.low52w;
-      document.getElementById('inMa250').value = state.ma250;
-      document.getElementById('inR1').value = state.returns[1] ?? '';
-      document.getElementById('inR3').value = state.returns[3] ?? '';
-      document.getElementById('inR5').value = state.returns[5] ?? '';
-      document.getElementById('inR10').value = state.returns[10] ?? '';
-      document.getElementById('inR15').value = state.returns[15] ?? '';
+    function storageKey(sym) {
+      return `${STORAGE_PREFIX}${sym}`;
     }
 
-    function render(state) {
+    function loadState(sym) {
+      const base = DEFAULTS[sym];
+      try {
+        const raw = localStorage.getItem(storageKey(sym));
+        if (!raw) return { ...base, returns: { ...base.returns } };
+        const parsed = JSON.parse(raw);
+        return {
+          ...base,
+          ...parsed,
+          returns: { ...base.returns, ...(parsed.returns || {}) }
+        };
+      } catch (_) {
+        return { ...base, returns: { ...base.returns } };
+      }
+    }
+
+    function saveState(sym, state) {
+      localStorage.setItem(storageKey(sym), JSON.stringify(state));
+    }
+
+    function buildSections() {
+      const container = document.getElementById('stackedContainer');
+      container.innerHTML = TICKERS.map(sym => {
+        const base = DEFAULTS[sym];
+        return `
+          <section class="ticker-section" id="section-${sym}">
+            <div class="ticker-heading">
+              <h2>${sym}</h2>
+              <span class="ticker-meta">${base.name}</span>
+            </div>
+
+            <div class="card">
+              <div class="grid">
+                <div>
+                  <div class="metric-label">Current Price (${sym})</div>
+                  <div class="metric-val" id="currentPrice-${sym}">—</div>
+                </div>
+                <div>
+                  <div class="metric-label">52-Week High</div>
+                  <div class="metric-val" id="high52w-${sym}">—</div>
+                </div>
+                <div>
+                  <div class="metric-label">52-Week Low</div>
+                  <div class="metric-val" id="low52w-${sym}">—</div>
+                </div>
+                <div>
+                  <div class="metric-label">Discount % (1 - Price / 52W High)</div>
+                  <div class="metric-val discount-val" id="discountPct-${sym}">—</div>
+                </div>
+                <div>
+                  <div class="metric-label">% of 52-Week High</div>
+                  <div class="metric-val" id="pctOfHigh-${sym}">—</div>
+                </div>
+                <div>
+                  <div class="metric-label">250-Day MA &amp; Position</div>
+                  <div class="metric-val" id="ma250Val-${sym}">—</div>
+                  <div class="spread-sub" id="ma250Status-${sym}"></div>
+                </div>
+              </div>
+              <div class="status" id="statusText-${sym}">Loading...</div>
+            </div>
+
+            <div class="card">
+              <div class="metric-label" style="margin-bottom: 6px;">${sym} Annualized Total Return (Dividends Reinvested)</div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Period</th>
+                    <th class="num-col">Annualized Return</th>
+                  </tr>
+                </thead>
+                <tbody id="returnsBody-${sym}"></tbody>
+              </table>
+              <div class="status" id="returnsNote-${sym}"></div>
+            </div>
+
+            <div class="card">
+              <div class="metric-label" style="margin-bottom: 8px;">${sym} Overrides (Saved Locally in Browser)</div>
+              <div class="inputs">
+                <label>Current Price<input type="number" id="inPrice-${sym}" step="0.01"></label>
+                <label>52-Week High<input type="number" id="inHigh-${sym}" step="0.01"></label>
+                <label>52-Week Low<input type="number" id="inLow-${sym}" step="0.01"></label>
+                <label>250-Day MA<input type="number" id="inMa250-${sym}" step="0.01"></label>
+                <label>1Y Return %<input type="number" id="inR1-${sym}" step="0.01"></label>
+                <label>3Y Return %<input type="number" id="inR3-${sym}" step="0.01"></label>
+                <label>5Y Return %<input type="number" id="inR5-${sym}" step="0.01"></label>
+                <label>10Y Return %<input type="number" id="inR10-${sym}" step="0.01"></label>
+                <label>15Y Return %<input type="number" id="inR15-${sym}" step="0.01"></label>
+              </div>
+              <div class="btn-row">
+                <button type="button" onclick="saveTickerOverrides('${sym}')">Save &amp; Recalculate ${sym}</button>
+                <button type="button" class="secondary" onclick="fetchTickerLive('${sym}')">Fetch ${sym}</button>
+                <button type="button" class="secondary" onclick="resetTickerDefault('${sym}')">Reset ${sym}</button>
+              </div>
+            </div>
+          </section>
+        `;
+      }).join('');
+    }
+
+    function fillTickerInputs(sym, state) {
+      document.getElementById(`inPrice-${sym}`).value = state.currentPrice ?? '';
+      document.getElementById(`inHigh-${sym}`).value = state.high52w ?? '';
+      document.getElementById(`inLow-${sym}`).value = state.low52w ?? '';
+      document.getElementById(`inMa250-${sym}`).value = state.ma250 ?? '';
+      [1, 3, 5, 10, 15].forEach(yr => {
+        const val = state.returns?.[yr];
+        document.getElementById(`inR${yr}-${sym}`).value = (typeof val === 'number' && Number.isFinite(val)) ? val : '';
+      });
+    }
+
+    function renderTicker(sym, state) {
       const p = Number(state.currentPrice);
       const h = Number(state.high52w);
       const l = Number(state.low52w);
@@ -141,38 +220,42 @@
       const diffPct = (diff / ma) * 100;
       const sign = diff >= 0 ? '+' : '-';
 
-      document.getElementById('currentPrice').innerText = fmtMoney(p);
-      document.getElementById('high52w').innerText = fmtMoney(h);
-      document.getElementById('low52w').innerText = Number.isFinite(l) && l > 0 ? fmtMoney(l) : '—';
-      document.getElementById('pctOfHigh').innerText = `${pctOfHigh.toFixed(2)}%`;
-      document.getElementById('discountPct').innerText = `${discountPct.toFixed(2)}%`;
-      document.getElementById('ma250Val').innerText = fmtMoney(ma);
+      document.getElementById(`currentPrice-${sym}`).innerText = Number.isFinite(p) && p > 0 ? fmtMoney(p) : '—';
+      document.getElementById(`high52w-${sym}`).innerText = Number.isFinite(h) && h > 0 ? fmtMoney(h) : '—';
+      document.getElementById(`low52w-${sym}`).innerText = Number.isFinite(l) && l > 0 ? fmtMoney(l) : '—';
+      document.getElementById(`pctOfHigh-${sym}`).innerText = Number.isFinite(pctOfHigh) ? `${pctOfHigh.toFixed(2)}%` : '—';
+      document.getElementById(`discountPct-${sym}`).innerText = Number.isFinite(discountPct) ? `${discountPct.toFixed(2)}%` : '—';
+      document.getElementById(`ma250Val-${sym}`).innerText = Number.isFinite(ma) && ma > 0 ? fmtMoney(ma) : '—';
 
-      const posEl = document.getElementById('ma250Status');
+      const posEl = document.getElementById(`ma250Status-${sym}`);
       posEl.classList.remove('above-val', 'below-val');
-      if (diff > 0.0001) {
-        posEl.innerText = `ABOVE (${sign}${fmtMoney(Math.abs(diff))} / ${sign}${Math.abs(diffPct).toFixed(2)}%)`;
-        posEl.classList.add('above-val');
-      } else if (diff < -0.0001) {
-        posEl.innerText = `BELOW (${sign}${fmtMoney(Math.abs(diff))} / ${sign}${Math.abs(diffPct).toFixed(2)}%)`;
-        posEl.classList.add('below-val');
+      if (Number.isFinite(diff)) {
+        if (diff > 0.0001) {
+          posEl.innerText = `ABOVE (${sign}${fmtMoney(Math.abs(diff))} / ${sign}${Math.abs(diffPct).toFixed(2)}%)`;
+          posEl.classList.add('above-val');
+        } else if (diff < -0.0001) {
+          posEl.innerText = `BELOW (${sign}${fmtMoney(Math.abs(diff))} / ${sign}${Math.abs(diffPct).toFixed(2)}%)`;
+          posEl.classList.add('below-val');
+        } else {
+          posEl.innerText = 'AT 250-DMA (0.00%)';
+        }
       } else {
-        posEl.innerText = 'AT 250-DMA (0.00%)';
+        posEl.innerText = '';
       }
 
       const periods = [1, 3, 5, 10, 15];
-      document.getElementById('returnsBody').innerHTML = periods.map(yr => {
-        const val = state.returns[yr];
+      document.getElementById(`returnsBody-${sym}`).innerHTML = periods.map(yr => {
+        const val = state.returns?.[yr];
         const text = (typeof val === 'number' && Number.isFinite(val)) ? `${val.toFixed(2)}%` : '—';
         return `<tr><td>${yr}-Year</td><td class="num-col">${text}</td></tr>`;
       }).join('');
 
-      document.getElementById('statusText').innerText = `${state.source} • As of ${state.asOf}`;
-      document.getElementById('returnsNote').innerText = 'Annualized total return with dividends reinvested (DRIP)';
-      fillInputs(state);
+      document.getElementById(`statusText-${sym}`).innerText = `${state.source} • As of ${state.asOf || '—'}`;
+      document.getElementById(`returnsNote-${sym}`).innerText = `${sym} annualized total return with dividends reinvested (DRIP)`;
+      fillTickerInputs(sym, state);
     }
 
-    function saveManualOverrides() {
+    function saveTickerOverrides(sym) {
       const parseOpt = id => {
         const raw = document.getElementById(id).value.trim();
         if (raw === '') return null;
@@ -180,39 +263,45 @@
         return Number.isFinite(n) ? n : null;
       };
 
-      const p = parseOpt('inPrice');
-      const h = parseOpt('inHigh');
-      const l = parseOpt('inLow');
-      const ma = parseOpt('inMa250');
+      const p = parseOpt(`inPrice-${sym}`);
+      const h = parseOpt(`inHigh-${sym}`);
+      const l = parseOpt(`inLow-${sym}`);
+      const ma = parseOpt(`inMa250-${sym}`);
 
       if (!p || !h || !ma || p <= 0 || h <= 0 || ma <= 0) {
-        document.getElementById('statusText').innerText = 'Current Price, 52-Week High, and 250-Day MA must be positive numbers.';
+        document.getElementById(`statusText-${sym}`).innerText = 'Current Price, 52-Week High, and 250-Day MA must be positive numbers.';
         return;
       }
 
       const state = {
+        ...DEFAULTS[sym],
         asOf: new Date().toISOString().slice(0, 10),
         currentPrice: p,
         high52w: h,
-        low52w: l && l > 0 ? l : DEFAULTS.low52w,
+        low52w: l && l > 0 ? l : DEFAULTS[sym].low52w,
         ma250: ma,
         returns: {
-          1: parseOpt('inR1'),
-          3: parseOpt('inR3'),
-          5: parseOpt('inR5'),
-          10: parseOpt('inR10'),
-          15: parseOpt('inR15')
+          1: parseOpt(`inR1-${sym}`),
+          3: parseOpt(`inR3-${sym}`),
+          5: parseOpt(`inR5-${sym}`),
+          10: parseOpt(`inR10-${sym}`),
+          15: parseOpt(`inR15-${sym}`)
         },
-        source: 'Saved browser override'
+        source: `Saved ${sym} browser override`
       };
 
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      render(state);
+      saveState(sym, state);
+      renderTicker(sym, state);
     }
 
-    function resetDefaults() {
-      localStorage.removeItem(STORAGE_KEY);
-      render(DEFAULTS);
+    function resetTickerDefault(sym) {
+      localStorage.removeItem(storageKey(sym));
+      const fresh = { ...DEFAULTS[sym], returns: { ...DEFAULTS[sym].returns } };
+      renderTicker(sym, fresh);
+    }
+
+    function resetAllDefaults() {
+      TICKERS.forEach(resetTickerDefault);
     }
 
     function computeAnnualizedFromSeries(timestamps, adjCloses, endPrice, years) {
@@ -235,20 +324,18 @@
         }
       }
 
-      // Only accept if history actually reaches within 45 days of the target lookback
       if (bestIdx < 0 || bestDiff > 45 * 24 * 3600) return null;
       const startVal = adjCloses[bestIdx];
       const endVal = adjCloses[lastIdx];
-      const scale = endPrice / endVal;
-      const adjustedEnd = endVal * scale;
+      const adjustedEnd = endVal * (endPrice / endVal);
       return ((Math.pow(adjustedEnd / startVal, 1 / years) - 1) * 100);
     }
 
-    async function tryLiveFetch() {
-      const statusEl = document.getElementById('statusText');
-      statusEl.innerText = 'Attempting live browser fetch for SPYM...';
+    async function fetchTickerLive(sym) {
+      const statusEl = document.getElementById(`statusText-${sym}`);
+      statusEl.innerText = `Attempting live browser fetch for ${sym}...`;
 
-      const yUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/SPYM?range=15y&interval=1d';
+      const yUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=15y&interval=1d`;
       const urls = [
         yUrl,
         `https://corsproxy.io/?${encodeURIComponent(yUrl)}`,
@@ -270,48 +357,54 @@
 
           if (typeof price !== 'number' || closes.length < 20) continue;
 
-          // Approximate last 252 trading sessions for 52-week range & 250-DMA
           const lastYearHighs = highs.slice(-252);
           const lastYearLows = lows.slice(-252);
           const maSlice = closes.slice(-250);
           const ma250 = maSlice.reduce((a, b) => a + b, 0) / maSlice.length;
 
-          const currentSaved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-          const baseReturns = currentSaved?.returns || DEFAULTS.returns;
+          const prev = loadState(sym);
           const fetchedReturns = {
-            1: computeAnnualizedFromSeries(timestamps, adjCloses, price, 1) ?? baseReturns[1],
-            3: computeAnnualizedFromSeries(timestamps, adjCloses, price, 3) ?? baseReturns[3],
-            5: computeAnnualizedFromSeries(timestamps, adjCloses, price, 5) ?? baseReturns[5],
-            10: computeAnnualizedFromSeries(timestamps, adjCloses, price, 10) ?? baseReturns[10],
-            15: computeAnnualizedFromSeries(timestamps, adjCloses, price, 15) ?? baseReturns[15]
+            1: computeAnnualizedFromSeries(timestamps, adjCloses, price, 1) ?? prev.returns[1],
+            3: computeAnnualizedFromSeries(timestamps, adjCloses, price, 3) ?? prev.returns[3],
+            5: computeAnnualizedFromSeries(timestamps, adjCloses, price, 5) ?? prev.returns[5],
+            10: computeAnnualizedFromSeries(timestamps, adjCloses, price, 10) ?? prev.returns[10],
+            15: computeAnnualizedFromSeries(timestamps, adjCloses, price, 15) ?? prev.returns[15]
           };
 
           const nextState = {
+            ...prev,
             asOf: new Date().toISOString().slice(0, 10),
             currentPrice: price,
-            high52w: lastYearHighs.length ? Math.max(...lastYearHighs) : DEFAULTS.high52w,
-            low52w: lastYearLows.length ? Math.min(...lastYearLows) : DEFAULTS.low52w,
+            high52w: lastYearHighs.length ? Math.max(...lastYearHighs) : prev.high52w,
+            low52w: lastYearLows.length ? Math.min(...lastYearLows) : prev.low52w,
             ma250,
             returns: fetchedReturns,
             source: `Live via ${new URL(u).hostname}`
           };
 
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
-          render(nextState);
+          saveState(sym, nextState);
+          renderTicker(sym, nextState);
           return;
         } catch (_) {
           // Try next endpoint
         }
       }
 
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      render({ ...(saved || DEFAULTS), source: saved ? `${saved.source} (live fetch unavailable)` : `${DEFAULTS.source} (live fetch unavailable)` });
+      const current = loadState(sym);
+      renderTicker({
+        ...current,
+        source: `${current.source} (live fetch unavailable)`
+      });
+    }
+
+    async function fetchAllLive() {
+      await Promise.all(TICKERS.map(fetchTickerLive));
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      render(saved || DEFAULTS);
-      tryLiveFetch();
+      buildSections();
+      TICKERS.forEach(sym => renderTicker(sym, loadState(sym)));
+      fetchAllLive();
     });
   </script>
 </body>
