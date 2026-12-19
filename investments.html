@@ -43,13 +43,14 @@
     .r { text-align: right; font-weight: 700; }
     button { background: var(--accent); color: #0b0c10; border: 0; border-radius: 6px; padding: 7px 11px; font-weight: 800; font-size: 0.8rem; cursor: pointer; }
     button.alt { background: #222530; color: var(--text); border: 1px solid var(--border); }
-    .status { margin-top: 8px; }
+    button.mini { padding: 3px 7px; font-size: 0.68rem; font-weight: 700; border-radius: 5px; }
+    .status { margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     @media (max-width: 560px) { .grid3, .sig-row { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <h1>SPYM, SCHG, SCHD + SGOV &amp; VUSB Yields</h1>
-  <div class="sub">Compact single-file view • Unified on-sale signals &amp; new capital deployment %</div>
+  <div class="sub">Compact single-file view • Unified on-sale signals, redundant live fetch &amp; new capital deployment %</div>
   <div class="bar">
     <button type="button" onclick="fetchAll()">Fetch Live (All 5)</button>
     <button type="button" class="alt" onclick="resetAll()">Reset All</button>
@@ -164,7 +165,10 @@
         const b = DEFAULTS[s], isBd = b.type === 'bd';
         if (isBd) {
           return `<section class="sec">
-            <div class="sec-hd"><h2>${s}</h2><span class="meta">${b.name}</span></div>
+            <div class="sec-hd">
+              <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><h2>${s}</h2><span class="meta">${b.name}</span></div>
+              <button type="button" class="alt mini" onclick="fetchOne('${s}')">Retry</button>
+            </div>
             <div class="card">
               <div class="lbl" style="margin-bottom:6px">30-Day Annualized &amp; TTM Yield</div>
               <table><thead><tr><th>Metric</th><th class="r">Rate</th></tr></thead><tbody id="tb-${s}"></tbody></table>
@@ -175,7 +179,10 @@
         return `<section class="sec">
           <div class="sec-hd">
             <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><h2>${s}</h2><span class="meta">${b.name}</span></div>
-            <span class="pill" id="pill-${s}">—</span>
+            <div style="display:flex;align-items:center;gap:6px">
+              <span class="pill" id="pill-${s}">—</span>
+              <button type="button" class="alt mini" onclick="fetchOne('${s}')">Retry</button>
+            </div>
           </div>
           <div class="card">
             <div class="grid">
@@ -193,7 +200,8 @@
     }
 
     function renderOne(s, d) {
-      document.getElementById(`st-${s}`).textContent = `${d.src} • ${d.asOf}`;
+      const liveNote = d.lastLiveAt ? ` • Last live: ${d.lastLiveAt}` : '';
+      document.getElementById(`st-${s}`).textContent = `${d.src} • ${d.asOf}${liveNote}`;
       if (d.type === 'bd') {
         const rows = [['30-Day Ann. Dist. Yield', d.r30d], ['Trailing 12M (TTM) Yield', d.rTtm]];
         document.getElementById(`tb-${s}`).innerHTML = rows.map(([k, v]) => `<tr><td>${k}</td><td class="r">${Number.isFinite(Number(v)) ? Number(v).toFixed(2) + '%' : '0.00%'}</td></tr>`).join('');
@@ -273,42 +281,86 @@
       return r2((Math.pow(ratio, 1 / yrs) - 1) * 100);
     }
 
+    async function fetchYahooChart(sym, range, interval, timeoutMs = 4500) {
+      const yUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=${range}&interval=${interval}&events=div`;
+      const proxies = [
+        yUrl,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(yUrl)}`,
+        `https://corsproxy.io/?${encodeURIComponent(yUrl)}`,
+        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(yUrl)}`
+      ];
+
+      const attempts = proxies.map(async (u) => {
+        const res = await fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(timeoutMs) });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const r = json?.chart?.result?.[0];
+        const q = r?.indicators?.quote?.[0] || {};
+        const closes = (q.close || []).filter(v => typeof v === 'number' && v > 0);
+        const p = (typeof r?.meta?.regularMarketPrice === 'number' && r.meta.regularMarketPrice > 0)
+          ? r.meta.regularMarketPrice
+          : (typeof r?.meta?.previousClose === 'number' && r.meta.previousClose > 0)
+            ? r.meta.previousClose
+            : closes[closes.length - 1];
+        if (typeof p !== 'number' || !closes.length) throw new Error('empty series');
+        return { r, q, closes, p, host: new URL(u).hostname };
+      });
+
+      return Promise.any(attempts);
+    }
+
+    async function fetchStooqFallback(sym, timeoutMs = 4500) {
+      const sUrl = `https://stooq.com/q/d/l/?s=${encodeURIComponent(sym.toLowerCase())}.us&i=d`;
+      const relays = [
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(sUrl)}`,
+        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(sUrl)}`
+      ];
+      const hit = await Promise.any(relays.map(async (u) => {
+        const res = await fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(timeoutMs) });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        const lines = text.trim().split('\n').slice(1);
+        const rows = lines.map(l => l.split(',')).filter(cols => cols.length >= 5 && Number(cols[4]) > 0);
+        if (rows.length < 20) throw new Error('short stooq');
+        return { rows, host: new URL(u).hostname };
+      }));
+
+      const closes = hit.rows.map(c => Number(c[4]));
+      const highs = hit.rows.slice(-252).map(c => Number(c[2])).filter(v => v > 0);
+      const lows = hit.rows.slice(-252).map(c => Number(c[3])).filter(v => v > 0);
+      const maSlice = closes.slice(-250);
+      return {
+        price: closes[closes.length - 1],
+        high52w: highs.length ? Math.max(...highs) : null,
+        low52w: lows.length ? Math.min(...lows) : null,
+        ma250: maSlice.reduce((a, b) => a + b, 0) / maSlice.length,
+        host: `stooq via ${hit.host}`
+      };
+    }
+
     async function fetchOne(s) {
-      const prev = load(s), isBd = prev.type === 'bd', range = isBd ? '2y' : '15y';
+      const prev = load(s), isBd = prev.type === 'bd';
+      const plans = isBd ? [['2y', '1d'], ['2y', '1mo']] : [['15y', '1d'], ['5y', '1d'], ['15y', '1mo']];
       document.getElementById(`st-${s}`).textContent = `Fetching ${s}...`;
-      for (const iv of ['1d', '1mo']) {
-        const yUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?range=${range}&interval=${iv}&events=div`;
-        const urls = [
-          yUrl,
-          `https://corsproxy.io/?${encodeURIComponent(yUrl)}`,
-          `https://api.allorigins.win/raw?url=${encodeURIComponent(yUrl)}`,
-          `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(yUrl)}`
-        ];
-        for (const u of urls) {
+      const today = new Date().toISOString().slice(0, 10);
+
+      for (let attempt = 0; attempt < 2; attempt++) {
+        for (const [range, iv] of plans) {
           try {
-            const res = await fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(6000) });
-            if (!res.ok) continue;
-            const r = (await res.json())?.chart?.result?.[0];
-            const q = r?.indicators?.quote?.[0] || {};
-            const closes = (q.close || []).filter(v => typeof v === 'number' && v > 0);
-            const p = (typeof r?.meta?.regularMarketPrice === 'number' && r.meta.regularMarketPrice > 0)
-              ? r.meta.regularMarketPrice
-              : (typeof r?.meta?.previousClose === 'number' && r.meta.previousClose > 0)
-                ? r.meta.previousClose
-                : closes[closes.length - 1];
-            if (typeof p !== 'number' || !closes.length) continue;
+            const { r, q, closes, p, host } = await fetchYahooChart(s, range, iv, 4500 + attempt * 1500);
             const highs = (q.high || []).filter(v => typeof v === 'number' && v > 0).slice(-(iv === '1d' ? 252 : 12));
             const lows = (q.low || []).filter(v => typeof v === 'number' && v > 0).slice(-(iv === '1d' ? 252 : 12));
             const maSlice = closes.slice(-(iv === '1d' ? 250 : 12));
             const adj = (r?.indicators?.adjclose?.[0]?.adjclose || closes), ts = r.timestamp || [];
             const next = {
               ...prev,
-              asOf: new Date().toISOString().slice(0, 10),
+              asOf: today,
+              lastLiveAt: today,
               price: r2(p),
               high52w: highs.length ? r2(Math.max(...highs)) : prev.high52w,
               low52w: lows.length ? r2(Math.min(...lows)) : prev.low52w,
               ma250: r2(maSlice.reduce((a, b) => a + b, 0) / maSlice.length),
-              src: `Live (${new URL(u).hostname})`
+              src: `Live (${host})`
             };
             if (isBd) {
               const bondY = calcBondYieldsFromDivs(r?.events?.dividends, p, ts[ts.length - 1]);
@@ -323,7 +375,26 @@
             save(s, next); renderOne(s, next); return;
           } catch {}
         }
+        await sleep(400 * (attempt + 1));
       }
+
+      if (!isBd) {
+        try {
+          const fb = await fetchStooqFallback(s);
+          const next = {
+            ...prev,
+            asOf: today,
+            lastLiveAt: today,
+            price: r2(fb.price),
+            high52w: fb.high52w ? r2(fb.high52w) : prev.high52w,
+            low52w: fb.low52w ? r2(fb.low52w) : prev.low52w,
+            ma250: fb.ma250 ? r2(fb.ma250) : prev.ma250,
+            src: `Fallback (${fb.host})`
+          };
+          save(s, next); renderOne(s, next); return;
+        } catch {}
+      }
+
       const cleanSrc = prev.src.replace(/\s*\(offline\/blocked\)$/i, '');
       renderOne(s, { ...prev, src: `${cleanSrc} (offline/blocked)` });
     }
@@ -331,7 +402,7 @@
     async function fetchAll() {
       for (const s of SYMS) {
         await fetchOne(s);
-        await sleep(150);
+        await sleep(250);
       }
     }
 
