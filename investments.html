@@ -1,417 +1,145 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Equity Drawdown, P/E, Returns &amp; Bond Yields</title>
-  <style>
-    :root { --bg: #0b0c10; --card: #181920; --border: #272935; --text: #f8fafc; --sub: #94a3b8; --accent: #38bdf8; --gold: #84cc16; --green: #22c55e; --red: #ef4444; --chip-bg: #11131a; }
-    * { box-sizing: border-box; }
-    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 14px; max-width: 720px; }
-    h1 { margin: 0 0 4px; font-size: 1.2rem; }
-    h2 { margin: 0; font-size: 1.05rem; color: var(--accent); }
-    .sub, .meta, .status, .spread { color: var(--sub); font-size: 0.76rem; }
-    .sub { margin-bottom: 12px; font-size: 0.84rem; }
-    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .sec { border: 1px solid #2e3242; border-radius: 12px; padding: 12px; margin-bottom: 16px; background: rgba(24,25,32,0.55); }
-    .sec-hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
-    .card:last-child { margin-bottom: 0; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .sig-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-    .sig { background: var(--chip-bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 9px; }
-    .sig.ok { border-color: rgba(34,197,94,0.45); }
-    .sig.bad { border-color: rgba(239,68,68,0.45); }
-    .sig-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
-    .sig-val { font-size: 1rem; font-weight: 800; margin-top: 3px; }
-    .badge { font-size: 0.64rem; font-weight: 800; letter-spacing: 0.04em; padding: 2px 5px; border-radius: 4px; text-transform: uppercase; white-space: nowrap; }
-    .badge.ok { background: rgba(34,197,94,0.16); color: var(--green); }
-    .badge.bad { background: rgba(239,68,68,0.16); color: var(--red); }
-    .badge.flat { background: rgba(148,163,184,0.16); color: var(--sub); }
-    .pill { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--chip-bg); color: var(--sub); }
-    .pill.ok { color: var(--green); border-color: rgba(34,197,94,0.4); }
-    .lbl { font-size: 0.7rem; color: var(--sub); text-transform: uppercase; }
-    .val { font-size: 1.2rem; font-weight: 800; margin-top: 2px; }
-    .gold { color: var(--gold); }
-    .up { color: var(--green); }
-    .dn { color: var(--red); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td { padding: 6px 0; border-bottom: 1px solid #222530; }
-    th { color: var(--sub); font-size: 0.72rem; text-transform: uppercase; text-align: left; }
-    tr:last-child td { border-bottom: none; }
-    .r { text-align: right; font-weight: 700; }
-    button { background: var(--accent); color: #0b0c10; border: 0; border-radius: 6px; padding: 7px 11px; font-weight: 800; font-size: 0.8rem; cursor: pointer; }
-    button.alt { background: #222530; color: var(--text); border: 1px solid var(--border); }
-    button.mini { padding: 3px 7px; font-size: 0.68rem; font-weight: 700; border-radius: 5px; }
-    .status { margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    @media (max-width: 560px) { .grid3, .sig-row { grid-template-columns: 1fr; } }
-  </style>
-</head>
-<body>
-  <h1>SPYM, SCHG, SCHD + SGOV &amp; VUSB Yields</h1>
-  <div class="sub">Compact single-file view • Unified on-sale signals, redundant live fetch &amp; new capital deployment %</div>
-  <div class="bar">
-    <button type="button" onclick="fetchAll()">Fetch Live (All 5)</button>
-    <button type="button" class="alt" onclick="resetAll()">Reset All</button>
-  </div>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>ETF Deployment & Yields</title>
+<style>
+:root{--bg:#0b0c10;--card:#181920;--bd:#272935;--tx:#f8fafc;--sub:#94a3b8;--ac:#38bdf8;--go:#84cc16;--ok:#22c55e;--er:#ef4444;--ch:#11131a}
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);margin:0;padding:14px;max-width:720px}
+h1{margin:0 0 4px;font-size:1.2rem}h2{margin:0;font-size:1.05rem;color:var(--ac)}
+.sub,.meta,.st,.sp{color:var(--sub);font-size:.76rem}.sub{margin-bottom:12px;font-size:.84rem}
+.bar,.hd,.st,.flex{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bar{margin-bottom:14px}.hd{justify-content:space-between;margin-bottom:8px}
+.sec{border:1px solid #2e3242;border-radius:12px;padding:12px;margin-bottom:16px;background:rgba(24,25,32,.55)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:10px}.card:last-child{margin:0}
+.g2,.g3,.sigs{display:grid;gap:10px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.sigs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sig{background:var(--ch);border:1px solid var(--bd);border-radius:8px;padding:8px 9px}.sig.ok{border-color:rgba(34,197,94,.45)}.sig.er{border-color:rgba(239,68,68,.45)}
+.lbl{font-size:.7rem;color:var(--sub);text-transform:uppercase}.val{font-size:1.2rem;font-weight:800;margin-top:2px}.sval{font-size:1rem;font-weight:800;margin-top:3px}
+.badge{font-size:.64rem;font-weight:800;padding:2px 5px;border-radius:4px;text-transform:uppercase}.ok{color:var(--ok)}.er{color:var(--er)}.go{color:var(--go)}
+.badge.ok{background:rgba(34,197,94,.16)}.badge.er{background:rgba(239,68,68,.16)}.badge.fl{background:rgba(148,163,184,.16);color:var(--sub)}
+.pill{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--bd);background:var(--ch);color:var(--sub)}.pill.ok{color:var(--ok);border-color:rgba(34,197,94,.4)}
+table{width:100%;border-collapse:collapse;font-size:.86rem}th,td{padding:6px 0;border-bottom:1px solid #222530}th{color:var(--sub);font-size:.72rem;text-transform:uppercase;text-align:left}tr:last-child td{border:0}.r{text-align:right;font-weight:700}
+button{background:var(--ac);color:#0b0c10;border:0;border-radius:6px;padding:7px 11px;font-weight:800;font-size:.8rem;cursor:pointer}
+button.alt{background:#222530;color:var(--tx);border:1px solid var(--bd)}button.mini{padding:3px 7px;font-size:.68rem}
+.hide{display:none}@media(max-width:560px){.g3,.sigs{grid-template-columns:1fr}}
+</style></head><body>
+<h1>SPYM, SCHG, SCHD + SGOV &amp; VUSB</h1>
+<div class="sub">Compact single-file • Top deployment gate until all 5 refresh live</div>
+<div class="bar"><button onclick="fetchAll()">Fetch Live (All 5)</button><button class="alt" onclick="resetAll()">Reset All</button></div>
+<section class="sec hide" id="deploy-sec">
+  <div class="hd"><h2>New Capital Deployment %</h2><span class="meta">65/25/10 • .45 Disc + .35 DMA + .20 P/E (k=.1)</span></div>
+  <div class="card"><div class="g3" id="deploy-grid"></div><div class="st" id="deploy-note"></div></div>
+</section>
+<div class="st" id="gate-st" style="margin-bottom:12px">Waiting for live refresh across all 5 funds…</div>
+<div id="app"></div>
+<script>
+const K='etfLeanView_v5_',TARGETS={SPYM:.65,SCHG:.25,SCHD:.10},EQ=Object.keys(TARGETS);
+const DEF={
+  SPYM:{t:'eq',n:'SPDR Portfolio S&P 500 ETF',asOf:'2026-12-15',p:80.72,h:92,l:74.06,ma:84.5,peA:20.99,peP:80.72,pe5:21,r:{1:2.31,3:14.93,5:9.43,10:13.62,15:14.28},src:'Baseline SPYM'},
+  SCHG:{t:'eq',n:'Schwab U.S. Large-Cap Growth ETF',asOf:'2026-12-16',p:31.34,h:36.2,l:26.4,ma:32.1,peA:25.79,peP:31.34,pe5:27.5,r:{1:4.5,3:18.2,5:10.8,10:16.4,15:16.9},src:'Baseline SCHG'},
+  SCHD:{t:'eq',n:'Schwab U.S. Dividend Equity ETF',asOf:'2026-12-16',p:33.17,h:36.38,l:27.28,ma:31.5,peA:14.93,peP:33.17,pe5:16.78,r:{1:1.8,3:7.9,5:8.6,10:11.4,15:12.1},src:'Baseline SCHD'},
+  SGOV:{t:'bd',n:'iShares 0-3 Month Treasury Bond ETF',asOf:'2026-12-16',p:100.56,r30:3.98,rt:3.64,src:'Baseline SGOV'},
+  VUSB:{t:'bd',n:'Vanguard Ultra-Short Bond ETF',asOf:'2026-12-16',p:49.44,r30:4.86,rt:4.27,src:'Baseline VUSB'}
+};
+const SYMS=Object.keys(DEF),liveOk=Object.fromEntries(SYMS.map(s=>[s,false]));
+const r2=n=>Math.round(n*100)/100,$=n=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const load=s=>{try{const d=JSON.parse(localStorage.getItem(K+s)||'null')||{};return{...DEF[s],...d,r:{...DEF[s].r,...d.r}};}catch{return{...DEF[s]}}};
+const save=(s,d)=>localStorage.setItem(K+s,JSON.stringify(d));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const yUrls=u=>[u,`https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,`https://corsproxy.io/?${encodeURIComponent(u)}`,`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`];
 
-  <section class="sec">
-    <div class="sec-hd"><h2>New Capital Deployment %</h2><span class="meta">Base 65 / 25 / 10 • 0.45 Disc + 0.35 DMA + 0.20 P/E (k=0.10)</span></div>
-    <div class="card">
-      <div class="grid3" id="deploy-grid"></div>
-      <div class="status" id="deploy-note"></div>
-    </div>
-  </section>
+function buildUI(){
+  document.getElementById('app').innerHTML=SYMS.map(s=>{const b=DEF[s],bd=b.t==='bd';return`<section class="sec"><div class="hd"><div class="flex"><h2>${s}</h2><span class="meta">${b.n}</span></div><div class="flex">${bd?'':`<span class="pill" id="pill-${s}">—</span>`}<button class="alt mini" onclick="fetchOne('${s}')">Retry</button></div></div>`+(bd?`<div class="card"><table><thead><tr><th>Metric</th><th class="r">Rate</th></tr></thead><tbody id="tb-${s}"></tbody></table><div class="st" id="st-${s}"></div></div>`:`<div class="card"><div class="g2"><div><div class="lbl">Price</div><div class="val" id="p-${s}">—</div></div><div><div class="lbl">52W Range</div><div class="val" id="rng-${s}">—</div><div class="sp" id="pcth-${s}">—</div></div></div><div class="sigs" id="sigs-${s}"></div><div class="st" id="st-${s}"></div></div><div class="card"><table><thead><tr><th>Period</th><th class="r">DRIP</th></tr></thead><tbody id="tb-${s}"></tbody></table></div>`)+`</section>`;}).join('');
+}
 
-  <div id="app"></div>
+function tile(lbl,val,fav,det){
+  const c=fav>.25?'ok':fav<-.25?'er':'fl',tag=c==='ok'?'ON SALE':c==='er'?'RICH':'FLAT';
+  return`<div class="sig ${c}"><div class="hd" style="margin:0"><span class="lbl">${lbl}</span><span class="badge ${c}">${tag}</span></div><div class="sval ${c==='fl'?'':c}">${val}</div><div class="sp">${det}</div></div>`;
+}
 
-  <script>
-    const KEY_PREFIX = 'etfLeanView_v4_';
-    const TARGETS = { SPYM: 0.65, SCHG: 0.25, SCHD: 0.10 };
-    const DEFAULTS = {
-      SPYM: {
-        type: 'eq', name: 'SPDR Portfolio S&P 500 ETF', asOf: '2026-12-15',
-        price: 80.72, high52w: 92.00, low52w: 74.06, ma250: 84.50,
-        peAnchor: 20.99, pePrice: 80.72, pe5yAvg: 21.00,
-        r: { 1: 2.31, 3: 14.93, 5: 9.43, 10: 13.62, 15: 14.28 }, src: 'Baseline SPYM'
-      },
-      SCHG: {
-        type: 'eq', name: 'Schwab U.S. Large-Cap Growth ETF', asOf: '2026-12-16',
-        price: 31.34, high52w: 36.20, low52w: 26.40, ma250: 32.10,
-        peAnchor: 25.79, pePrice: 31.34, pe5yAvg: 27.50,
-        r: { 1: 4.50, 3: 18.20, 5: 10.80, 10: 16.40, 15: 16.90 }, src: 'Baseline SCHG'
-      },
-      SCHD: {
-        type: 'eq', name: 'Schwab U.S. Dividend Equity ETF', asOf: '2026-12-16',
-        price: 33.17, high52w: 36.38, low52w: 27.28, ma250: 31.50,
-        peAnchor: 14.93, pePrice: 33.17, pe5yAvg: 16.78,
-        r: { 1: 1.80, 3: 7.90, 5: 8.60, 10: 11.40, 15: 12.10 }, src: 'Baseline SCHD'
-      },
-      SGOV: { type: 'bd', name: 'iShares 0-3 Month Treasury Bond ETF', asOf: '2026-12-16', price: 100.56, r30d: 3.98, rTtm: 3.64, src: 'Baseline SGOV' },
-      VUSB: { type: 'bd', name: 'Vanguard Ultra-Short Bond ETF', asOf: '2026-12-16', price: 49.44, r30d: 4.86, rTtm: 4.27, src: 'Baseline VUSB' }
-    };
-    const SYMS = Object.keys(DEFAULTS);
-    const r2 = n => Math.round(Number(n) * 100) / 100;
-    const money = n => `$${Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-    const numOr = (v, fb) => (typeof v === 'number' && Number.isFinite(v)) ? v : fb;
-    const sleep = ms => new Promise(r => setTimeout(r, ms));
+function syncGate(){
+  const okCount=SYMS.filter(s=>liveOk[s]).length,allOk=okCount===SYMS.length;
+  document.getElementById('deploy-sec').classList.toggle('hide',!allOk);
+  const g=document.getElementById('gate-st');
+  g.classList.toggle('hide',allOk);
+  if(!allOk)g.textContent=`Top deployment hidden until all 5 refresh live (${okCount}/${SYMS.length} live).`;
+  if(!allOk)return;
+  const scores={},st=Object.fromEntries(EQ.map(s=>[s,load(s)]));
+  for(const s of EQ){const d=st[s],disc=Math.max(0,(1-d.p/d.h)*100),dma=((d.p-d.ma)/d.ma)*100,pe=d.peA*(d.p/d.peP),pes=((pe/d.pe5)-1)*100;scores[s]=.45*disc-.35*dma-.2*pes;}
+  const avg=EQ.reduce((a,s)=>a+scores[s],0)/EQ.length,w={};let tot=0;
+  for(const s of EQ){w[s]=TARGETS[s]*Math.max(.6,Math.min(1.6,1+.1*(scores[s]-avg)));tot+=w[s];}
+  document.getElementById('deploy-grid').innerHTML=EQ.map(s=>{const pct=w[s]/tot*100,dl=pct-TARGETS[s]*100;return`<div><div class="lbl">${s} (${TARGETS[s]*100|0}%)</div><div class="val go">${pct.toFixed(1)}%</div><div class="sp ${dl>=0?'ok':'er'}">${dl>=0?'+':''}${dl.toFixed(1)} pts • ${scores[s].toFixed(2)}</div></div>`;}).join('');
+  document.getElementById('deploy-note').textContent='All 5 live • Higher score = deeper discount / below 250-DMA / cheaper P/E.';
+}
 
-    function load(s) {
-      const b = DEFAULTS[s];
-      try {
-        const d = JSON.parse(localStorage.getItem(KEY_PREFIX + s) || 'null') || {};
-        return b.type === 'bd'
-          ? { ...b, ...d, r30d: numOr(d.r30d, b.r30d), rTtm: numOr(d.rTtm, b.rTtm) }
-          : { ...b, ...d, r: { ...b.r, ...(d.r || {}) } };
-      } catch { return { ...b, r: b.r ? { ...b.r } : undefined }; }
-    }
+function renderOne(s,d){
+  document.getElementById('st-'+s).textContent=`${d.src} • ${d.asOf}${d.lastLive?' • live '+d.lastLive:''}`;
+  if(d.t==='bd'){document.getElementById('tb-'+s).innerHTML=[['30-Day Dist.',d.r30],['TTM Yield',d.rt]].map(([k,v])=>`<tr><td>${k}</td><td class="r">${(+v||0).toFixed(2)}%</td></tr>`).join('');syncGate();return;}
+  const disc=(1-d.p/d.h)*100,dma=((d.p-d.ma)/d.ma)*100,pe=d.peA*(d.p/d.peP),pes=((pe/d.pe5)-1)*100;
+  document.getElementById('p-'+s).textContent=$(d.p);
+  document.getElementById('rng-'+s).textContent=`${$(d.l||d.p)}–${$(d.h)}`;
+  document.getElementById('pcth-'+s).textContent=`${(d.p/d.h*100).toFixed(2)}% of high`;
+  const favs=[disc>.25,-dma>.25,-pes>.25].filter(Boolean).length,pill=document.getElementById('pill-'+s);
+  pill.textContent=`${favs}/3 ON SALE`;pill.className='pill'+(favs>=2?' ok':'');
+  document.getElementById('sigs-'+s).innerHTML=
+    tile('52W Disc.',`${disc>=0?'-':'+'}${Math.abs(disc).toFixed(1)}%`,disc,`${$(Math.abs(d.h-d.p))} vs high`)+
+    tile('vs 250-DMA',`${dma>=0?'+':''}${dma.toFixed(1)}%`,-dma,`MA ${$(d.ma)}`)+
+    tile('P/E vs 5Y',`${pes>=0?'+':''}${pes.toFixed(1)}%`,-pes,`${pe.toFixed(1)}x vs ${d.pe5.toFixed(1)}x`);
+  document.getElementById('tb-'+s).innerHTML=[1,3,5,10,15].map(y=>`<tr><td>${y}-Yr</td><td class="r">${(+(d.r?.[y])||0).toFixed(2)}%</td></tr>`).join('');
+  syncGate();
+}
 
-    function save(s, d) { localStorage.setItem(KEY_PREFIX + s, JSON.stringify(d)); }
+function calcCagr(ts,adj,endP,yrs){
+  const pts=adj.map((v,i)=>({t:ts[i],v})).filter(x=>x.v>0&&x.t>0);if(pts.length<2)return null;
+  const last=pts.at(-1),tgt=last.t-yrs*31557600;if(pts[0].t>tgt+1296000)return null;
+  const hit=pts.reduce((a,b)=>Math.abs(b.t-tgt)<Math.abs(a.t-tgt)?b:a);
+  return r2((Math.pow(endP/hit.v,1/yrs)-1)*100);
+}
 
-    function calcDeployPct(stateMap, k = 0.10) {
-      const eqSyms = Object.keys(TARGETS);
-      const scores = {};
-      for (const s of eqSyms) {
-        const d = stateMap[s];
-        const disc52 = Math.max(0, (1 - d.price / d.high52w) * 100);
-        const dmaSpread = ((d.price - d.ma250) / d.ma250) * 100;
-        const estPe = d.peAnchor * (d.price / d.pePrice);
-        const peSpread = ((estPe / d.pe5yAvg) - 1) * 100;
-        scores[s] = 0.45 * disc52 + 0.35 * (-dmaSpread) + 0.20 * (-peSpread);
-      }
-      const avgS = eqSyms.reduce((acc, s) => acc + scores[s], 0) / eqSyms.length;
-      const weighted = {};
-      let total = 0;
-      for (const s of eqSyms) {
-        const mult = Math.max(0.60, Math.min(1.60, 1 + k * (scores[s] - avgS)));
-        weighted[s] = TARGETS[s] * mult;
-        total += weighted[s];
-      }
-      const pcts = {};
-      eqSyms.forEach(s => { pcts[s] = (weighted[s] / total) * 100; });
-      return { pcts, scores };
-    }
+async function raceYahoo(s,rng,iv,ms){
+  const url=`https://query1.finance.yahoo.com/v8/finance/chart/${s}?range=${rng}&interval=${iv}&events=div`;
+  return Promise.any(yUrls(url).map(async u=>{
+    const res=await fetch(u,{cache:'no-store',signal:AbortSignal.timeout(ms)});if(!res.ok)throw 0;
+    const r=(await res.json())?.chart?.result?.[0],q=r?.indicators?.quote?.[0]||{},closes=(q.close||[]).filter(v=>v>0);
+    const p=[r?.meta?.regularMarketPrice,r?.meta?.previousClose,closes.at(-1)].find(v=>typeof v==='number'&&v>0);
+    if(!p||!closes.length)throw 0;return{r,q,closes,p,host:new URL(u).hostname};
+  }));
+}
 
-    function renderDeploy() {
-      const stateMap = Object.fromEntries(Object.keys(TARGETS).map(s => [s, load(s)]));
-      const { pcts, scores } = calcDeployPct(stateMap, 0.10);
-      document.getElementById('deploy-grid').innerHTML = Object.keys(TARGETS).map(s => {
-        const basePct = (TARGETS[s] * 100).toFixed(0);
-        const delta = pcts[s] - TARGETS[s] * 100;
-        const dStr = `${delta >= 0 ? '+' : ''}${delta.toFixed(1)} pts`;
-        return `<div>
-          <div class="lbl">${s} (Target ${basePct}%)</div>
-          <div class="val gold">${pcts[s].toFixed(1)}%</div>
-          <div class="spread ${delta >= 0 ? 'up' : 'dn'}">${dStr} • Score ${scores[s].toFixed(2)}</div>
-        </div>`;
-      }).join('');
-      document.getElementById('deploy-note').textContent = 'Higher score = deeper drawdown / below 250-DMA / lower P/E vs. 5Y avg.';
-    }
+async function raceStooq(s){
+  const url=`https://stooq.com/q/d/l/?s=${s.toLowerCase()}.us&i=d`;
+  const hit=await Promise.any([yUrls(url)[1],yUrls(url)[3]].map(async u=>{
+    const res=await fetch(u,{cache:'no-store',signal:AbortSignal.timeout(4500)});if(!res.ok)throw 0;
+    const rows=(await res.text()).trim().split('\n').slice(1).map(l=>l.split(',')).filter(c=>c.length>=5&&+c[4]>0);
+    if(rows.length<20)throw 0;return{rows,host:new URL(u).hostname};
+  }));
+  const cl=hit.rows.map(c=>+c[4]),hi=hit.rows.slice(-252).map(c=>+c[2]).filter(v=>v>0),lo=hit.rows.slice(-252).map(c=>+c[3]).filter(v=>v>0),ma=cl.slice(-250);
+  return{p:cl.at(-1),h:hi.length?Math.max(...hi):null,l:lo.length?Math.min(...lo):null,ma:ma.reduce((a,b)=>a+b,0)/ma.length,host:'stooq/'+hit.host};
+}
 
-    function signalTile(label, valueText, deltaPct, detailText) {
-      const state = deltaPct > 0.25 ? 'ok' : deltaPct < -0.25 ? 'bad' : 'flat';
-      const tag = state === 'ok' ? 'ON SALE' : state === 'bad' ? 'RICH' : 'FLAT';
-      const colorCls = state === 'ok' ? 'up' : state === 'bad' ? 'dn' : '';
-      return `<div class="sig ${state}">
-        <div class="sig-top"><span class="lbl">${label}</span><span class="badge ${state}">${tag}</span></div>
-        <div class="sig-val ${colorCls}">${valueText}</div>
-        <div class="spread">${detailText}</div>
-      </div>`;
-    }
-
-    function buildUI() {
-      document.getElementById('app').innerHTML = SYMS.map(s => {
-        const b = DEFAULTS[s], isBd = b.type === 'bd';
-        if (isBd) {
-          return `<section class="sec">
-            <div class="sec-hd">
-              <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><h2>${s}</h2><span class="meta">${b.name}</span></div>
-              <button type="button" class="alt mini" onclick="fetchOne('${s}')">Retry</button>
-            </div>
-            <div class="card">
-              <div class="lbl" style="margin-bottom:6px">30-Day Annualized &amp; TTM Yield</div>
-              <table><thead><tr><th>Metric</th><th class="r">Rate</th></tr></thead><tbody id="tb-${s}"></tbody></table>
-              <div class="status" id="st-${s}"></div>
-            </div>
-          </section>`;
+async function fetchOne(s){
+  const prev=load(s),bd=prev.t==='bd',today=new Date().toISOString().slice(0,10);
+  document.getElementById('st-'+s).textContent=`Fetching ${s}…`;
+  const plans=bd?[['2y','1d'],['2y','1mo']]:[['15y','1d'],['5y','1d'],['15y','1mo']];
+  for(let a=0;a<2;a++){
+    for(const[rng,iv]of plans){
+      try{
+        const{r,q,closes,p,host}=await raceYahoo(s,rng,iv,4500+a*1500);
+        const hi=(q.high||[]).filter(v=>v>0).slice(-(iv==='1d'?252:12)),lo=(q.low||[]).filter(v=>v>0).slice(-(iv==='1d'?252:12)),ma=closes.slice(-(iv==='1d'?250:12));
+        const next={...prev,asOf:today,lastLive:today,p:r2(p),h:hi.length?r2(Math.max(...hi)):prev.h,l:lo.length?r2(Math.min(...lo)):prev.l,ma:r2(ma.reduce((a,b)=>a+b,0)/ma.length),src:'Live '+host};
+        if(bd){
+          const divs=Object.values(r?.events?.dividends||{}).filter(e=>e.amount>0&&e.date>0).sort((a,b)=>a.date-b.date);
+          const ts=r.timestamp||[],ttm=divs.filter(e=>e.date>=(ts.at(-1)||Date.now()/1e3)-31536e3).reduce((a,e)=>a+e.amount,0);
+          if(ttm>0){next.r30=r2(divs.at(-1).amount*12/p*100);next.rt=r2(ttm/p*100);}
+        }else{
+          const adj=r?.indicators?.adjclose?.[0]?.adjclose||closes,ts=r.timestamp||[];
+          next.r={...prev.r};[1,3,5,10,15].forEach(y=>next.r[y]=calcCagr(ts,adj,p,y)??prev.r?.[y]);
         }
-        return `<section class="sec">
-          <div class="sec-hd">
-            <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><h2>${s}</h2><span class="meta">${b.name}</span></div>
-            <div style="display:flex;align-items:center;gap:6px">
-              <span class="pill" id="pill-${s}">—</span>
-              <button type="button" class="alt mini" onclick="fetchOne('${s}')">Retry</button>
-            </div>
-          </div>
-          <div class="card">
-            <div class="grid">
-              <div><div class="lbl">Current Price</div><div class="val" id="p-${s}">—</div></div>
-              <div><div class="lbl">52W Range</div><div class="val" id="rng-${s}">—</div><div class="spread" id="pcth-${s}">—</div></div>
-            </div>
-            <div class="sig-row" id="sigs-${s}"></div>
-            <div class="status" id="st-${s}"></div>
-          </div>
-          <div class="card"><div class="lbl" style="margin-bottom:6px">Annualized DRIP Return</div>
-            <table><thead><tr><th>Period</th><th class="r">Annualized Return</th></tr></thead><tbody id="tb-${s}"></tbody></table>
-          </div>
-        </section>`;
-      }).join('');
+        liveOk[s]=true;save(s,next);renderOne(s,next);return;
+      }catch{}
     }
+    await sleep(400*(a+1));
+  }
+  if(!bd){try{const fb=await raceStooq(s);const next={...prev,asOf:today,lastLive:today,p:r2(fb.p),h:fb.h?r2(fb.h):prev.h,l:fb.l?r2(fb.l):prev.l,ma:fb.ma?r2(fb.ma):prev.ma,src:fb.host};liveOk[s]=true;save(s,next);renderOne(s,next);return;}catch{}}
+  liveOk[s]=false;renderOne(s,{...prev,src:prev.src.replace(/\s*\(stale\)$/i,'')+' (stale)'});
+}
 
-    function renderOne(s, d) {
-      const liveNote = d.lastLiveAt ? ` • Last live: ${d.lastLiveAt}` : '';
-      document.getElementById(`st-${s}`).textContent = `${d.src} • ${d.asOf}${liveNote}`;
-      if (d.type === 'bd') {
-        const rows = [['30-Day Ann. Dist. Yield', d.r30d], ['Trailing 12M (TTM) Yield', d.rTtm]];
-        document.getElementById(`tb-${s}`).innerHTML = rows.map(([k, v]) => `<tr><td>${k}</td><td class="r">${Number.isFinite(Number(v)) ? Number(v).toFixed(2) + '%' : '0.00%'}</td></tr>`).join('');
-        return;
-      }
-      const p = Number(d.price), h = Number(d.high52w), l = Number(d.low52w), ma = Number(d.ma250);
-      const discPct = (1 - p / h) * 100;
-      const discDollar = h - p;
-      const dmaSpread = ((p - ma) / ma) * 100;
-      const dmaFav = -dmaSpread;
-      const estPe = d.peAnchor * (p / d.pePrice);
-      const peSpread = ((estPe / d.pe5yAvg) - 1) * 100;
-      const peFav = -peSpread;
-      const peDelta = estPe - d.pe5yAvg;
-
-      document.getElementById(`p-${s}`).textContent = money(p);
-      document.getElementById(`rng-${s}`).textContent = `${money(l > 0 ? l : p)} – ${money(h)}`;
-      document.getElementById(`pcth-${s}`).textContent = `${((p / h) * 100).toFixed(2)}% of 52W high`;
-
-      const favCount = [discPct > 0.25, dmaFav > 0.25, peFav > 0.25].filter(Boolean).length;
-      const pill = document.getElementById(`pill-${s}`);
-      pill.textContent = `${favCount}/3 ON SALE`;
-      pill.className = `pill ${favCount >= 2 ? 'ok' : ''}`;
-
-      document.getElementById(`sigs-${s}`).innerHTML = [
-        signalTile(
-          '52W Discount',
-          `${discPct >= 0 ? '-' : '+'}${Math.abs(discPct).toFixed(1)}%`,
-          discPct,
-          `${discDollar >= 0 ? '-' : '+'}${money(Math.abs(discDollar))} vs high`
-        ),
-        signalTile(
-          'vs 250-DMA',
-          `${dmaSpread >= 0 ? '+' : ''}${dmaSpread.toFixed(1)}%`,
-          dmaFav,
-          `MA ${money(ma)} (${p - ma >= 0 ? '+' : ''}${money(p - ma)})`
-        ),
-        signalTile(
-          'P/E vs 5Y Avg',
-          `${peSpread >= 0 ? '+' : ''}${peSpread.toFixed(1)}%`,
-          peFav,
-          `${estPe.toFixed(1)}x vs ${d.pe5yAvg.toFixed(1)}x (${peDelta >= 0 ? '+' : ''}${peDelta.toFixed(1)}x)`
-        )
-      ].join('');
-
-      const rows = [1,3,5,10,15].map(y => [`${y}-Year`, d.r?.[y]]);
-      document.getElementById(`tb-${s}`).innerHTML = rows.map(([k, v]) => `<tr><td>${k}</td><td class="r">${Number.isFinite(Number(v)) ? Number(v).toFixed(2) + '%' : '0.00%'}</td></tr>`).join('');
-      renderDeploy();
-    }
-
-    function resetOne(s) { localStorage.removeItem(KEY_PREFIX + s); renderOne(s, load(s)); renderDeploy(); }
-    function resetAll() { SYMS.forEach(resetOne); }
-
-    function calcBondYieldsFromDivs(divsObj, endP, refTs) {
-      if (!divsObj || typeof divsObj !== 'object' || !Number.isFinite(endP) || endP <= 0) return null;
-      const list = Object.values(divsObj)
-        .filter(ev => ev && typeof ev.amount === 'number' && ev.amount > 0 && typeof ev.date === 'number')
-        .sort((a, b) => a.date - b.date);
-      if (!list.length) return null;
-      const nowSec = refTs || Math.floor(Date.now() / 1000);
-      const oneYrAgo = nowSec - 365 * 86400;
-      const ttmSum = list.filter(ev => ev.date >= oneYrAgo).reduce((acc, ev) => acc + ev.amount, 0);
-      const latestDiv = list[list.length - 1].amount;
-      return {
-        r30d: ttmSum > 0 ? r2(((latestDiv * 12) / endP) * 100) : null,
-        rTtm: ttmSum > 0 ? r2((ttmSum / endP) * 100) : null
-      };
-    }
-
-    function calcAnnualized(ts, adj, endP, yrs) {
-      const pts = adj.map((v, i) => ({ t: ts[i], v })).filter(x => typeof x.v === 'number' && x.v > 0 && typeof x.t === 'number');
-      if (pts.length < 2) return null;
-      const last = pts[pts.length - 1], target = last.t - yrs * 365.25 * 86400;
-      if (pts[0].t > target + 15 * 86400) return null;
-      const hit = pts.reduce((a, b) => Math.abs(b.t - target) < Math.abs(a.t - target) ? b : a);
-      const ratio = (last.v * (endP / last.v)) / hit.v;
-      return r2((Math.pow(ratio, 1 / yrs) - 1) * 100);
-    }
-
-    async function fetchYahooChart(sym, range, interval, timeoutMs = 4500) {
-      const yUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=${range}&interval=${interval}&events=div`;
-      const proxies = [
-        yUrl,
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(yUrl)}`,
-        `https://corsproxy.io/?${encodeURIComponent(yUrl)}`,
-        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(yUrl)}`
-      ];
-
-      const attempts = proxies.map(async (u) => {
-        const res = await fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(timeoutMs) });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        const r = json?.chart?.result?.[0];
-        const q = r?.indicators?.quote?.[0] || {};
-        const closes = (q.close || []).filter(v => typeof v === 'number' && v > 0);
-        const p = (typeof r?.meta?.regularMarketPrice === 'number' && r.meta.regularMarketPrice > 0)
-          ? r.meta.regularMarketPrice
-          : (typeof r?.meta?.previousClose === 'number' && r.meta.previousClose > 0)
-            ? r.meta.previousClose
-            : closes[closes.length - 1];
-        if (typeof p !== 'number' || !closes.length) throw new Error('empty series');
-        return { r, q, closes, p, host: new URL(u).hostname };
-      });
-
-      return Promise.any(attempts);
-    }
-
-    async function fetchStooqFallback(sym, timeoutMs = 4500) {
-      const sUrl = `https://stooq.com/q/d/l/?s=${encodeURIComponent(sym.toLowerCase())}.us&i=d`;
-      const relays = [
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(sUrl)}`,
-        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(sUrl)}`
-      ];
-      const hit = await Promise.any(relays.map(async (u) => {
-        const res = await fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(timeoutMs) });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const text = await res.text();
-        const lines = text.trim().split('\n').slice(1);
-        const rows = lines.map(l => l.split(',')).filter(cols => cols.length >= 5 && Number(cols[4]) > 0);
-        if (rows.length < 20) throw new Error('short stooq');
-        return { rows, host: new URL(u).hostname };
-      }));
-
-      const closes = hit.rows.map(c => Number(c[4]));
-      const highs = hit.rows.slice(-252).map(c => Number(c[2])).filter(v => v > 0);
-      const lows = hit.rows.slice(-252).map(c => Number(c[3])).filter(v => v > 0);
-      const maSlice = closes.slice(-250);
-      return {
-        price: closes[closes.length - 1],
-        high52w: highs.length ? Math.max(...highs) : null,
-        low52w: lows.length ? Math.min(...lows) : null,
-        ma250: maSlice.reduce((a, b) => a + b, 0) / maSlice.length,
-        host: `stooq via ${hit.host}`
-      };
-    }
-
-    async function fetchOne(s) {
-      const prev = load(s), isBd = prev.type === 'bd';
-      const plans = isBd ? [['2y', '1d'], ['2y', '1mo']] : [['15y', '1d'], ['5y', '1d'], ['15y', '1mo']];
-      document.getElementById(`st-${s}`).textContent = `Fetching ${s}...`;
-      const today = new Date().toISOString().slice(0, 10);
-
-      for (let attempt = 0; attempt < 2; attempt++) {
-        for (const [range, iv] of plans) {
-          try {
-            const { r, q, closes, p, host } = await fetchYahooChart(s, range, iv, 4500 + attempt * 1500);
-            const highs = (q.high || []).filter(v => typeof v === 'number' && v > 0).slice(-(iv === '1d' ? 252 : 12));
-            const lows = (q.low || []).filter(v => typeof v === 'number' && v > 0).slice(-(iv === '1d' ? 252 : 12));
-            const maSlice = closes.slice(-(iv === '1d' ? 250 : 12));
-            const adj = (r?.indicators?.adjclose?.[0]?.adjclose || closes), ts = r.timestamp || [];
-            const next = {
-              ...prev,
-              asOf: today,
-              lastLiveAt: today,
-              price: r2(p),
-              high52w: highs.length ? r2(Math.max(...highs)) : prev.high52w,
-              low52w: lows.length ? r2(Math.min(...lows)) : prev.low52w,
-              ma250: r2(maSlice.reduce((a, b) => a + b, 0) / maSlice.length),
-              src: `Live (${host})`
-            };
-            if (isBd) {
-              const bondY = calcBondYieldsFromDivs(r?.events?.dividends, p, ts[ts.length - 1]);
-              if (bondY) {
-                if (bondY.r30d != null) next.r30d = bondY.r30d;
-                if (bondY.rTtm != null) next.rTtm = bondY.rTtm;
-              }
-            } else {
-              next.r = { ...prev.r };
-              [1, 3, 5, 10, 15].forEach(y => { next.r[y] = calcAnnualized(ts, adj, p, y) ?? prev.r?.[y]; });
-            }
-            save(s, next); renderOne(s, next); return;
-          } catch {}
-        }
-        await sleep(400 * (attempt + 1));
-      }
-
-      if (!isBd) {
-        try {
-          const fb = await fetchStooqFallback(s);
-          const next = {
-            ...prev,
-            asOf: today,
-            lastLiveAt: today,
-            price: r2(fb.price),
-            high52w: fb.high52w ? r2(fb.high52w) : prev.high52w,
-            low52w: fb.low52w ? r2(fb.low52w) : prev.low52w,
-            ma250: fb.ma250 ? r2(fb.ma250) : prev.ma250,
-            src: `Fallback (${fb.host})`
-          };
-          save(s, next); renderOne(s, next); return;
-        } catch {}
-      }
-
-      const cleanSrc = prev.src.replace(/\s*\(offline\/blocked\)$/i, '');
-      renderOne(s, { ...prev, src: `${cleanSrc} (offline/blocked)` });
-    }
-
-    async function fetchAll() {
-      for (const s of SYMS) {
-        await fetchOne(s);
-        await sleep(250);
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      buildUI();
-      SYMS.forEach(s => renderOne(s, load(s)));
-      renderDeploy();
-      fetchAll();
-    });
-  </script>
-</body>
-</html>
+async function fetchAll(){for(const s of SYMS){await fetchOne(s);await sleep(250);}}
+function resetAll(){SYMS.forEach(s=>{liveOk[s]=false;localStorage.removeItem(K+s);renderOne(s,load(s));});}
+document.addEventListener('DOMContentLoaded',()=>{buildUI();SYMS.forEach(s=>renderOne(s,load(s)));fetchAll();});
+</script></body></html>
