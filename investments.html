@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Equity Drawdown, P/E, Returns &amp; Bond Yields</title>
   <style>
-    :root { --bg: #0b0c10; --card: #181920; --border: #272935; --text: #f8fafc; --sub: #94a3b8; --accent: #38bdf8; --gold: #84cc16; --green: #22c55e; --red: #ef4444; }
+    :root { --bg: #0b0c10; --card: #181920; --border: #272935; --text: #f8fafc; --sub: #94a3b8; --accent: #38bdf8; --gold: #84cc16; --green: #22c55e; --red: #ef4444; --chip-bg: #11131a; }
     * { box-sizing: border-box; }
     body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 14px; max-width: 720px; }
     h1 { margin: 0 0 4px; font-size: 1.2rem; }
@@ -14,11 +14,23 @@
     .sub { margin-bottom: 12px; font-size: 0.84rem; }
     .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .sec { border: 1px solid #2e3242; border-radius: 12px; padding: 12px; margin-bottom: 16px; background: rgba(24,25,32,0.55); }
-    .sec-hd { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .sec-hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
     .card:last-child { margin-bottom: 0; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .sig-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    .sig { background: var(--chip-bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 9px; }
+    .sig.ok { border-color: rgba(34,197,94,0.45); }
+    .sig.bad { border-color: rgba(239,68,68,0.45); }
+    .sig-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .sig-val { font-size: 1rem; font-weight: 800; margin-top: 3px; }
+    .badge { font-size: 0.64rem; font-weight: 800; letter-spacing: 0.04em; padding: 2px 5px; border-radius: 4px; text-transform: uppercase; white-space: nowrap; }
+    .badge.ok { background: rgba(34,197,94,0.16); color: var(--green); }
+    .badge.bad { background: rgba(239,68,68,0.16); color: var(--red); }
+    .badge.flat { background: rgba(148,163,184,0.16); color: var(--sub); }
+    .pill { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--chip-bg); color: var(--sub); }
+    .pill.ok { color: var(--green); border-color: rgba(34,197,94,0.4); }
     .lbl { font-size: 0.7rem; color: var(--sub); text-transform: uppercase; }
     .val { font-size: 1.2rem; font-weight: 800; margin-top: 2px; }
     .gold { color: var(--gold); }
@@ -32,11 +44,12 @@
     button { background: var(--accent); color: #0b0c10; border: 0; border-radius: 6px; padding: 7px 11px; font-weight: 800; font-size: 0.8rem; cursor: pointer; }
     button.alt { background: #222530; color: var(--text); border: 1px solid var(--border); }
     .status { margin-top: 8px; }
+    @media (max-width: 560px) { .grid3, .sig-row { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <h1>SPYM, SCHG, SCHD + SGOV &amp; VUSB Yields</h1>
-  <div class="sub">Compact single-file view • New capital deployment % &amp; daily Est. P/E</div>
+  <div class="sub">Compact single-file view • Unified on-sale signals &amp; new capital deployment %</div>
   <div class="bar">
     <button type="button" onclick="fetchAll()">Fetch Live (All 5)</button>
     <button type="button" class="alt" onclick="resetAll()">Reset All</button>
@@ -135,6 +148,17 @@
       document.getElementById('deploy-note').textContent = 'Higher score = deeper drawdown / below 250-DMA / lower P/E vs. 5Y avg.';
     }
 
+    function signalTile(label, valueText, deltaPct, detailText) {
+      const state = deltaPct > 0.25 ? 'ok' : deltaPct < -0.25 ? 'bad' : 'flat';
+      const tag = state === 'ok' ? 'ON SALE' : state === 'bad' ? 'RICH' : 'FLAT';
+      const colorCls = state === 'ok' ? 'up' : state === 'bad' ? 'dn' : '';
+      return `<div class="sig ${state}">
+        <div class="sig-top"><span class="lbl">${label}</span><span class="badge ${state}">${tag}</span></div>
+        <div class="sig-val ${colorCls}">${valueText}</div>
+        <div class="spread">${detailText}</div>
+      </div>`;
+    }
+
     function buildUI() {
       document.getElementById('app').innerHTML = SYMS.map(s => {
         const b = DEFAULTS[s], isBd = b.type === 'bd';
@@ -149,17 +173,18 @@
           </section>`;
         }
         return `<section class="sec">
-          <div class="sec-hd"><h2>${s}</h2><span class="meta">${b.name}</span></div>
-          <div class="card"><div class="grid">
-            <div><div class="lbl">Current Price</div><div class="val" id="p-${s}">—</div></div>
-            <div><div class="lbl">52-Week High</div><div class="val" id="h-${s}">—</div></div>
-            <div><div class="lbl">52-Week Low</div><div class="val" id="l-${s}">—</div></div>
-            <div><div class="lbl">Discount %</div><div class="val gold" id="disc-${s}">—</div></div>
-            <div><div class="lbl">% of 52W High</div><div class="val" id="pcth-${s}">—</div></div>
-            <div><div class="lbl">250-Day MA</div><div class="val" id="ma-${s}">—</div><div class="spread" id="mas-${s}"></div></div>
-            <div><div class="lbl">Est. P/E (Daily)</div><div class="val" id="pe-${s}">—</div><div class="spread" id="pe-diff-${s}"></div></div>
-            <div><div class="lbl">5-Yr Avg P/E</div><div class="val" id="pe5-${s}">—</div><div class="spread">Anchor: $${b.pePrice.toFixed(2)}</div></div>
-          </div><div class="status" id="st-${s}"></div></div>
+          <div class="sec-hd">
+            <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><h2>${s}</h2><span class="meta">${b.name}</span></div>
+            <span class="pill" id="pill-${s}">—</span>
+          </div>
+          <div class="card">
+            <div class="grid">
+              <div><div class="lbl">Current Price</div><div class="val" id="p-${s}">—</div></div>
+              <div><div class="lbl">52W Range</div><div class="val" id="rng-${s}">—</div><div class="spread" id="pcth-${s}">—</div></div>
+            </div>
+            <div class="sig-row" id="sigs-${s}"></div>
+            <div class="status" id="st-${s}"></div>
+          </div>
           <div class="card"><div class="lbl" style="margin-bottom:6px">Annualized DRIP Return</div>
             <table><thead><tr><th>Period</th><th class="r">Annualized Return</th></tr></thead><tbody id="tb-${s}"></tbody></table>
           </div>
@@ -175,25 +200,44 @@
         return;
       }
       const p = Number(d.price), h = Number(d.high52w), l = Number(d.low52w), ma = Number(d.ma250);
-      const diff = p - ma, diffPct = (diff / ma) * 100, sgn = diff >= 0 ? '+' : '-';
-      document.getElementById(`p-${s}`).textContent = money(p);
-      document.getElementById(`h-${s}`).textContent = money(h);
-      document.getElementById(`l-${s}`).textContent = l > 0 ? money(l) : '—';
-      document.getElementById(`disc-${s}`).textContent = `${((1 - p / h) * 100).toFixed(2)}%`;
-      document.getElementById(`pcth-${s}`).textContent = `${((p / h) * 100).toFixed(2)}%`;
-      document.getElementById(`ma-${s}`).textContent = money(ma);
-      const mas = document.getElementById(`mas-${s}`);
-      mas.className = `spread ${diff > 0.0001 ? 'up' : diff < -0.0001 ? 'dn' : ''}`;
-      mas.textContent = `${diff > 0.0001 ? 'ABOVE' : diff < -0.0001 ? 'BELOW' : 'AT MA'} (${sgn}${money(Math.abs(diff))} / ${sgn}${Math.abs(diffPct).toFixed(2)}%)`;
-
+      const discPct = (1 - p / h) * 100;
+      const discDollar = h - p;
+      const dmaSpread = ((p - ma) / ma) * 100;
+      const dmaFav = -dmaSpread;
       const estPe = d.peAnchor * (p / d.pePrice);
-      const peDiffPct = ((estPe / d.pe5yAvg) - 1) * 100;
-      const peSgn = peDiffPct >= 0 ? '+' : '';
-      document.getElementById(`pe-${s}`).textContent = estPe.toFixed(2);
-      document.getElementById(`pe5-${s}`).textContent = d.pe5yAvg.toFixed(2);
-      const peEl = document.getElementById(`pe-diff-${s}`);
-      peEl.className = `spread ${peDiffPct < 0 ? 'up' : peDiffPct > 0 ? 'dn' : ''}`;
-      peEl.textContent = `${peDiffPct < 0 ? 'CHEAPER' : 'PRICIER'} (${peSgn}${peDiffPct.toFixed(1)}% vs 5-Yr)`;
+      const peSpread = ((estPe / d.pe5yAvg) - 1) * 100;
+      const peFav = -peSpread;
+      const peDelta = estPe - d.pe5yAvg;
+
+      document.getElementById(`p-${s}`).textContent = money(p);
+      document.getElementById(`rng-${s}`).textContent = `${money(l > 0 ? l : p)} – ${money(h)}`;
+      document.getElementById(`pcth-${s}`).textContent = `${((p / h) * 100).toFixed(2)}% of 52W high`;
+
+      const favCount = [discPct > 0.25, dmaFav > 0.25, peFav > 0.25].filter(Boolean).length;
+      const pill = document.getElementById(`pill-${s}`);
+      pill.textContent = `${favCount}/3 ON SALE`;
+      pill.className = `pill ${favCount >= 2 ? 'ok' : ''}`;
+
+      document.getElementById(`sigs-${s}`).innerHTML = [
+        signalTile(
+          '52W Discount',
+          `${discPct >= 0 ? '-' : '+'}${Math.abs(discPct).toFixed(1)}%`,
+          discPct,
+          `${discDollar >= 0 ? '-' : '+'}${money(Math.abs(discDollar))} vs high`
+        ),
+        signalTile(
+          'vs 250-DMA',
+          `${dmaSpread >= 0 ? '+' : ''}${dmaSpread.toFixed(1)}%`,
+          dmaFav,
+          `MA ${money(ma)} (${p - ma >= 0 ? '+' : ''}${money(p - ma)})`
+        ),
+        signalTile(
+          'P/E vs 5Y Avg',
+          `${peSpread >= 0 ? '+' : ''}${peSpread.toFixed(1)}%`,
+          peFav,
+          `${estPe.toFixed(1)}x vs ${d.pe5yAvg.toFixed(1)}x (${peDelta >= 0 ? '+' : ''}${peDelta.toFixed(1)}x)`
+        )
+      ].join('');
 
       const rows = [1,3,5,10,15].map(y => [`${y}-Year`, d.r?.[y]]);
       document.getElementById(`tb-${s}`).innerHTML = rows.map(([k, v]) => `<tr><td>${k}</td><td class="r">${Number.isFinite(Number(v)) ? Number(v).toFixed(2) + '%' : '0.00%'}</td></tr>`).join('');
