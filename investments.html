@@ -19,16 +19,16 @@ button.alt{background:#222530;color:var(--tx);border:1px solid var(--bd)}button.
 .st{margin-top:8px}.hide{display:none}@media(max-width:560px){.g3,.sigs{grid-template-columns:1fr}}
 </style></head><body>
 <h1>SPYM, SCHG, SCHD + SGOV &amp; VUSB</h1>
-<div class="sub">Top deployment unlocks once the first 3 refresh live</div>
+<div class="sub">Top deployment unlocks once SPYM, SCHG &amp; SCHD are refreshed today</div>
 <div class="bar"><button onclick="fetchTop3()">Fetch Live (Top 3)</button><button class="alt" onclick="resetAll()">Reset All</button></div>
 <section class="sec hide" id="deploy-sec">
   <div class="hd"><h2>New Capital Deployment %</h2><span class="meta">65/25/10 • .45 Disc + .35 DMA + .20 P/E (k=.1)</span></div>
   <div class="card"><div class="g3" id="deploy-grid"></div><div class="st" id="deploy-note"></div></div>
 </section>
-<div class="st" id="gate-st" style="margin-bottom:12px">Waiting for SPYM, SCHG &amp; SCHD live refresh…</div>
+<div class="st" id="gate-st" style="margin-bottom:12px"></div>
 <div id="app"></div>
 <script>
-const K='etfLeanView_v6_',TARGETS={SPYM:.65,SCHG:.25,SCHD:.10},EQ=Object.keys(TARGETS);
+const K='etfLeanView_v7_',TARGETS={SPYM:.65,SCHG:.25,SCHD:.10},EQ=Object.keys(TARGETS);
 const DEF={
   SPYM:{t:'eq',n:'SPDR Portfolio S&P 500 ETF',asOf:'2026-12-15',p:80.72,h:92,l:74.06,ma:84.5,peA:20.99,peP:80.72,pe5:21,r:{1:2.31,3:14.93,5:9.43,10:13.62,15:14.28},src:'Baseline SPYM'},
   SCHG:{t:'eq',n:'Schwab U.S. Large-Cap Growth ETF',asOf:'2026-12-16',p:31.34,h:36.2,l:26.4,ma:32.1,peA:25.79,peP:31.34,pe5:27.5,r:{1:4.5,3:18.2,5:10.8,10:16.4,15:16.9},src:'Baseline SCHG'},
@@ -36,18 +36,12 @@ const DEF={
   SGOV:{t:'bd',n:'iShares 0-3 Month Treasury Bond ETF',asOf:'2026-12-16',p:100.56,r30:3.98,rt:3.64,src:'Baseline SGOV'},
   VUSB:{t:'bd',n:'Vanguard Ultra-Short Bond ETF',asOf:'2026-12-16',p:49.44,r30:4.86,rt:4.27,src:'Baseline VUSB'}
 };
-const SYMS=Object.keys(DEF),liveOk=Object.fromEntries(EQ.map(s=>[s,false]));
-const r2=n=>Math.round(n*100)/100,$=n=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const SYMS=Object.keys(DEF),r2=n=>Math.round(n*100)/100,$=n=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const todayStr=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
 const load=s=>{try{const d=JSON.parse(localStorage.getItem(K+s)||'null')||{};return{...DEF[s],...d,r:{...DEF[s].r,...d.r}};}catch{return{...DEF[s]}}};
 const save=(s,d)=>localStorage.setItem(K+s,JSON.stringify(d));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const relays=u=>[
-  u,
-  `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
-  `https://corsproxy.io/?url=${encodeURIComponent(u)}`,
-  `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`,
-  `https://thingproxy.freeboard.io/fetch/${u}`
-];
+const relays=u=>[u,`https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,`https://corsproxy.io/?url=${encodeURIComponent(u)}`,`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`,`https://thingproxy.freeboard.io/fetch/${u}`];
 
 function buildUI(){
   document.getElementById('app').innerHTML=SYMS.map(s=>{const b=DEF[s],bd=b.t==='bd',isEq=EQ.includes(s);return`<section class="sec"><div class="hd"><div class="flex"><h2>${s}</h2><span class="meta">${b.n}</span></div><div class="flex">${bd?'':`<span class="pill" id="pill-${s}">—</span>`}${isEq?`<button class="alt mini" onclick="fetchOne('${s}')">Retry</button>`:''}</div></div>`+(bd?`<div class="card"><table><thead><tr><th>Metric</th><th class="r">Rate</th></tr></thead><tbody id="tb-${s}"></tbody></table><div class="st" id="st-${s}"></div></div>`:`<div class="card"><div class="g2"><div><div class="lbl">Price</div><div class="val" id="p-${s}">—</div></div><div><div class="lbl">52W Range</div><div class="val" id="rng-${s}">—</div><div class="sp" id="pcth-${s}">—</div></div></div><div class="sigs" id="sigs-${s}"></div><div class="st" id="st-${s}"></div></div><div class="card"><table><thead><tr><th>Period</th><th class="r">DRIP</th></tr></thead><tbody id="tb-${s}"></tbody></table></div>`)+`</section>`;}).join('');
@@ -59,32 +53,29 @@ function tile(lbl,val,fav,det){
 }
 
 function syncGate(){
-  const okCount=EQ.filter(s=>liveOk[s]).length,allOk=okCount===EQ.length;
+  const today=todayStr(),st=Object.fromEntries(EQ.map(s=>[s,load(s)]));
+  const okCount=EQ.filter(s=>st[s].lastLive===today).length,allOk=okCount===EQ.length;
   document.getElementById('deploy-sec').classList.toggle('hide',!allOk);
-  const g=document.getElementById('gate-st');
-  g.classList.toggle('hide',allOk);
-  if(!allOk){g.textContent=`Top deployment hidden until SPYM, SCHG & SCHD refresh live (${okCount}/${EQ.length} live).`;return;}
-  const scores={},st=Object.fromEntries(EQ.map(s=>[s,load(s)]));
+  const g=document.getElementById('gate-st');g.classList.toggle('hide',allOk);
+  if(!allOk){g.textContent=`Top deployment hidden until refreshed today (${today}): ${okCount}/${EQ.length} live.`;return;}
+  const scores={};
   for(const s of EQ){const d=st[s],disc=Math.max(0,(1-d.p/d.h)*100),dma=((d.p-d.ma)/d.ma)*100,pe=d.peA*(d.p/d.peP),pes=((pe/d.pe5)-1)*100;scores[s]=.45*disc-.35*dma-.2*pes;}
   const avg=EQ.reduce((a,s)=>a+scores[s],0)/EQ.length,w={};let tot=0;
   for(const s of EQ){w[s]=TARGETS[s]*Math.max(.6,Math.min(1.6,1+.1*(scores[s]-avg)));tot+=w[s];}
   document.getElementById('deploy-grid').innerHTML=EQ.map(s=>{const pct=w[s]/tot*100,dl=pct-TARGETS[s]*100;return`<div><div class="lbl">${s} (${TARGETS[s]*100|0}%)</div><div class="val go">${pct.toFixed(1)}%</div><div class="sp ${dl>=0?'ok':'er'}">${dl>=0?'+':''}${dl.toFixed(1)} pts • ${scores[s].toFixed(2)}</div></div>`;}).join('');
-  document.getElementById('deploy-note').textContent='Top 3 live • Higher score = deeper discount / below 250-DMA / cheaper P/E.';
+  document.getElementById('deploy-note').textContent=`All 3 refreshed ${today} • Higher score = deeper discount / below 250-DMA / cheaper P/E.`;
 }
 
 function renderOne(s,d){
-  document.getElementById('st-'+s).textContent=`${d.src} • ${d.asOf}${d.lastLive?' • live '+d.lastLive:''}`;
+  const isToday=d.lastLive===todayStr();
+  document.getElementById('st-'+s).textContent=`${d.src} • ${d.asOf}${d.lastLive?` • ${isToday?'live ':'last '}${d.lastLive}`:''}`;
   if(d.t==='bd'){document.getElementById('tb-'+s).innerHTML=[['30-Day Dist.',d.r30],['TTM Yield',d.rt]].map(([k,v])=>`<tr><td>${k}</td><td class="r">${(+v||0).toFixed(2)}%</td></tr>`).join('');return;}
   const disc=(1-d.p/d.h)*100,dma=((d.p-d.ma)/d.ma)*100,pe=d.peA*(d.p/d.peP),pes=((pe/d.pe5)-1)*100;
-  document.getElementById('p-'+s).textContent=$(d.p);
-  document.getElementById('rng-'+s).textContent=`${$(d.l||d.p)}–${$(d.h)}`;
+  document.getElementById('p-'+s).textContent=$(d.p);document.getElementById('rng-'+s).textContent=`${$(d.l||d.p)}–${$(d.h)}`;
   document.getElementById('pcth-'+s).textContent=`${(d.p/d.h*100).toFixed(2)}% of high`;
   const favs=[disc>.25,-dma>.25,-pes>.25].filter(Boolean).length,pill=document.getElementById('pill-'+s);
   pill.textContent=`${favs}/3 ON SALE`;pill.className='pill'+(favs>=2?' ok':'');
-  document.getElementById('sigs-'+s).innerHTML=
-    tile('52W Disc.',`${disc>=0?'-':'+'}${Math.abs(disc).toFixed(1)}%`,disc,`${$(Math.abs(d.h-d.p))} vs high`)+
-    tile('vs 250-DMA',`${dma>=0?'+':''}${dma.toFixed(1)}%`,-dma,`MA ${$(d.ma)}`)+
-    tile('P/E vs 5Y',`${pes>=0?'+':''}${pes.toFixed(1)}%`,-pes,`${pe.toFixed(1)}x vs ${d.pe5.toFixed(1)}x`);
+  document.getElementById('sigs-'+s).innerHTML=tile('52W Disc.',`${disc>=0?'-':'+'}${Math.abs(disc).toFixed(1)}%`,disc,`${$(Math.abs(d.h-d.p))} vs high`)+tile('vs 250-DMA',`${dma>=0?'+':''}${dma.toFixed(1)}%`,-dma,`MA ${$(d.ma)}`)+tile('P/E vs 5Y',`${pes>=0?'+':''}${pes.toFixed(1)}%`,-pes,`${pe.toFixed(1)}x vs ${d.pe5.toFixed(1)}x`);
   document.getElementById('tb-'+s).innerHTML=[1,3,5,10,15].map(y=>`<tr><td>${y}-Yr</td><td class="r">${(+(d.r?.[y])||0).toFixed(2)}%</td></tr>`).join('');
   syncGate();
 }
@@ -97,8 +88,7 @@ function calcCagr(ts,adj,endP,yrs){
 }
 
 async function raceYahoo(s,rng,iv,ms){
-  const hosts=['query1.finance.yahoo.com','query2.finance.yahoo.com'];
-  const urls=hosts.flatMap(h=>relays(`https://${h}/v8/finance/chart/${s}?range=${rng}&interval=${iv}&events=div`));
+  const urls=['query1.finance.yahoo.com','query2.finance.yahoo.com'].flatMap(h=>relays(`https://${h}/v8/finance/chart/${s}?range=${rng}&interval=${iv}&events=div`));
   return Promise.any(urls.map(async u=>{
     const res=await fetch(u,{cache:'no-store',signal:AbortSignal.timeout(ms)});if(!res.ok)throw 0;
     const txt=await res.text(),json=JSON.parse(txt.startsWith('{')?txt:txt.slice(txt.indexOf('{')));
@@ -120,7 +110,7 @@ async function raceStooq(s){
 }
 
 async function fetchOne(s){
-  const prev=load(s),today=new Date().toISOString().slice(0,10);
+  const prev=load(s),today=todayStr();
   document.getElementById('st-'+s).textContent=`Fetching ${s}…`;
   for(let a=0;a<2;a++){
     for(const[rng,iv]of[['15y','1d'],['5y','1d'],['15y','1mo']]){
@@ -130,7 +120,7 @@ async function fetchOne(s){
         const adj=r?.indicators?.adjclose?.[0]?.adjclose||closes,ts=r.timestamp||[];
         const next={...prev,asOf:today,lastLive:today,p:r2(p),h:hi.length?r2(Math.max(...hi)):prev.h,l:lo.length?r2(Math.min(...lo)):prev.l,ma:r2(ma.reduce((a,b)=>a+b,0)/ma.length),src:'Live '+host,r:{...prev.r}};
         [1,3,5,10,15].forEach(y=>next.r[y]=calcCagr(ts,adj,p,y)??prev.r?.[y]);
-        liveOk[s]=true;save(s,next);renderOne(s,next);return;
+        save(s,next);renderOne(s,next);return;
       }catch{}
     }
     await sleep(400*(a+1));
@@ -138,12 +128,12 @@ async function fetchOne(s){
   try{
     const fb=await raceStooq(s);
     const next={...prev,asOf:today,lastLive:today,p:r2(fb.p),h:fb.h?r2(fb.h):prev.h,l:fb.l?r2(fb.l):prev.l,ma:fb.ma?r2(fb.ma):prev.ma,src:fb.host};
-    liveOk[s]=true;save(s,next);renderOne(s,next);return;
+    save(s,next);renderOne(s,next);return;
   }catch{}
-  liveOk[s]=false;renderOne(s,{...prev,src:prev.src.replace(/\s*\(stale\)$/i,'')+' (stale)'});
+  renderOne(s,{...prev,src:prev.src.replace(/\s*\(stale\)$/i,'')+' (stale)'});
 }
 
 async function fetchTop3(){for(const s of EQ){await fetchOne(s);await sleep(300);}}
-function resetAll(){SYMS.forEach(s=>{if(EQ.includes(s))liveOk[s]=false;localStorage.removeItem(K+s);renderOne(s,load(s));});syncGate();}
+function resetAll(){SYMS.forEach(s=>{localStorage.removeItem(K+s);renderOne(s,load(s));});syncGate();}
 document.addEventListener('DOMContentLoaded',()=>{buildUI();SYMS.forEach(s=>renderOne(s,load(s)));syncGate();fetchTop3();});
 </script></body></html>
