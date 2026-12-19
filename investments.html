@@ -234,20 +234,38 @@
       document.getElementById(`st-${s}`).textContent = `Fetching ${s}...`;
       for (const iv of ['1d', '1mo']) {
         const yUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?range=${range}&interval=${iv}&events=div`;
-        for (const u of [yUrl, `https://corsproxy.io/?${encodeURIComponent(yUrl)}`, `https://api.allorigins.win/raw?url=${encodeURIComponent(yUrl)}`]) {
+        const urls = [
+          yUrl,
+          `https://corsproxy.io/?${encodeURIComponent(yUrl)}`,
+          `https://api.allorigins.win/raw?url=${encodeURIComponent(yUrl)}`,
+          `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(yUrl)}`
+        ];
+        for (const u of urls) {
           try {
-            const res = await fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(4000) });
+            const res = await fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(6000) });
             if (!res.ok) continue;
             const r = (await res.json())?.chart?.result?.[0];
-            const p = r?.meta?.regularMarketPrice, q = r?.indicators?.quote?.[0] || {};
+            const q = r?.indicators?.quote?.[0] || {};
             const closes = (q.close || []).filter(v => typeof v === 'number' && v > 0);
+            const p = (typeof r?.meta?.regularMarketPrice === 'number' && r.meta.regularMarketPrice > 0)
+              ? r.meta.regularMarketPrice
+              : (typeof r?.meta?.previousClose === 'number' && r.meta.previousClose > 0)
+                ? r.meta.previousClose
+                : closes[closes.length - 1];
             if (typeof p !== 'number' || !closes.length) continue;
             const highs = (q.high || []).filter(v => typeof v === 'number' && v > 0).slice(-(iv === '1d' ? 252 : 12));
             const lows = (q.low || []).filter(v => typeof v === 'number' && v > 0).slice(-(iv === '1d' ? 252 : 12));
             const maSlice = closes.slice(-(iv === '1d' ? 250 : 12));
             const adj = (r?.indicators?.adjclose?.[0]?.adjclose || closes), ts = r.timestamp || [];
-            const baseSrc = prev.src.replace(/\s*\(offline\/blocked\)$/i, '').replace(/\s*• prev:.*$/i, '');
-            const next = { ...prev, asOf: new Date().toISOString().slice(0, 10), price: r2(p), high52w: highs.length ? r2(Math.max(...highs)) : prev.high52w, low52w: lows.length ? r2(Math.min(...lows)) : prev.low52w, ma250: r2(maSlice.reduce((a,b)=>a+b,0)/maSlice.length), src: `Live (${new URL(u).hostname})` };
+            const next = {
+              ...prev,
+              asOf: new Date().toISOString().slice(0, 10),
+              price: r2(p),
+              high52w: highs.length ? r2(Math.max(...highs)) : prev.high52w,
+              low52w: lows.length ? r2(Math.min(...lows)) : prev.low52w,
+              ma250: r2(maSlice.reduce((a, b) => a + b, 0) / maSlice.length),
+              src: `Live (${new URL(u).hostname})`
+            };
             if (isBd) {
               const bondY = calcBondYieldsFromDivs(r?.events?.dividends, p, ts[ts.length - 1]);
               if (bondY) {
@@ -256,7 +274,7 @@
               }
             } else {
               next.r = { ...prev.r };
-              [1,3,5,10,15].forEach(y => { next.r[y] = calcAnnualized(ts, adj, p, y) ?? prev.r?.[y]; });
+              [1, 3, 5, 10, 15].forEach(y => { next.r[y] = calcAnnualized(ts, adj, p, y) ?? prev.r?.[y]; });
             }
             save(s, next); renderOne(s, next); return;
           } catch {}
