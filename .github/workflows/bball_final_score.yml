@@ -27,13 +27,15 @@ jobs:
 
       - name: Resolve slate date (America/New_York)
         id: slate
+        env:
+          INPUT_DATE: ${{ github.event.inputs.date }}
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import datetime as dt
-          from zoneinfo import ZoneInfo
           import os
+          from zoneinfo import ZoneInfo
 
-          override = os.environ.get("INPUT_DATE", "").strip()
+          override = (os.environ.get("INPUT_DATE") or "").strip()
           if override:
               print(f"date={override}")
           else:
@@ -41,20 +43,21 @@ jobs:
               slate_date = (now_et - dt.timedelta(days=1)).date() if now_et.hour < 6 else now_et.date()
               print(f"date={slate_date.strftime('%Y%m%d')}")
           PY
-        env:
-          INPUT_DATE: ${{ github.event.inputs.date }}
 
       - name: Run bball_final_score and merge into bball_final_score.json
+        env:
+          SLATE_DATE: ${{ steps.slate.outputs.date }}
         run: |
-          SLATE_DATE="${{ steps.slate.outputs.date }}"
-          python bball_final_score.py --sport mbb --date "$SLATE_DATE" --out /tmp/bball_mbb.json
-          python bball_final_score.py --sport wbb --date "$SLATE_DATE" --out /tmp/bball_wbb.json
+          python scripts/bball_final_score.py --sport mbb --date "$SLATE_DATE" --out /tmp/bball_mbb.json
+          python scripts/bball_final_score.py --sport wbb --date "$SLATE_DATE" --out /tmp/bball_wbb.json
 
           python - <<'PY'
           import datetime as dt
           import json
+          import os
           from pathlib import Path
 
+          slate_date = os.environ["SLATE_DATE"]
           out_path = Path("bball_final_score.json")
           if out_path.exists():
               merged = json.loads(out_path.read_text(encoding="utf-8"))
@@ -68,14 +71,16 @@ jobs:
 
           for sport, tmp in (("mbb", "/tmp/bball_mbb.json"), ("wbb", "/tmp/bball_wbb.json")):
               data = json.loads(Path(tmp).read_text(encoding="utf-8"))
-              date_key = data["date"]
+              date_key = data.get("date") or slate_date
               merged[sport][date_key] = data
 
           out_path.write_text(json.dumps(merged, indent=2), encoding="utf-8")
-          print(f"Merged MBB and WBB for {data['date']} into {out_path}")
+          print(f"Merged MBB and WBB for {slate_date} into {out_path}")
           PY
 
       - name: Commit and push updated JSON
+        env:
+          SLATE_DATE: ${{ steps.slate.outputs.date }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -83,6 +88,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "Update bball_final_score.json for ${{ steps.slate.outputs.date }}"
+            git commit -m "Update bball_final_score.json for $SLATE_DATE"
             git push
           fi
