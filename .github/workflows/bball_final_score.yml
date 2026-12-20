@@ -56,10 +56,16 @@ jobs:
           import json
           import os
           from pathlib import Path
+          from zoneinfo import ZoneInfo
 
           slate_date = os.environ["SLATE_DATE"]
           out_path = Path("bball_final_score.json")
-          merged = {"scorer": "bball_final_score", "mbb": {}, "wbb": {}}
+          merged = {
+              "scorer": "bball_final_score",
+              "mbb": {},
+              "wbb": {},
+              "classics": {"mbb": {}, "wbb": {}},
+          }
 
           if out_path.exists():
               raw = out_path.read_text(encoding="utf-8", errors="replace").strip()
@@ -71,18 +77,76 @@ jobs:
                   except json.JSONDecodeError as exc:
                       print(f"Warning: existing {out_path} is not valid JSON ({exc}); rebuilding.")
 
-          merged["mbb"] = merged.get("mbb") if isinstance(merged.get("mbb"), dict) else {}
-          merged["wbb"] = merged.get("wbb") if isinstance(merged.get("wbb"), dict) else {}
+          now_et = dt.datetime.now(ZoneInfo("America/New_York"))
+          cutoff_date = (now_et - dt.timedelta(hours=48)).date()
+
+          for key in ("mbb", "wbb"):
+              merged[key] = merged.get(key) if isinstance(merged.get(key), dict) else {}
+
+          classics = merged.get("classics") if isinstance(merged.get("classics"), dict) else {}
+          for sport in ("mbb", "wbb"):
+              classics[sport] = classics.get(sport) if isinstance(classics.get(sport), dict) else {}
+          merged["classics"] = classics
+
           merged["scorer"] = "bball_final_score"
           merged["updatedAt"] = dt.datetime.now(dt.timezone.utc).isoformat()
+
+          def pick_team_score(game: dict, side: str) -> tuple[str | None, Any]:
+              # Supports common shapes: awayTeam/homeTeam + awayScore/homeScore, or nested dicts
+              team = game.get(f"{side}Team")
+              if isinstance(team, dict):
+                  team_name = team.get("shortDisplayName") or team.get("name") or team.get("displayName")
+              else:
+                  team_name = team
+              score = game.get(f"{side}Score")
+              if score is None and isinstance(game.get("score"), dict):
+                  score = game["score"].get(side)
+              return team_name, score
 
           for sport, tmp in (("mbb", "/tmp/bball_mbb.json"), ("wbb", "/tmp/bball_wbb.json")):
               data = json.loads(Path(tmp).read_text(encoding="utf-8"))
               date_key = str(data.get("date") or slate_date)
               merged[sport][date_key] = data
 
+              for game in data.get("games") or []:
+                  if not isinstance(game, dict) or game.get("error"):
+                      continue
+                  score_val = game.get("trueGameScore")
+                  try:
+                      score_num = float(score_val)
+                  except (TypeError, ValueError):
+                      continue
+                  if score_num > 9.0 and game.get("eventId") is not None:
+                      eid = str(game["eventId"])
+                      away_team, away_score = pick_team_score(game, "away")
+                      home_team, home_score = pick_team_score(game, "home")
+                      merged["classics"][sport][eid] = {
+                          "eventId": game["eventId"],
+                          "date": date_key,
+                          "awayTeam": away_team,
+                          "homeTeam": home_team,
+                          "awayScore": away_score,
+                          "homeScore": home_score,
+                          "trueGameScore": round(score_num, 1),
+                          "highlights": game.get("highlights") or [],
+                      }
+
+              pruned = {}
+              for k, v in merged[sport].items():
+                  key_str = str(k)
+                  try:
+                      bucket_date = dt.datetime.strptime(key_str, "%Y%m%d").date()
+                  except ValueError:
+                      continue
+                  if bucket_date >= cutoff_date:
+                      pruned[key_str] = v
+              merged[sport] = dict(sorted(pruned.items()))
+
           out_path.write_text(json.dumps(merged, indent=2), encoding="utf-8")
-          print(f"Merged MBB and WBB for {slate_date} into {out_path}")
+          print(
+              f"Merged {slate_date} (kept >= {cutoff_date:%Y%m%d}; "
+              f"classics MBB={len(merged['classics']['mbb'])}, WBB={len(merged['classics']['wbb'])})"
+          )
           PY
 
       - name: Commit and push updated JSON
