@@ -92,9 +92,36 @@
   <script>
     let currentSport = [0, 1, 4].includes(new Date().getDay()) ? 'wbb' : 'mbb';
     let dayOffset = 0, lastFetchAt = 0;
+    let finalScoresCache = null, finalScoresMap = new Map();
+
     const sportSlug = () => currentSport === 'mbb' ? 'mens-college-basketball' : 'womens-college-basketball';
     const cleanRank = r => (r && r > 0 && r <= 25) ? r : 99;
     const hasConf23 = e => (e.competitions?.[0]?.competitors || []).some(c => String(c.team?.conferenceId || c.team?.conference?.id || '') === '23');
+
+    async function loadFinalScores(force = false) {
+      if (finalScoresCache && !force) return finalScoresMap;
+      try {
+        const res = await fetch(`./bball_final_score.json?_t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return finalScoresMap;
+        const data = await res.json();
+        const map = new Map();
+        for (const sport of ['mbb', 'wbb']) {
+          const byDate = data?.[sport] || {};
+          for (const bucket of Object.values(byDate)) {
+            for (const game of bucket?.games || []) {
+              if (game?.eventId != null && !game.error) {
+                map.set(String(game.eventId), game);
+              }
+            }
+          }
+        }
+        finalScoresCache = data;
+        finalScoresMap = map;
+      } catch {
+        // Keep existing map if unavailable
+      }
+      return finalScoresMap;
+    }
 
     function syncControls() {
       document.getElementById('mbbToggle').classList.toggle('active', currentSport === 'mbb');
@@ -182,7 +209,7 @@
       });
     }
 
-    function buildGameObj(e, comp, home, away, targetDate) {
+    function buildGameObj(e, comp, home, away, targetDate, finalMap) {
       const state = e.status?.type?.state;
       const gDate = new Date(e.date);
       if (gDate.toDateString() !== targetDate.toDateString() && state !== 'in') return null;
@@ -197,6 +224,7 @@
       const upset = (state === 'post' || state === 'in')
         ? evaluateUpset(home, away, hRank, aRank, state, period, statusDetail)
         : { isUpset: false, upsetDefeatedRank: 99 };
+      const finalScoreData = state === 'post' ? (finalMap.get(String(e.id)) || null) : null;
 
       return {
         id: e.id,
@@ -209,7 +237,7 @@
         ...upset, state, statusDetail, period,
         isConf23, hasRanked, isPriority: isConf23 || hasRanked,
         tv: comp.broadcasts?.[0]?.names?.[0] || 'TV TBD',
-        gDate, rawEvent: e
+        gDate, rawEvent: e, finalScoreData
       };
     }
 
@@ -221,6 +249,7 @@
       const statusEl = document.getElementById('update-status');
       statusEl.innerText = 'Refreshing...';
       try {
+        const finalMap = await loadFinalScores(force);
         const d = new Date();
         d.setDate(d.getDate() + dayOffset);
         const dateStr = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
@@ -236,7 +265,7 @@
           const away = comp?.competitors?.find(c => c.homeAway === 'away');
           if (!home || !away) return;
 
-          const g = buildGameObj(e, comp, home, away, d);
+          const g = buildGameObj(e, comp, home, away, d, finalMap);
           if (!g) return;
 
           const bucket = g.isPriority ? priority : other;
@@ -311,12 +340,16 @@
 
       const awayCls = isCompleted ? (g.awayWinner ? ' winner' : g.homeWinner ? ' loser' : '') : '';
       const homeCls = isCompleted ? (g.homeWinner ? ' winner' : g.awayWinner ? ' loser' : '') : '';
-
-      let badgeHtml = '';
+let badgeHtml = '';
       if (g.state === 'in' && typeof g.priorityScore === 'number') {
         const s = g.priorityScore.toFixed(1);
         badgeHtml = `<span class="rank-pill" style="color:${getScoreColor(s, g._isUpcomingStart)};">#${g.liveRank} Score ${s}</span>`;
         if (g.isUpset) badgeHtml += `<span class="upset-pill">UPSET ALERT</span>`;
+      } else if (isCompleted && g.finalScoreData && typeof g.finalScoreData.trueGameScore === 'number') {
+        const fs = Number(g.finalScoreData.trueGameScore).toFixed(1);
+        const titleAttr = (g.finalScoreData.highlights || []).join(' • ');
+        badgeHtml = `<span class="rank-pill" style="color:${getScoreColor(fs, false)};" title="${titleAttr}">Final ${fs}</span>`;
+        if (g.isUpset) badgeHtml += `<span class="upset-pill">UPSET</span>`;
       } else if (isCompleted && g.isUpset) {
         badgeHtml = `<span class="upset-pill">UPSET</span>`;
       }
