@@ -56,6 +56,7 @@ jobs:
           import json
           import os
           from pathlib import Path
+          from typing import Any
           from zoneinfo import ZoneInfo
 
           slate_date = os.environ["SLATE_DATE"]
@@ -92,7 +93,6 @@ jobs:
           merged["updatedAt"] = dt.datetime.now(dt.timezone.utc).isoformat()
 
           def pick_team_score(game: dict, side: str) -> tuple[str | None, Any]:
-              # Supports common shapes: awayTeam/homeTeam + awayScore/homeScore, or nested dicts
               team = game.get(f"{side}Team")
               if isinstance(team, dict):
                   team_name = team.get("shortDisplayName") or team.get("name") or team.get("displayName")
