@@ -1,0 +1,22 @@
+{
+  "scorer": "bball_final_score",
+  "updatedAt": "2026-12-21T06:02:14.123456+00:00",
+  "mbb": {
+    "20261220": {
+      "scorer": "bball_final_score",
+      "sport": "mbb",
+      "date": "20261220",
+      "generatedAt": "...",
+      "games": [ ... ]
+    }
+  },
+  "wbb": {
+    "20261220": {
+      "scorer": "bball_final_score",
+      "sport": "wbb",
+      "date": "20261220",
+      "generatedAt": "...",
+      "games": [ ... ]
+    }
+  }
+}
