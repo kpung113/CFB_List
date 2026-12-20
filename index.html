@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bully's CBB Board</title>
   <script src="nav.js"></script>
   <script src="basketballpriority.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8695308WQ8"></script>
   <script>
-    window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-    gtag('js',new Date());gtag('config','G-8695308WQ8');
-    if(localStorage.getItem('dyslexiaMode')==='enabled')document.documentElement.classList.add('dyslexia-font');
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-8695308WQ8');
+    if (localStorage.getItem('dyslexiaMode') === 'enabled') document.documentElement.classList.add('dyslexia-font');
   </script>
   <style>
     :root{--bg:#0b0c10;--card:#181920;--border:#272935;--text:#f8fafc;--maroon:#5d1725;--red:#ef4444;--sub:#94a3b8;--gold:#84cc16;}
@@ -18,15 +21,6 @@
     body.dyslexia-font,body.dyslexia-font *{font-family:"Comic Sans MS",Verdana,sans-serif!important;letter-spacing:.05em!important;word-spacing:.1em!important;}
     .dyslexia-toggle,.sport-toggle,.date-toggle{background:#181920;border:1px solid var(--border);color:#38bdf8;font-size:.7rem;font-weight:700;padding:4px 8px;border-radius:6px;cursor:pointer;}
     .sport-toggle.active,.date-toggle.active{background:#38bdf8;color:#0b0c10;border-color:#38bdf8;}
-    .nav-overlay{position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.6);z-index:99;opacity:0;visibility:hidden;pointer-events:none;transition:0.2s;}
-    .nav-overlay.open{opacity:1;visibility:visible;pointer-events:auto;}
-    .nav-drawer{position:fixed;top:0;left:-260px;width:260px;height:100vh;background:#181920;border-right:1px solid var(--border);z-index:100;display:flex;flex-direction:column;transition:0.3s;box-shadow:4px 0 15px rgba(0,0,0,.4);}
-    .nav-drawer.open{left:0;}
-    .drawer-header{padding:14px 16px;font-weight:800;font-size:.9rem;text-transform:uppercase;color:#38bdf8;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
-    .drawer-close{background:none;border:none;color:var(--sub);font-size:1.3rem;cursor:pointer;}
-    .drawer-links{list-style:none;padding:8px 0;margin:0;display:flex;flex-direction:column;}
-    .drawer-links a{padding:12px 18px;color:var(--text);text-decoration:none;font-size:.85rem;font-weight:700;display:block;border-left:3px solid transparent;}
-    .drawer-links a:hover,.drawer-links a.active{background:#222530;border-left-color:#38bdf8;color:#38bdf8;}
     header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--maroon);}
     .header-left,.header-right,.header-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
     .header-left{gap:10px;}
@@ -90,109 +84,144 @@
   <div id="games-container"></div>
 
   <script>
-    let currentSport = [0, 1, 4].includes(new Date().getDay()) ? 'wbb' : 'mbb';
+    // --- CONFIG ---
+    const BOARD_CONFIG = {
+      pollMs: 30000,
+      minFetchGapMs: 5000,
+      conf23Id: '23',
+      rankedCutoff: 25,
+      wbbDefaultDays: [0, 1, 4],
+      finalScoreUrl: './bball_final_score.json',
+    };
+
+    // --- STATE ---
+    let currentSport = BOARD_CONFIG.wbbDefaultDays.includes(new Date().getDay()) ? 'wbb' : 'mbb';
     let dayOffset = 0, lastFetchAt = 0;
     let finalScoresCache = null, finalScoresMap = new Map();
 
     const sportSlug = () => currentSport === 'mbb' ? 'mens-college-basketball' : 'womens-college-basketball';
-    const cleanRank = r => (r && r > 0 && r <= 25) ? r : 99;
-    const hasConf23 = e => (e.competitions?.[0]?.competitors || []).some(c => String(c.team?.conferenceId || c.team?.conference?.id || '') === '23');
+    const cleanRank = r => (r && r > 0 && r <= BOARD_CONFIG.rankedCutoff) ? r : 99;
+    const hasConf23 = e => (e.competitions?.[0]?.competitors || []).some(
+      c => String(c.team?.conferenceId || c.team?.conference?.id || '') === BOARD_CONFIG.conf23Id
+    );
 
+    // --- DATA ---
     async function loadFinalScores(force = false) {
       if (finalScoresCache && !force) return finalScoresMap;
       try {
-        const res = await fetch(`./bball_final_score.json?_t=${Date.now()}`, { cache: 'no-store' });
+        const res = await fetch(`${BOARD_CONFIG.finalScoreUrl}?_t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) return finalScoresMap;
         const data = await res.json();
         const map = new Map();
         for (const sport of ['mbb', 'wbb']) {
-          const byDate = data?.[sport] || {};
-          for (const bucket of Object.values(byDate)) {
+          for (const bucket of Object.values(data?.[sport] || {})) {
             for (const game of bucket?.games || []) {
-              if (game?.eventId != null && !game.error) {
-                map.set(String(game.eventId), game);
-              }
+              if (game?.eventId != null && !game.error) map.set(String(game.eventId), game);
             }
           }
         }
         finalScoresCache = data;
         finalScoresMap = map;
-      } catch {
-        // Keep existing map if unavailable
-      }
+      } catch {}
       return finalScoresMap;
     }
 
-    function syncControls() {
-      document.getElementById('mbbToggle').classList.toggle('active', currentSport === 'mbb');
-      document.getElementById('wbbToggle').classList.toggle('active', currentSport === 'wbb');
-      document.getElementById('page-title').innerText = `Bully's ${currentSport.toUpperCase()} Board`;
-      document.getElementById('datePrev').classList.toggle('active', dayOffset === -1);
-      document.getElementById('dateToday').classList.toggle('active', dayOffset === 0);
-      document.getElementById('dateNext').classList.toggle('active', dayOffset === 1);
+    function buildGameObj(e, comp, home, away, targetDate, finalMap) {
+      const state = e.status?.type?.state;
+      const gDate = new Date(e.date);
+      if (gDate.toDateString() !== targetDate.toDateString() && state !== 'in') return null;
+      const hRank = home.curatedRank?.current, aRank = away.curatedRank?.current;
+      const isConf23 = hasConf23(e);
+      const hasRanked = cleanRank(hRank) <= BOARD_CONFIG.rankedCutoff || cleanRank(aRank) <= BOARD_CONFIG.rankedCutoff;
+      const rec = c => (c.records?.find(r => r.type === 'total') || c.records?.[0])?.summary || '';
+      const rankTag = r => cleanRank(r) <= BOARD_CONFIG.rankedCutoff ? `<span style="color:#84cc16;font-weight:bold;">#${r}</span> ` : '';
+      const statusDetail = e.status?.type?.shortDetail || '';
+      const period = e.status?.period || 0;
+      const upset = (state === 'post' || state === 'in')
+        ? evaluateUpset(home, away, hRank, aRank, state, period, statusDetail)
+        : { isUpset: false, upsetDefeatedRank: 99 };
+      return {
+        id: e.id,
+        homeTeam: home.team?.shortDisplayName || home.team?.name || 'Home',
+        awayTeam: away.team?.shortDisplayName || away.team?.name || 'Away',
+        homeRecord: rec(home), awayRecord: rec(away),
+        homeRank: rankTag(hRank), awayRank: rankTag(aRank),
+        homeScore: home.score || '0', awayScore: away.score || '0',
+        homeWinner: home.winner, awayWinner: away.winner,
+        ...upset, state, statusDetail, period,
+        isConf23, hasRanked, isPriority: isConf23 || hasRanked,
+        tv: comp.broadcasts?.[0]?.names?.[0] || 'TV TBD',
+        gDate, rawEvent: e,
+        finalScoreData: state === 'post' ? (finalMap.get(String(e.id)) || null) : null
+      };
     }
 
-    function setSport(sport) { currentSport = sport; syncControls(); fetchScores({ force: true }); }
-    function setDayOffset(offset) { dayOffset = offset; syncControls(); fetchScores({ force: true }); }
+    async function fetchScores({ force = false } = {}) {
+      const now = Date.now();
+      if (!force && now - lastFetchAt < BOARD_CONFIG.minFetchGapMs) return;
+      lastFetchAt = now;
+      const statusEl = document.getElementById('update-status');
+      statusEl.innerText = 'Refreshing...';
+      try {
+        const finalMap = await loadFinalScores(force);
+        const d = new Date();
+        d.setDate(d.getDate() + dayOffset);
+        const dateStr = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+        const res = await fetch(
+          `https://site.api.espn.com/apis/site/v2/sports/basketball/${sportSlug()}/scoreboard?groups=50&limit=600&dates=${dateStr}&_t=${Date.now()}`,
+          { cache: 'no-store' }
+        );
+        const data = await res.json();
+        const priority = { live: [], upcoming: [], finals: [] };
+        const other = { live: [], upcoming: [], finals: [] };
 
-    function syncDyslexiaUI() {
-      const on = localStorage.getItem('dyslexiaMode') === 'enabled';
-      document.body.classList.toggle('dyslexia-font', on);
-      document.documentElement.classList.toggle('dyslexia-font', on);
-      const btn = document.getElementById('fontToggleBtn');
-      if (btn) { btn.innerText = `Kate Button: ${on ? 'ON' : 'OFF'}`; btn.style.borderColor = on ? '#38bdf8' : '#334155'; }
+        for (const e of data.events || []) {
+          const comp = e.competitions?.[0];
+          const home = comp?.competitors?.find(c => c.homeAway === 'home');
+          const away = comp?.competitors?.find(c => c.homeAway === 'away');
+          if (!home || !away) continue;
+          const g = buildGameObj(e, comp, home, away, d, finalMap);
+          if (!g) continue;
+          const bucket = g.isPriority ? priority : other;
+          if (g.state === 'in') { g.priorityScore = calculateLivePriorityScore(g, currentSport); bucket.live.push(g); }
+          else if (g.state === 'pre') bucket.upcoming.push(g);
+          else if (g.state === 'post') bucket.finals.push(g);
+        }
+
+        sortBucket(priority, 1);
+        sortBucket(other, priority.live.length + 1);
+        renderBoard(priority, other);
+        statusEl.innerText = dayOffset === 0 ? `Live • ${BOARD_CONFIG.pollMs / 1000}s` : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      } catch {
+        statusEl.innerText = 'Error Loading';
+      }
     }
 
-    function toggleDyslexiaFont() {
-      localStorage.setItem('dyslexiaMode', localStorage.getItem('dyslexiaMode') === 'enabled' ? 'disabled' : 'enabled');
-      syncDyslexiaUI();
-    }
-
+    // --- SORTING ---
     function evaluateUpset(home, away, hRankRaw, aRankRaw, state, period = 0, statusDetail = '') {
       const hRank = cleanRank(hRankRaw), aRank = cleanRank(aRankRaw);
-
       if (state === 'post') {
         const against = [];
-        if (Boolean(home.winner) && aRank <= 25 && hRank > aRank) against.push(aRank);
-        if (Boolean(away.winner) && hRank <= 25 && aRank > hRank) against.push(hRank);
+        if (home.winner && aRank <= BOARD_CONFIG.rankedCutoff && hRank > aRank) against.push(aRank);
+        if (away.winner && hRank <= BOARD_CONFIG.rankedCutoff && aRank > hRank) against.push(hRank);
         return against.length ? { isUpset: true, upsetDefeatedRank: Math.min(...against) } : { isUpset: false, upsetDefeatedRank: 99 };
       }
-
       if (state === 'in') {
         const hScore = Number(home.score || 0), aScore = Number(away.score || 0);
         const effPeriod = typeof getEffectivePeriodForEndState === 'function'
-          ? getEffectivePeriodForEndState(period, statusDetail, currentSport === 'wbb')
-          : period;
+          ? getEffectivePeriodForEndState(period, statusDetail, currentSport === 'wbb') : period;
         const isFirstHalf = currentSport === 'wbb' ? effPeriod <= 2 : effPeriod === 1;
-
         const against = [];
-        if (aRank <= 25 && hRank > aRank) {
-          const homeDiff = hScore - aScore;
-          if (isFirstHalf ? homeDiff > 5 : homeDiff > -5) against.push(aRank);
-        }
-        if (hRank <= 25 && aRank > hRank) {
-          const awayDiff = aScore - hScore;
-          if (isFirstHalf ? awayDiff > 5 : awayDiff > -5) against.push(hRank);
-        }
-
+        if (aRank <= BOARD_CONFIG.rankedCutoff && hRank > aRank && (isFirstHalf ? hScore - aScore > 5 : hScore - aScore > -5)) against.push(aRank);
+        if (hRank <= BOARD_CONFIG.rankedCutoff && aRank > hRank && (isFirstHalf ? aScore - hScore > 5 : aScore - hScore > -5)) against.push(hRank);
         return against.length ? { isUpset: true, upsetDefeatedRank: Math.min(...against) } : { isUpset: false, upsetDefeatedRank: 99 };
       }
-
       return { isUpset: false, upsetDefeatedRank: 99 };
     }
 
-    function getTopRankNumber(g) {
-      return (g.rawEvent?.competitions?.[0]?.competitors || []).reduce((best, c) => {
-        const r = cleanRank(c.curatedRank?.current);
-        return r < best ? r : best;
-      }, 99);
-    }
-
-    function getScoreColor(score, isUpcomingStart) {
-      if (isUpcomingStart) return '#38bdf8';
-      const v = Number(score);
-      return v >= 9 ? '#84cc16' : v >= 6 ? '#22c55e' : v >= 2.1 ? '#eab308' : '#ef4444';
-    }
+    const getTopRankNumber = g => (g.rawEvent?.competitions?.[0]?.competitors || []).reduce(
+      (best, c) => Math.min(best, cleanRank(c.curatedRank?.current)), 99
+    );
 
     function sortBucket(bucket, startRank = 1) {
       bucket.live.sort((a, b) => b.priorityScore - a.priorityScore || a.gDate - b.gDate);
@@ -209,144 +238,75 @@
       });
     }
 
-    function buildGameObj(e, comp, home, away, targetDate, finalMap) {
-      const state = e.status?.type?.state;
-      const gDate = new Date(e.date);
-      if (gDate.toDateString() !== targetDate.toDateString() && state !== 'in') return null;
-
-      const hRank = home.curatedRank?.current, aRank = away.curatedRank?.current;
-      const isConf23 = hasConf23(e);
-      const hasRanked = cleanRank(hRank) <= 25 || cleanRank(aRank) <= 25;
-      const rec = c => (c.records?.find(r => r.type === 'total') || c.records?.[0])?.summary || '';
-      const rankTag = r => cleanRank(r) <= 25 ? `<span style="color:#84cc16;font-weight:bold;">#${r}</span> ` : '';
-      const statusDetail = e.status?.type?.shortDetail || '';
-      const period = e.status?.period || 0;
-      const upset = (state === 'post' || state === 'in')
-        ? evaluateUpset(home, away, hRank, aRank, state, period, statusDetail)
-        : { isUpset: false, upsetDefeatedRank: 99 };
-      const finalScoreData = state === 'post' ? (finalMap.get(String(e.id)) || null) : null;
-
-      return {
-        id: e.id,
-        homeTeam: home.team?.shortDisplayName || home.team?.name || 'Home',
-        awayTeam: away.team?.shortDisplayName || away.team?.name || 'Away',
-        homeRecord: rec(home), awayRecord: rec(away),
-        homeRank: rankTag(hRank), awayRank: rankTag(aRank),
-        homeScore: home.score || '0', awayScore: away.score || '0',
-        homeWinner: home.winner, awayWinner: away.winner,
-        ...upset, state, statusDetail, period,
-        isConf23, hasRanked, isPriority: isConf23 || hasRanked,
-        tv: comp.broadcasts?.[0]?.names?.[0] || 'TV TBD',
-        gDate, rawEvent: e, finalScoreData
-      };
+    // --- RENDERING ---
+    function getScoreColor(score, isUpcomingStart) {
+      if (isUpcomingStart) return '#38bdf8';
+      const v = Number(score);
+      return v >= 9 ? '#84cc16' : v >= 6 ? '#22c55e' : v >= 2.1 ? '#eab308' : '#ef4444';
     }
 
-    async function fetchScores({ force = false } = {}) {
-      const now = Date.now();
-      if (!force && now - lastFetchAt < 5000) return;
-      lastFetchAt = now;
-
-      const statusEl = document.getElementById('update-status');
-      statusEl.innerText = 'Refreshing...';
-      try {
-        const finalMap = await loadFinalScores(force);
-        const d = new Date();
-        d.setDate(d.getDate() + dayOffset);
-        const dateStr = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
-        const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/${sportSlug()}/scoreboard?groups=50&limit=600&dates=${dateStr}&_t=${Date.now()}`, { cache: 'no-store' });
-        const data = await res.json();
-
-        const priority = { live: [], upcoming: [], finals: [] };
-        const other = { live: [], upcoming: [], finals: [] };
-
-        (data.events || []).forEach(e => {
-          const comp = e.competitions?.[0];
-          const home = comp?.competitors?.find(c => c.homeAway === 'home');
-          const away = comp?.competitors?.find(c => c.homeAway === 'away');
-          if (!home || !away) return;
-
-          const g = buildGameObj(e, comp, home, away, d, finalMap);
-          if (!g) return;
-
-          const bucket = g.isPriority ? priority : other;
-          if (g.state === 'in') { g.priorityScore = calculateLivePriorityScore(g, currentSport); bucket.live.push(g); }
-          else if (g.state === 'pre') bucket.upcoming.push(g);
-          else if (g.state === 'post') bucket.finals.push(g);
-        });
-
-        sortBucket(priority, 1);
-        sortBucket(other, priority.live.length + 1);
-        renderBoard(priority, other);
-
-        statusEl.innerText = dayOffset === 0 ? 'Live • 30s' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-      } catch {
-        statusEl.innerText = 'Error Loading';
-      }
-    }
-
-    function appendTier(container, label, items, completed) {
+    function appendTier(frag, label, items, completed) {
       if (!items.length) return;
       const hdr = document.createElement('div');
       hdr.className = 'tier-header';
       hdr.innerText = label;
-      container.appendChild(hdr);
-      items.forEach(g => container.appendChild(createCard(g, completed)));
+      frag.appendChild(hdr);
+      items.forEach(g => frag.appendChild(createCard(g, completed)));
     }
 
-    function appendGroup(container, title, bucket, showEmptyMessage = false) {
+    function appendGroup(frag, title, bucket, showEmptyMessage = false) {
       const total = bucket.live.length + bucket.upcoming.length + bucket.finals.length;
       if (!total && !showEmptyMessage) return;
       const hdr = document.createElement('div');
       hdr.className = 'group-header';
       hdr.innerText = `${title} (${total})`;
-      container.appendChild(hdr);
-
+      frag.appendChild(hdr);
       if (!total && showEmptyMessage) {
         const empty = document.createElement('div');
         empty.className = 'empty-priority';
         empty.innerText = 'No priority matchups for the day';
-        container.appendChild(empty);
+        frag.appendChild(empty);
         return;
       }
-
-      bucket.live.forEach(g => container.appendChild(createCard(g, false)));
-      appendTier(container, 'Upcoming', bucket.upcoming, false);
-      appendTier(container, 'Final', bucket.finals, true);
+      bucket.live.forEach(g => frag.appendChild(createCard(g, false)));
+      appendTier(frag, 'Upcoming', bucket.upcoming, false);
+      appendTier(frag, 'Final', bucket.finals, true);
     }
 
     function renderBoard(priority, other) {
       const container = document.getElementById('games-container');
-      container.innerHTML = '';
+      const frag = document.createDocumentFragment();
       const count = b => b.live.length + b.upcoming.length + b.finals.length;
+      appendGroup(frag, 'Priority Matchups', priority, true);
       if (!count(priority) && !count(other)) {
-        appendGroup(container, 'Priority Matchups', priority, true);
-        container.innerHTML += "<p style='text-align:center;color:var(--sub);margin-top:24px;'>No matching games found.</p>";
-        return;
+        const p = document.createElement('p');
+        p.style.cssText = 'text-align:center;color:var(--sub);margin-top:24px;';
+        p.textContent = 'No matching games found.';
+        frag.appendChild(p);
+      } else {
+        appendGroup(frag, 'All Other Matchups', other, false);
       }
-      appendGroup(container, 'Priority Matchups', priority, true);
-      appendGroup(container, 'All Other Matchups', other, false);
+      container.replaceChildren(frag);
     }
 
     function createCard(g, isCompleted = false) {
       const card = document.createElement('div');
       const late = currentSport === 'mbb' ? g.period >= 2 : g.period >= 3;
       card.className = [
-        'game-card',
-        isCompleted ? 'completed-card' : '',
-        g.isUpset ? 'upset-card' : '',
+        'game-card', isCompleted ? 'completed-card' : '', g.isUpset ? 'upset-card' : '',
         g.isConf23 ? 'conf23-game' : g.hasRanked ? 'ranked-game' : '',
         g.state === 'in' ? (late ? 'live-late' : 'live') : ''
       ].filter(Boolean).join(' ');
 
       const awayCls = isCompleted ? (g.awayWinner ? ' winner' : g.homeWinner ? ' loser' : '') : '';
       const homeCls = isCompleted ? (g.homeWinner ? ' winner' : g.awayWinner ? ' loser' : '') : '';
-let badgeHtml = '';
+      let badgeHtml = '';
       if (g.state === 'in' && typeof g.priorityScore === 'number') {
         const s = g.priorityScore.toFixed(1);
-        badgeHtml = `<span class="rank-pill" style="color:${getScoreColor(s, g._isUpcomingStart)};">#${g.liveRank} Score ${s}</span>`;
+        badgeHtml = `<span class="rank-pill" style="color:${getScoreColor(s, false)};">#${g.liveRank} Score ${s}</span>`;
         if (g.isUpset) badgeHtml += `<span class="upset-pill">UPSET ALERT</span>`;
-      } else if (isCompleted && g.finalScoreData && typeof g.finalScoreData.trueGameScore === 'number') {
-        const fs = Number(g.finalScoreData.trueGameScore).toFixed(1);
+      } else if (isCompleted && typeof g.finalScoreData?.trueGameScore === 'number') {
+        const fs = g.finalScoreData.trueGameScore.toFixed(1);
         const titleAttr = (g.finalScoreData.highlights || []).join(' • ');
         badgeHtml = `<span class="rank-pill" style="color:${getScoreColor(fs, false)};" title="${titleAttr}">Final ${fs}</span>`;
         if (g.isUpset) badgeHtml += `<span class="upset-pill">UPSET</span>`;
@@ -374,13 +334,40 @@ let badgeHtml = '';
       return card;
     }
 
+    // --- CONTROLS & LIFECYCLE ---
+    function syncControls() {
+      document.getElementById('mbbToggle').classList.toggle('active', currentSport === 'mbb');
+      document.getElementById('wbbToggle').classList.toggle('active', currentSport === 'wbb');
+      document.getElementById('page-title').innerText = `Bully's ${currentSport.toUpperCase()} Board`;
+      document.getElementById('datePrev').classList.toggle('active', dayOffset === -1);
+      document.getElementById('dateToday').classList.toggle('active', dayOffset === 0);
+      document.getElementById('dateNext').classList.toggle('active', dayOffset === 1);
+    }
+
+    function setSport(sport) { currentSport = sport; syncControls(); fetchScores({ force: true }); }
+    function setDayOffset(offset) { dayOffset = offset; syncControls(); fetchScores({ force: true }); }
+
+    function syncDyslexiaUI() {
+      const on = localStorage.getItem('dyslexiaMode') === 'enabled';
+      document.body.classList.toggle('dyslexia-font', on);
+      document.documentElement.classList.toggle('dyslexia-font', on);
+      const btn = document.getElementById('fontToggleBtn');
+      if (btn) { btn.innerText = `Kate Button: ${on ? 'ON' : 'OFF'}`; btn.style.borderColor = on ? '#38bdf8' : '#334155'; }
+    }
+
+    function toggleDyslexiaFont() {
+      localStorage.setItem('dyslexiaMode', localStorage.getItem('dyslexiaMode') === 'enabled' ? 'disabled' : 'enabled');
+      syncDyslexiaUI();
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       syncDyslexiaUI();
       syncControls();
       if (typeof renderSharedNav === 'function') renderSharedNav();
       fetchScores({ force: true });
-      setInterval(() => { if (dayOffset === 0 && document.visibilityState === 'visible') fetchScores(); }, 30000);
-      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && dayOffset === 0) fetchScores({ force: true }); });
+      setInterval(() => { if (dayOffset === 0 && document.visibilityState === 'visible') fetchScores(); }, BOARD_CONFIG.pollMs);
+      const refreshIfVisible = () => { if (document.visibilityState === 'visible' && dayOffset === 0) fetchScores({ force: true }); };
+      document.addEventListener('visibilitychange', refreshIfVisible);
       window.addEventListener('pageshow', e => { if (e.persisted && dayOffset === 0) fetchScores({ force: true }); });
       window.addEventListener('focus', () => { if (dayOffset === 0) fetchScores({ force: true }); });
     });
