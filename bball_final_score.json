@@ -5,7 +5,7 @@
       "scorer": "bball_final_score",
       "sport": "mbb",
       "date": "20261220",
-      "generatedAt": "2026-12-20T23:22:59.203500+00:00",
+      "generatedAt": "2026-12-20T23:35:09.343528+00:00",
       "games": [
         {
           "eventId": "401920910",
@@ -764,7 +764,7 @@
       "scorer": "bball_final_score",
       "sport": "wbb",
       "date": "20261220",
-      "generatedAt": "2026-12-20T23:24:01.540586+00:00",
+      "generatedAt": "2026-12-20T23:36:09.794121+00:00",
       "games": [
         {
           "eventId": "401913001",
@@ -1064,32 +1064,6 @@
           "highlights": []
         },
         {
-          "eventId": "401915897",
-          "date": "20261220",
-          "sport": "wbb",
-          "matchup": "San Diego St @ IU Indy",
-          "finalScore": "67-56",
-          "trueGameScore": 2.2,
-          "ceilingApplied": 10.0,
-          "breakdown": {
-            "c_2m": 2.25,
-            "b_cb": 0.0,
-            "b_lc": 0.0,
-            "b_end": 0.0,
-            "p_tb": 0.0,
-            "d_bo": 0.0
-          },
-          "metrics": {
-            "finalMargin": 11,
-            "minMarginLast2m": 5,
-            "winnerMaxDeficit": 0,
-            "lateLeadChanges": 0,
-            "anyOvertime": false,
-            "rankedUpsetMiss": false
-          },
-          "highlights": []
-        },
-        {
           "eventId": "401920250",
           "date": "20261220",
           "sport": "wbb",
@@ -1108,6 +1082,32 @@
           "metrics": {
             "finalMargin": 6,
             "minMarginLast2m": 3,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401915897",
+          "date": "20261220",
+          "sport": "wbb",
+          "matchup": "San Diego St @ IU Indy",
+          "finalScore": "67-56",
+          "trueGameScore": 2.2,
+          "ceilingApplied": 10.0,
+          "breakdown": {
+            "c_2m": 2.25,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 11,
+            "minMarginLast2m": 5,
             "winnerMaxDeficit": 0,
             "lateLeadChanges": 0,
             "anyOvertime": false,
@@ -1374,34 +1374,6 @@
             "rankedUpsetMiss": false
           },
           "highlights": []
-        },
-        {
-          "eventId": "401929634",
-          "date": "20261220",
-          "sport": "wbb",
-          "matchup": "La Salle @ FDU",
-          "finalScore": "52-38",
-          "trueGameScore": 0.0,
-          "ceilingApplied": 8.0,
-          "breakdown": {
-            "c_2m": 0.1,
-            "b_cb": 0.0,
-            "b_lc": 0.0,
-            "b_end": 0.0,
-            "p_tb": 0.0,
-            "d_bo": -1.0
-          },
-          "metrics": {
-            "finalMargin": 14,
-            "minMarginLast2m": 14,
-            "winnerMaxDeficit": 0,
-            "lateLeadChanges": 0,
-            "anyOvertime": false,
-            "rankedUpsetMiss": false
-          },
-          "highlights": [
-            "blowout dampener (-1.0)"
-          ]
         },
         {
           "eventId": "401918914",
@@ -2634,9 +2606,41 @@
           "highlights": [
             "blowout dampener (-3.0)"
           ]
+        },
+        {
+          "eventId": "401929634",
+          "date": "20261220",
+          "sport": "wbb",
+          "matchup": "La Salle @ FDU",
+          "finalScore": "52-38",
+          "trueGameScore": 0.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 0.1,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": -1.0
+          },
+          "metrics": {
+            "finalMargin": 14,
+            "minMarginLast2m": 14,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false
+          },
+          "highlights": [
+            "blowout dampener (-1.0)"
+          ]
         }
       ]
     }
   },
-  "updatedAt": "2026-12-20T23:24:01.580893+00:00"
+  "classics": {
+    "mbb": {},
+    "wbb": {}
+  },
+  "updatedAt": "2026-12-20T23:36:09.833758+00:00"
 }
