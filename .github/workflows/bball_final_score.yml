@@ -1,3 +1,56 @@
+name: Basketball Final Score
+
+on:
+  schedule:
+    - cron: "0 2,6 * * *" # 9:00 PM EST & 1:00 AM EST
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Optional YYYYMMDD override (defaults to slate date in America/New_York)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Resolve slate date (America/New_York)
+        id: slate
+        env:
+          INPUT_DATE: ${{ github.event.inputs.date }}
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import datetime as dt
+          import os
+          from zoneinfo import ZoneInfo
+
+          override = (os.environ.get("INPUT_DATE") or "").strip()
+          if override:
+              print(f"date={override}")
+          else:
+              now_et = dt.datetime.now(ZoneInfo("America/New_York"))
+              slate_date = (now_et - dt.timedelta(days=1)).date() if now_et.hour < 6 else now_et.date()
+              print(f"date={slate_date.strftime('%Y%m%d')}")
+          PY
+
+      - name: Run bball_final_score and merge into bball_final_score.json
+        env:
+          SLATE_DATE: ${{ steps.slate.outputs.date }}
+        run: |
+          python scripts/bball_final_score.py --sport mbb --date "$SLATE_DATE" --out /tmp/bball_mbb.json
+          python scripts/bball_final_score.py --sport wbb --date "$SLATE_DATE" --out /tmp/bball_wbb.json
+
           python - <<'PY'
           import datetime as dt
           import json
@@ -31,3 +84,18 @@
           out_path.write_text(json.dumps(merged, indent=2), encoding="utf-8")
           print(f"Merged MBB and WBB for {slate_date} into {out_path}")
           PY
+
+      - name: Commit and push updated JSON
+        env:
+          SLATE_DATE: ${{ steps.slate.outputs.date }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bball_final_score.json
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Update bball_final_score.json for $SLATE_DATE"
+            git pull --rebase --autostash origin main
+            git push
+          fi
