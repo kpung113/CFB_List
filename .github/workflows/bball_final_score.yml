@@ -1,0 +1,64 @@
+name: Basketball Final Score
+
+on:
+  schedule:
+    - cron: "0 2,6 * * *" # 9:00 PM EST & 1:00 AM EST
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Optional YYYYMMDD override (defaults to slate date in America/New_York)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Resolve slate date (America/New_York)
+        id: slate
+        run: |
+          python - <<'PY'
+          import datetime as dt
+          from zoneinfo import ZoneInfo
+          import os
+
+          override = os.environ.get("INPUT_DATE", "").strip()
+          if override:
+              print(f"date={override}")
+          else:
+              now_et = dt.datetime.now(ZoneInfo("America/New_York"))
+              # At 1:00 AM ET, we want the slate that just finished (yesterday ET).
+              # At 9:00 PM ET, we want today's slate.
+              slate_date = (now_et - dt.timedelta(days=1)).date() if now_et.hour < 6 else now_et.date()
+              print(f"date={slate_date.strftime('%Y%m%d')}")
+          PY
+        env:
+          INPUT_DATE: ${{ github.event.inputs.date }}
+
+      - name: Run bball_final_score for MBB and WBB
+        run: |
+          python bball_final_score.py --sport mbb --date "${{ steps.slate.outputs.date }}" --out bball_final_score_mbb.json
+          python bball_final_score.py --sport wbb --date "${{ steps.slate.outputs.date }}" --out bball_final_score_wbb.json
+
+      - name: Commit and push updated JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bball_final_score_mbb.json bball_final_score_wbb.json
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Update CBB final scores for ${{ steps.slate.outputs.date }}"
+            git push
+          fi
