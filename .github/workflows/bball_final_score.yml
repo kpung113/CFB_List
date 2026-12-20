@@ -28,7 +28,7 @@ jobs:
       - name: Resolve slate date (America/New_York)
         id: slate
         run: |
-          python - <<'PY'
+          python - <<'PY' >> "$GITHUB_OUTPUT"
           import datetime as dt
           from zoneinfo import ZoneInfo
           import os
@@ -38,27 +38,51 @@ jobs:
               print(f"date={override}")
           else:
               now_et = dt.datetime.now(ZoneInfo("America/New_York"))
-              # At 1:00 AM ET, we want the slate that just finished (yesterday ET).
-              # At 9:00 PM ET, we want today's slate.
               slate_date = (now_et - dt.timedelta(days=1)).date() if now_et.hour < 6 else now_et.date()
               print(f"date={slate_date.strftime('%Y%m%d')}")
           PY
         env:
           INPUT_DATE: ${{ github.event.inputs.date }}
 
-      - name: Run bball_final_score for MBB and WBB
+      - name: Run bball_final_score and merge into bball_final_score.json
         run: |
-          python bball_final_score.py --sport mbb --date "${{ steps.slate.outputs.date }}" --out bball_final_score_mbb.json
-          python bball_final_score.py --sport wbb --date "${{ steps.slate.outputs.date }}" --out bball_final_score_wbb.json
+          SLATE_DATE="${{ steps.slate.outputs.date }}"
+          python bball_final_score.py --sport mbb --date "$SLATE_DATE" --out /tmp/bball_mbb.json
+          python bball_final_score.py --sport wbb --date "$SLATE_DATE" --out /tmp/bball_wbb.json
+
+          python - <<'PY'
+          import datetime as dt
+          import json
+          from pathlib import Path
+
+          out_path = Path("bball_final_score.json")
+          if out_path.exists():
+              merged = json.loads(out_path.read_text(encoding="utf-8"))
+          else:
+              merged = {"scorer": "bball_final_score", "mbb": {}, "wbb": {}}
+
+          merged.setdefault("mbb", {})
+          merged.setdefault("wbb", {})
+          merged["scorer"] = "bball_final_score"
+          merged["updatedAt"] = dt.datetime.now(dt.timezone.utc).isoformat()
+
+          for sport, tmp in (("mbb", "/tmp/bball_mbb.json"), ("wbb", "/tmp/bball_wbb.json")):
+              data = json.loads(Path(tmp).read_text(encoding="utf-8"))
+              date_key = data["date"]
+              merged[sport][date_key] = data
+
+          out_path.write_text(json.dumps(merged, indent=2), encoding="utf-8")
+          print(f"Merged MBB and WBB for {data['date']} into {out_path}")
+          PY
 
       - name: Commit and push updated JSON
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bball_final_score_mbb.json bball_final_score_wbb.json
+          git add bball_final_score.json
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "Update CBB final scores for ${{ steps.slate.outputs.date }}"
+            git commit -m "Update bball_final_score.json for ${{ steps.slate.outputs.date }}"
             git push
           fi
