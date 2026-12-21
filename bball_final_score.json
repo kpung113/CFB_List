@@ -5,7 +5,7 @@
       "scorer": "bball_final_score",
       "sport": "mbb",
       "date": "20261220",
-      "generatedAt": "2026-12-20T23:35:09.343528+00:00",
+      "generatedAt": "2026-12-21T00:05:41.141738+00:00",
       "games": [
         {
           "eventId": "401920910",
@@ -85,6 +85,32 @@
           "metrics": {
             "finalMargin": 3,
             "minMarginLast2m": 1,
+            "winnerMaxDeficit": 5,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401925920",
+          "date": "20261220",
+          "sport": "mbb",
+          "matchup": "Portland St @ Oregon",
+          "finalScore": "76-86",
+          "trueGameScore": 2.2,
+          "ceilingApplied": 10.0,
+          "breakdown": {
+            "c_2m": 2.25,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 10,
+            "minMarginLast2m": 5,
             "winnerMaxDeficit": 5,
             "lateLeadChanges": 0,
             "anyOvertime": false,
@@ -195,6 +221,34 @@
             "rankedUpsetMiss": false
           },
           "highlights": []
+        },
+        {
+          "eventId": "401920163",
+          "date": "20261220",
+          "sport": "mbb",
+          "matchup": "Utah Tech @ Fullerton",
+          "finalScore": "74-96",
+          "trueGameScore": 0.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": -3.0
+          },
+          "metrics": {
+            "finalMargin": 22,
+            "minMarginLast2m": 20,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false
+          },
+          "highlights": [
+            "blowout dampener (-3.0)"
+          ]
         },
         {
           "eventId": "401919766",
@@ -764,7 +818,7 @@
       "scorer": "bball_final_score",
       "sport": "wbb",
       "date": "20261220",
-      "generatedAt": "2026-12-20T23:36:09.794121+00:00",
+      "generatedAt": "2026-12-21T00:06:45.193682+00:00",
       "games": [
         {
           "eventId": "401913001",
@@ -1394,6 +1448,34 @@
           "metrics": {
             "finalMargin": 70,
             "minMarginLast2m": 70,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false
+          },
+          "highlights": [
+            "blowout dampener (-3.0)"
+          ]
+        },
+        {
+          "eventId": "401927005",
+          "date": "20261220",
+          "sport": "wbb",
+          "matchup": "Portland St @ Washington",
+          "finalScore": "36-91",
+          "trueGameScore": 0.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.15,
+            "d_bo": -3.0
+          },
+          "metrics": {
+            "finalMargin": 55,
+            "minMarginLast2m": 51,
             "winnerMaxDeficit": 0,
             "lateLeadChanges": 0,
             "anyOvertime": false,
@@ -2634,6 +2716,34 @@
           "highlights": [
             "blowout dampener (-1.0)"
           ]
+        },
+        {
+          "eventId": "401920445",
+          "date": "20261220",
+          "sport": "wbb",
+          "matchup": "Texas A&M-CC @ Fresno St",
+          "finalScore": "53-78",
+          "trueGameScore": 0.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": -3.0
+          },
+          "metrics": {
+            "finalMargin": 25,
+            "minMarginLast2m": 25,
+            "winnerMaxDeficit": 2,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false
+          },
+          "highlights": [
+            "blowout dampener (-3.0)"
+          ]
         }
       ]
     }
@@ -2642,5 +2752,5 @@
     "mbb": {},
     "wbb": {}
   },
-  "updatedAt": "2026-12-20T23:36:09.833758+00:00"
+  "updatedAt": "2026-12-21T00:06:45.248667+00:00"
 }
