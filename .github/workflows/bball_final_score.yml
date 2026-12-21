@@ -2,7 +2,9 @@ name: Basketball Final Score
 
 on:
   schedule:
-    - cron: "0 2,6 * * *" # 9:00 PM EST & 1:00 AM EST
+    - cron: "0 20,23,3,7 * * *" # 3 PM, 6 PM, 10 PM, 2 AM EST (UTC-5)
+    - cron: "30 1 * * *"       # 8:30 PM EST (UTC-5)
+    - cron: "0 5 * * *"        # 12:00 AM EST (UTC-5)
   workflow_dispatch:
     inputs:
       date:
