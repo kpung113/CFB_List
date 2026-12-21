@@ -53,6 +53,7 @@
     .left-col{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:74px;}
     .rank-pill,.upset-pill{font-size:.62rem;font-weight:800;padding:1px 5px;border-radius:4px;white-space:nowrap;line-height:1.2;}
     .rank-pill{background:#111319;border:1px solid currentColor;}
+    .rank-pill.pending-pill{color:var(--sub);border-style:dashed;}
     .upset-pill{font-size:.6rem;background:rgba(249,115,22,0.16);color:#fb923c;border:1px solid #f97316;letter-spacing:.3px;}
     .tv-text{color:var(--gold);font-size:.66rem;font-weight:700;white-space:nowrap;line-height:1.2;}
     .matchup-col{display:flex;flex-direction:column;gap:2px;min-width:0;}
@@ -232,11 +233,18 @@
       (best, c) => Math.min(best, cleanRank(c.curatedRank?.current)), 99
     );
 
+    function getFinalScoreNumber(g) {
+      const val = Number(g.finalScoreData?.trueGameScore);
+      return Number.isFinite(val) ? val : Infinity;
+    }
+
     function sortBucket(bucket, startRank = 1) {
       bucket.live.sort((a, b) => b.priorityScore - a.priorityScore || a.gDate - b.gDate);
       bucket.live.forEach((g, i) => { g.liveRank = startRank + i; });
       bucket.upcoming.sort((a, b) => a.gDate - b.gDate);
       bucket.finals.sort((a, b) => {
+        const scoreDiff = getFinalScoreNumber(b) - getFinalScoreNumber(a);
+        if (scoreDiff !== 0) return scoreDiff;
         if (a.isUpset !== b.isUpset) return a.isUpset ? -1 : 1;
         if (a.isUpset && b.isUpset && a.upsetDefeatedRank !== b.upsetDefeatedRank) return a.upsetDefeatedRank - b.upsetDefeatedRank;
         if (dayOffset === 0 || dayOffset === -1) {
@@ -319,11 +327,12 @@
         const titleAttr = (g.finalScoreData.highlights || []).join(' • ');
         badgeHtml = `<span class="rank-pill" style="color:${getScoreColor(fs, false)};" title="${titleAttr}">Final ${fs}</span>`;
         if (g.isUpset) badgeHtml += `<span class="upset-pill">UPSET</span>`;
-      } else if (isCompleted && g.isUpset) {
-        badgeHtml = `<span class="upset-pill">UPSET</span>`;
+      } else if (isCompleted) {
+        badgeHtml = `<span class="rank-pill pending-pill">Score Pending...</span>`;
+        if (g.isUpset) badgeHtml += `<span class="upset-pill">UPSET</span>`;
       }
 
-      card.innerHTML = `
+card.innerHTML = `
         <div class="left-col">${badgeHtml}<span class="tv-text">${g.tv}</span></div>
         <div class="matchup-col">
           <div class="team-score-row">
@@ -342,7 +351,8 @@
       `;
       return card;
     }
-// --- CONTROLS & LIFECYCLE ---
+
+    // --- CONTROLS & LIFECYCLE ---
     function syncControls() {
       document.getElementById('mbbToggle').classList.toggle('active', currentSport === 'mbb');
       document.getElementById('wbbToggle').classList.toggle('active', currentSport === 'wbb');
