@@ -1,17 +1,17 @@
 const masterDataset = [
-  // FOOTBALL
-  { sportKey: 'football', opponent: 'ULM', isoDate: '2026-09-05', timeStr: '7:30 PM', isHome: true, location: 'Starkville', result: '' },
-  { sportKey: 'football', opponent: 'Minnesota', isoDate: '2026-09-12', timeStr: '3:30 PM', isHome: false, location: 'Minneapolis, Minn.', result: '' },
-  { sportKey: 'football', opponent: 'South Carolina', isoDate: '2026-09-19', timeStr: '4:15 PM', isHome: false, location: 'Columbia, S.C.', result: '' },
-  { sportKey: 'football', opponent: 'Missouri', isoDate: '2026-09-26', timeStr: '7:45 PM', isHome: true, location: 'Starkville', result: '' },
-  { sportKey: 'football', opponent: 'Alabama', isoDate: '2026-10-03', timeStr: '12:00 PM', isHome: true, location: 'Starkville', result: '' },
-  { sportKey: 'football', opponent: 'LSU', isoDate: '2026-10-17', timeStr: '12:00 PM', isHome: false, location: 'Baton Rouge, La.', result: '' },
-  { sportKey: 'football', opponent: 'Oklahoma', isoDate: '2026-10-24', timeStr: 'TBD (Flex Window)', isHome: true, location: 'Starkville', result: '' },
-  { sportKey: 'football', opponent: 'Texas', isoDate: '2026-10-31', timeStr: 'TBD (Night Window)', isHome: false, location: 'Austin, Texas', result: '' },
-  { sportKey: 'football', opponent: 'Vanderbilt', isoDate: '2026-11-07', timeStr: 'TBD (Flex Window)', isHome: true, location: 'Starkville', result: '' },
-  { sportKey: 'football', opponent: 'Auburn', isoDate: '2026-11-14', timeStr: 'TBD (Early Window)', isHome: true, location: 'Starkville', result: '' },
-  { sportKey: 'football', opponent: 'Tennessee Tech', isoDate: '2026-11-21', timeStr: '1:00 PM', isHome: true, location: 'Starkville', result: '' },
-  { sportKey: 'football', opponent: 'Ole Miss', isoDate: '2026-11-27', timeStr: '12:00 PM', isHome: false, location: 'Oxford, Miss.', result: '' },
+    // FOOTBALL (2027)
+  { sportKey: 'football', opponent: 'Missouri State', isoDate: '2027-08-28', timeStr: 'TBA', isHome: true, location: 'Starkville', result: '' },
+  { sportKey: 'football', opponent: 'Alabama', isoDate: '2027-09-04', timeStr: 'TBA', isHome: false, location: 'Tuscaloosa, Ala.', result: '' },
+  { sportKey: 'football', opponent: 'Minnesota', isoDate: '2027-09-11', timeStr: 'TBA', isHome: true, location: 'Starkville', result: '' },
+  { sportKey: 'football', opponent: 'Florida', isoDate: '2027-09-18', timeStr: 'TBA', isHome: true, location: 'Starkville', result: '' },
+  { sportKey: 'football', opponent: 'Vanderbilt', isoDate: '2027-09-25', timeStr: 'TBA', isHome: false, location: 'Nashville, Tenn.', result: '' },
+  { sportKey: 'football', opponent: 'Arkansas', isoDate: '2027-10-02', timeStr: 'TBA', isHome: true, location: 'Starkville', result: '' },
+  { sportKey: 'football', opponent: 'Chattanooga', isoDate: '2027-10-09', timeStr: 'TBA', isHome: true, location: 'Starkville', result: '' },
+  { sportKey: 'football', opponent: 'Tennessee', isoDate: '2027-10-23', timeStr: 'TBA', isHome: false, location: 'Knoxville, Tenn.', result: '' },
+  { sportKey: 'football', opponent: 'Texas A&M', isoDate: '2027-10-30', timeStr: 'TBA', isHome: true, location: 'Starkville', result: '' },
+  { sportKey: 'football', opponent: 'Georgia', isoDate: '2027-11-06', timeStr: 'TBA', isHome: false, location: 'Athens, Ga.', result: '' },
+  { sportKey: 'football', opponent: 'Kentucky', isoDate: '2027-11-20', timeStr: 'TBA', isHome: false, location: 'Lexington, Ky.', result: '' },
+  { sportKey: 'football', opponent: 'Ole Miss', isoDate: '2027-11-27', timeStr: 'TBA', isHome: true, location: 'Starkville', result: '' },
 
   // MEN'S BASKETBALL
   { sportKey: 'mens-basketball', opponent: 'Tennessee Tech', isoDate: '2026-11-02', timeStr: '7:30 PM', isHome: true, location: 'Starkville', result: '' },
