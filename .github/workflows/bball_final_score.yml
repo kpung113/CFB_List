@@ -2,16 +2,13 @@ name: Basketball Final Score
 
 on:
   schedule:
-    - cron: "14 19-23 * * *" # 2:14 PM - 6:14 PM EST (UTC-5)
-    - cron: "14 0-7 * * *"   # 7:14 PM - 2:14 AM EST (UTC-5)
+    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       date:
         description: "Optional YYYYMMDD override (defaults to slate date in America/New_York)"
         required: false
         type: string
-        
-
 
 concurrency:
   group: bball-final-score
