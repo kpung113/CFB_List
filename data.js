@@ -140,7 +140,7 @@ const masterDataset = [
   { sportKey: 'baseball', opponent: 'SEC Tournament', isoDate: '2027-05-25', timeStr: 'TBA', isHome: false, location: 'Hoover, Ala. (Hoover Metropolitan Stadium)', result: '' },
 
     
-    // SOFTBALL
+  // SOFTBALL (2027, times converted CT -> ET)
   { sportKey: 'softball', opponent: 'LIU', isoDate: '2027-02-11', timeStr: '3:00 PM', isHome: false, location: 'Clearwater, Fla.', tournament: 'NFCA Leadoff Classic', result: '' },
   { sportKey: 'softball', opponent: 'Indiana', isoDate: '2027-02-11', timeStr: '6:00 PM', isHome: false, location: 'Clearwater, Fla.', tournament: 'NFCA Leadoff Classic', result: '' },
   { sportKey: 'softball', opponent: 'Virginia Tech', isoDate: '2027-02-12', timeStr: '10:00 AM', isHome: false, location: 'Clearwater, Fla.', tournament: 'NFCA Leadoff Classic', result: '' },
@@ -190,5 +190,5 @@ const masterDataset = [
   { sportKey: 'softball', opponent: 'Kentucky', isoDate: '2027-05-06', timeStr: '7:00 PM', isHome: true, location: 'Starkville', result: '' },
   { sportKey: 'softball', opponent: 'Kentucky', isoDate: '2027-05-07', timeStr: '7:00 PM', isHome: true, location: 'Starkville', result: '' },
   { sportKey: 'softball', opponent: 'Kentucky', isoDate: '2027-05-08', timeStr: '7:00 PM', isHome: true, location: 'Starkville', result: '' },
-  { sportKey: 'softball', opponent: 'SEC Tournament', isoDate: '2027-05-11', timeStr: 'TBD', isHome: false, location: 'Madison, Ala. (Toyota Field)', tournament: 'SEC Tournament', result: '' }
+  { sportKey: 'softball', opponent: 'SEC Tournament', isoDate: '2027-05-11', timeStr: 'TBD', isHome: false, location: 'Madison, Ala. (Toyota Field)', tournament: 'SEC Tournament', result: '' },
 ];
