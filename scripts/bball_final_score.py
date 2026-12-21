@@ -181,9 +181,9 @@ def score_true_game(summary: dict[str, Any], sport: str = "mbb") -> dict[str, An
 
     # 1. Last-2-minute closeness (C_2m)
     if any_ot or min_margin_last_2m <= 2:
-        c_2m = 4.2 + (1.5 if final_margin <= 3 else (0.75 if final_margin <= 5 else 0.0))
+        c_2m = 3.6 + (1.0 if final_margin <= 3 else (0.5 if final_margin <= 5 else 0.0))
     elif min_margin_last_2m <= 5:
-        c_2m = 3.4 + (1.0 if final_margin <= 5 else 0.0)
+        c_2m = 3.0 + (0.6 if final_margin <= 5 else 0.0)
     else:
         c_2m = max(0.0, 2.8 - max(0, final_margin - 6) * 0.1) if final_margin <= 20 else 0.0
 
@@ -230,8 +230,19 @@ def score_true_game(summary: dict[str, Any], sport: str = "mbb") -> dict[str, An
     raw_score = base_score * damp_factor
     clamped_raw = max(0.0, raw_score)
 
+    has_big_drama = (
+        any_ot
+        or ranked_upset_miss_triggered
+        or clutch_shot_count >= 2
+        or winner_max_deficit >= 15
+    )
     stayed_close_last_2m = any_ot or (min_margin_last_2m <= 5)
-    ceiling = 10.0 if stayed_close_last_2m else 8.0
+    if has_big_drama:
+        ceiling = 10.0
+    elif stayed_close_last_2m:
+        ceiling = 8.9
+    else:
+        ceiling = 8.0
     true_game_score = round(min(ceiling, clamped_raw), 1)
 
     highlights: list[str] = []
