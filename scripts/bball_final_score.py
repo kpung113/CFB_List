@@ -181,11 +181,11 @@ def score_true_game(summary: dict[str, Any], sport: str = "mbb") -> dict[str, An
 
     # 1. Last-2-minute closeness (C_2m)
     if any_ot or min_margin_last_2m <= 2:
-        c_2m = 3.0 + (1.5 if final_margin <= 3 else (0.75 if final_margin <= 5 else 0.0))
+        c_2m = 4.2 + (1.5 if final_margin <= 3 else (0.75 if final_margin <= 5 else 0.0))
     elif min_margin_last_2m <= 5:
-        c_2m = 2.25 + (1.0 if final_margin <= 5 else 0.0)
+        c_2m = 3.4 + (1.0 if final_margin <= 5 else 0.0)
     else:
-        c_2m = max(0.0, 0.5 - max(0, final_margin - 6) * 0.05) if final_margin <= 15 else 0.0
+        c_2m = max(0.0, 2.8 - max(0, final_margin - 6) * 0.1) if final_margin <= 20 else 0.0
 
     # 2. Comeback depth (B_cb)
     if winner_max_deficit < 8:
@@ -217,14 +217,17 @@ def score_true_game(summary: dict[str, Any], sport: str = "mbb") -> dict[str, An
         p_tb += 0.05
     p_tb = min(0.45, p_tb)
 
-    # 6. Blowout / non-drama dampener (D_bo)
-    d_bo = 0.0
+    # 6. Blowout dampener factor (D_bo): 0.0 (heavy blowout) to 3.0 (no blowout)
+    d_bo = 3.0
     if final_margin >= 20 and winner_max_deficit < 12:
-        d_bo -= 2.0
+        d_bo -= 1.5
     if final_margin >= 12 and min_margin_last_2m > 5 and not any_ot:
-        d_bo -= 1.0
+        d_bo -= 1.5
+    d_bo = max(0.0, min(3.0, d_bo))
 
-    raw_score = c_2m + b_cb + b_lc + b_end + p_tb + d_bo
+    base_score = c_2m + b_cb + b_lc + b_end + p_tb
+    damp_factor = 0.25 + 0.75 * (d_bo / 3.0)
+    raw_score = base_score * damp_factor
     clamped_raw = max(0.0, raw_score)
 
     stayed_close_last_2m = any_ot or (min_margin_last_2m <= 5)
@@ -242,8 +245,8 @@ def score_true_game(summary: dict[str, Any], sport: str = "mbb") -> dict[str, An
         highlights.append(f"{clutch_shot_count} final-10s clutch shot(s)")
     if ranked_upset_miss_triggered:
         highlights.append("ranked upset survival miss")
-    if d_bo < 0:
-        highlights.append(f"blowout dampener ({d_bo:.1f})")
+    if d_bo < 3.0:
+        highlights.append(f"blowout dampener ({d_bo:.1f}/3.0)")
 
     return {
         "trueGameScore": true_game_score,
