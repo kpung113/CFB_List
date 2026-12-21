@@ -5,7 +5,7 @@
       "scorer": "bball_final_score",
       "sport": "mbb",
       "date": "20261220",
-      "generatedAt": "2026-12-21T00:51:27.895747+00:00",
+      "generatedAt": "2026-12-21T01:12:44.291558+00:00",
       "games": [
         {
           "eventId": "401920910",
@@ -13,10 +13,10 @@
           "sport": "mbb",
           "matchup": "Delaware @ Bryant",
           "finalScore": "94-99",
-          "trueGameScore": 8.0,
+          "trueGameScore": 7.1,
           "ceilingApplied": 10.0,
           "breakdown": {
-            "c_2m": 4.95,
+            "c_2m": 4.1,
             "b_cb": 0.0,
             "b_lc": 1.2,
             "b_end": 1.8,
@@ -43,10 +43,10 @@
           "sport": "mbb",
           "matchup": "Bethune @ North Texas",
           "finalScore": "66-62",
-          "trueGameScore": 8.0,
+          "trueGameScore": 7.1,
           "ceilingApplied": 10.0,
           "breakdown": {
-            "c_2m": 4.95,
+            "c_2m": 4.1,
             "b_cb": 0.0,
             "b_lc": 1.2,
             "b_end": 1.8,
@@ -72,10 +72,10 @@
           "sport": "mbb",
           "matchup": "Niagara @ Duquesne",
           "finalScore": "79-76",
-          "trueGameScore": 5.7,
-          "ceilingApplied": 10.0,
+          "trueGameScore": 4.6,
+          "ceilingApplied": 8.9,
           "breakdown": {
-            "c_2m": 5.7,
+            "c_2m": 4.6,
             "b_cb": 0.0,
             "b_lc": 0.0,
             "b_end": 0.0,
@@ -98,10 +98,10 @@
           "sport": "mbb",
           "matchup": "Portland St @ Oregon",
           "finalScore": "76-86",
-          "trueGameScore": 3.4,
-          "ceilingApplied": 10.0,
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.9,
           "breakdown": {
-            "c_2m": 3.4,
+            "c_2m": 3.0,
             "b_cb": 0.0,
             "b_lc": 0.0,
             "b_end": 0.0,
@@ -326,34 +326,6 @@
             "finalMargin": 25,
             "minMarginLast2m": 23,
             "winnerMaxDeficit": 10,
-            "lateLeadChanges": 0,
-            "anyOvertime": false,
-            "rankedUpsetMiss": false
-          },
-          "highlights": [
-            "blowout dampener (0.0/3.0)"
-          ]
-        },
-        {
-          "eventId": "401925884",
-          "date": "20261220",
-          "sport": "mbb",
-          "matchup": "North Dakota @ Montana St",
-          "finalScore": "55-82",
-          "trueGameScore": 0.0,
-          "ceilingApplied": 8.0,
-          "breakdown": {
-            "c_2m": 0.0,
-            "b_cb": 0.0,
-            "b_lc": 0.0,
-            "b_end": 0.0,
-            "p_tb": 0.0,
-            "d_bo": 0.0
-          },
-          "metrics": {
-            "finalMargin": 27,
-            "minMarginLast2m": 27,
-            "winnerMaxDeficit": 0,
             "lateLeadChanges": 0,
             "anyOvertime": false,
             "rankedUpsetMiss": false
@@ -837,6 +809,62 @@
           "highlights": [
             "blowout dampener (0.0/3.0)"
           ]
+        },
+        {
+          "eventId": "401925884",
+          "date": "20261220",
+          "sport": "mbb",
+          "matchup": "North Dakota @ Montana St",
+          "finalScore": "55-82",
+          "trueGameScore": 0.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 27,
+            "minMarginLast2m": 27,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false
+          },
+          "highlights": [
+            "blowout dampener (0.0/3.0)"
+          ]
+        },
+        {
+          "eventId": "401923266",
+          "date": "20261220",
+          "sport": "mbb",
+          "matchup": "FAU @ Colorado St",
+          "finalScore": "74-96",
+          "trueGameScore": 0.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 22,
+            "minMarginLast2m": 20,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false
+          },
+          "highlights": [
+            "blowout dampener (0.0/3.0)"
+          ]
         }
       ]
     }
@@ -846,7 +874,7 @@
       "scorer": "bball_final_score",
       "sport": "wbb",
       "date": "20261220",
-      "generatedAt": "2026-12-21T00:52:20.151738+00:00",
+      "generatedAt": "2026-12-21T01:13:47.170751+00:00",
       "games": [
         {
           "eventId": "401913001",
@@ -854,10 +882,10 @@
           "sport": "wbb",
           "matchup": "Chattanooga @ Alabama",
           "finalScore": "71-70",
-          "trueGameScore": 9.3,
+          "trueGameScore": 8.2,
           "ceilingApplied": 10.0,
           "breakdown": {
-            "c_2m": 5.7,
+            "c_2m": 4.6,
             "b_cb": 0.62,
             "b_lc": 1.2,
             "b_end": 1.8,
@@ -883,10 +911,10 @@
           "sport": "wbb",
           "matchup": "Washington St @ Liberty",
           "finalScore": "62-65",
-          "trueGameScore": 7.8,
+          "trueGameScore": 6.7,
           "ceilingApplied": 10.0,
           "breakdown": {
-            "c_2m": 5.7,
+            "c_2m": 4.6,
             "b_cb": 0.0,
             "b_lc": 1.2,
             "b_end": 0.9,
@@ -913,10 +941,10 @@
           "sport": "wbb",
           "matchup": "Fordham @ Penn State",
           "finalScore": "66-68",
-          "trueGameScore": 7.0,
-          "ceilingApplied": 10.0,
+          "trueGameScore": 5.9,
+          "ceilingApplied": 8.9,
           "breakdown": {
-            "c_2m": 5.7,
+            "c_2m": 4.6,
             "b_cb": 0.12,
             "b_lc": 0.3,
             "b_end": 0.9,
@@ -936,15 +964,43 @@
           ]
         },
         {
+          "eventId": "401917764",
+          "date": "20261220",
+          "sport": "wbb",
+          "matchup": "Howard @ LMU",
+          "finalScore": "63-66",
+          "trueGameScore": 4.5,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 3.6,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.9,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 3,
+            "minMarginLast2m": 3,
+            "winnerMaxDeficit": 3,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false
+          },
+          "highlights": [
+            "1 final-10s clutch shot(s)"
+          ]
+        },
+        {
           "eventId": "401929640",
           "date": "20261220",
           "sport": "wbb",
           "matchup": "Texas St @ Tulane",
           "finalScore": "65-61",
-          "trueGameScore": 5.2,
-          "ceilingApplied": 10.0,
+          "trueGameScore": 4.4,
+          "ceilingApplied": 8.9,
           "breakdown": {
-            "c_2m": 4.95,
+            "c_2m": 4.1,
             "b_cb": 0.0,
             "b_lc": 0.3,
             "b_end": 0.0,
@@ -962,15 +1018,41 @@
           "highlights": []
         },
         {
+          "eventId": "401923192",
+          "date": "20261220",
+          "sport": "wbb",
+          "matchup": "Hawai'i @ Pepperdine",
+          "finalScore": "58-63",
+          "trueGameScore": 4.1,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 4.1,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 5,
+            "minMarginLast2m": 2,
+            "winnerMaxDeficit": 3,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false
+          },
+          "highlights": []
+        },
+        {
           "eventId": "401919946",
           "date": "20261220",
           "sport": "wbb",
           "matchup": "Mercyhurst @ Robert Morris",
           "finalScore": "52-58",
-          "trueGameScore": 4.5,
-          "ceilingApplied": 10.0,
+          "trueGameScore": 3.9,
+          "ceilingApplied": 8.9,
           "breakdown": {
-            "c_2m": 4.2,
+            "c_2m": 3.6,
             "b_cb": 0.0,
             "b_lc": 0.3,
             "b_end": 0.0,
@@ -993,10 +1075,10 @@
           "sport": "wbb",
           "matchup": "UNC Greensboro @ Elon",
           "finalScore": "76-71",
-          "trueGameScore": 4.4,
-          "ceilingApplied": 10.0,
+          "trueGameScore": 3.6,
+          "ceilingApplied": 8.9,
           "breakdown": {
-            "c_2m": 4.4,
+            "c_2m": 3.6,
             "b_cb": 0.0,
             "b_lc": 0.0,
             "b_end": 0.0,
@@ -1014,15 +1096,41 @@
           "highlights": []
         },
         {
+          "eventId": "401915970",
+          "date": "20261220",
+          "sport": "wbb",
+          "matchup": "UTSA @ SMU",
+          "finalScore": "46-36",
+          "trueGameScore": 3.5,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 3.0,
+            "b_cb": 0.5,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 10,
+            "minMarginLast2m": 4,
+            "winnerMaxDeficit": 12,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false
+          },
+          "highlights": []
+        },
+        {
           "eventId": "401911786",
           "date": "20261220",
           "sport": "wbb",
           "matchup": "UConn @ LSU",
           "finalScore": "73-83",
-          "trueGameScore": 3.7,
-          "ceilingApplied": 10.0,
+          "trueGameScore": 3.3,
+          "ceilingApplied": 8.9,
           "breakdown": {
-            "c_2m": 3.4,
+            "c_2m": 3.0,
             "b_cb": 0.0,
             "b_lc": 0.0,
             "b_end": 0.0,
@@ -1045,10 +1153,10 @@
           "sport": "wbb",
           "matchup": "Cincinnati @ TCU",
           "finalScore": "64-71",
-          "trueGameScore": 3.5,
-          "ceilingApplied": 10.0,
+          "trueGameScore": 3.1,
+          "ceilingApplied": 8.9,
           "breakdown": {
-            "c_2m": 3.4,
+            "c_2m": 3.0,
             "b_cb": 0.0,
             "b_lc": 0.0,
             "b_end": 0.0,
@@ -1071,10 +1179,10 @@
           "sport": "wbb",
           "matchup": "Air Force @ Fullerton",
           "finalScore": "51-57",
-          "trueGameScore": 3.4,
-          "ceilingApplied": 10.0,
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.9,
           "breakdown": {
-            "c_2m": 3.4,
+            "c_2m": 3.0,
             "b_cb": 0.0,
             "b_lc": 0.0,
             "b_end": 0.0,
@@ -1084,6 +1192,32 @@
           "metrics": {
             "finalMargin": 6,
             "minMarginLast2m": 3,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401915897",
+          "date": "20261220",
+          "sport": "wbb",
+          "matchup": "San Diego St @ IU Indy",
+          "finalScore": "67-56",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 3.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 11,
+            "minMarginLast2m": 5,
             "winnerMaxDeficit": 0,
             "lateLeadChanges": 0,
             "anyOvertime": false,
@@ -1111,6 +1245,32 @@
             "finalMargin": 8,
             "minMarginLast2m": 8,
             "winnerMaxDeficit": 9,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401915938",
+          "date": "20261220",
+          "sport": "wbb",
+          "matchup": "UCLA @ Texas",
+          "finalScore": "52-63",
+          "trueGameScore": 2.6,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 2.3,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.3,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 11,
+            "minMarginLast2m": 8,
+            "winnerMaxDeficit": 7,
             "lateLeadChanges": 0,
             "anyOvertime": false,
             "rankedUpsetMiss": false
@@ -1632,6 +1792,34 @@
           ]
         },
         {
+          "eventId": "401929634",
+          "date": "20261220",
+          "sport": "wbb",
+          "matchup": "La Salle @ FDU",
+          "finalScore": "52-38",
+          "trueGameScore": 1.2,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 2.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 14,
+            "minMarginLast2m": 14,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
           "eventId": "401929142",
           "date": "20261220",
           "sport": "wbb",
@@ -1856,6 +2044,34 @@
           ]
         },
         {
+          "eventId": "401918267",
+          "date": "20261220",
+          "sport": "wbb",
+          "matchup": "Clemson @ Louisville",
+          "finalScore": "46-69",
+          "trueGameScore": 0.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.15,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 23,
+            "minMarginLast2m": 23,
+            "winnerMaxDeficit": 6,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false
+          },
+          "highlights": [
+            "blowout dampener (0.0/3.0)"
+          ]
+        },
+        {
           "eventId": "401918914",
           "date": "20261220",
           "sport": "wbb",
@@ -1874,6 +2090,34 @@
           "metrics": {
             "finalMargin": 70,
             "minMarginLast2m": 70,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false
+          },
+          "highlights": [
+            "blowout dampener (0.0/3.0)"
+          ]
+        },
+        {
+          "eventId": "401927005",
+          "date": "20261220",
+          "sport": "wbb",
+          "matchup": "Portland St @ Washington",
+          "finalScore": "36-91",
+          "trueGameScore": 0.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.15,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 55,
+            "minMarginLast2m": 51,
             "winnerMaxDeficit": 0,
             "lateLeadChanges": 0,
             "anyOvertime": false,
@@ -2498,6 +2742,146 @@
           "highlights": [
             "blowout dampener (0.0/3.0)"
           ]
+        },
+        {
+          "eventId": "401928246",
+          "date": "20261220",
+          "sport": "wbb",
+          "matchup": "UC Riverside @ Boise St",
+          "finalScore": "57-82",
+          "trueGameScore": 0.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 25,
+            "minMarginLast2m": 25,
+            "winnerMaxDeficit": 2,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false
+          },
+          "highlights": [
+            "blowout dampener (0.0/3.0)"
+          ]
+        },
+        {
+          "eventId": "401921602",
+          "date": "20261220",
+          "sport": "wbb",
+          "matchup": "Simpson (CA) @ Sacramento St",
+          "finalScore": "39-100",
+          "trueGameScore": 0.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 61,
+            "minMarginLast2m": 55,
+            "winnerMaxDeficit": 4,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false
+          },
+          "highlights": [
+            "blowout dampener (0.0/3.0)"
+          ]
+        },
+        {
+          "eventId": "401920495",
+          "date": "20261220",
+          "sport": "wbb",
+          "matchup": "Vanguard @ UNLV",
+          "finalScore": "68-109",
+          "trueGameScore": 0.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 41,
+            "minMarginLast2m": 39,
+            "winnerMaxDeficit": 6,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false
+          },
+          "highlights": [
+            "blowout dampener (0.0/3.0)"
+          ]
+        },
+        {
+          "eventId": "401920445",
+          "date": "20261220",
+          "sport": "wbb",
+          "matchup": "Texas A&M-CC @ Fresno St",
+          "finalScore": "53-78",
+          "trueGameScore": 0.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 25,
+            "minMarginLast2m": 25,
+            "winnerMaxDeficit": 2,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false
+          },
+          "highlights": [
+            "blowout dampener (0.0/3.0)"
+          ]
+        },
+        {
+          "eventId": "401913014",
+          "date": "20261220",
+          "sport": "wbb",
+          "matchup": "Lafayette @ Rutgers",
+          "finalScore": "63-118",
+          "trueGameScore": 0.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 55,
+            "minMarginLast2m": 55,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false
+          },
+          "highlights": [
+            "blowout dampener (0.0/3.0)"
+          ]
         }
       ]
     }
@@ -2520,5 +2904,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-21T00:52:20.202656+00:00"
+  "updatedAt": "2026-12-21T01:13:47.209913+00:00"
 }
