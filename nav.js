@@ -1,6 +1,7 @@
 // Shared Navigation Drawer & Header Menu Management
 const NAV_LINKS = [
   { title: "Basketball Board", url: "index.html" },
+  { title: "Best CBB Games", url: "mbk_bestgames.html" },
   { title: "CFB Board", url: "CFBBoard.html" },
   { title: "Game Grid", url: "grid.html" },
   { title: "MSU Schedule", url: "schedules.html" },
@@ -8,6 +9,7 @@ const NAV_LINKS = [
   { title: "MSU Trip", url: "visit.html" },
   { title: "Press Conferences", url: "https://www.youtube.com/@hailstate/videos", external: true }
 ];
+
 
 function renderSharedNav() {
   // 1. Inject Nav Overlay & Drawer if missing
