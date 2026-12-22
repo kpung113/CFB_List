@@ -225,7 +225,7 @@
       padding: 5px 8px;
       display: grid;
       grid-template-columns: 54px minmax(0, 1fr) auto;
-      align-items: center;
+      align-items: start;
       gap: 8px;
     }
 
@@ -307,14 +307,21 @@
       font-size: 0.8rem;
     }
 
-    .reason-line {
+    .reasons {
+      margin: 2px 0 0;
+      padding-left: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
       font-size: 0.63rem;
-      color: #94a3b8;
+      color: #cbd5e1;
+      line-height: 1.15;
+    }
+
+    .reasons li {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      line-height: 1.15;
-      margin-top: 1px;
     }
 
     .action-col {
@@ -412,20 +419,38 @@
       );
     }
 
-    function buildTopReason(game) {
+    function buildReasons(game) {
+      const reasons = [];
       const highlights = Array.isArray(game.highlights) ? game.highlights : [];
       const metrics = game.metrics || {};
       const breakdown = game.breakdown || {};
 
       for (const h of highlights) {
-        if (h && !h.toLowerCase().includes("blowout dampener")) return h;
+        if (h && !h.toLowerCase().includes("blowout dampener")) {
+          reasons.push(h);
+        }
       }
-      if (metrics.anyOvertime) return "Went to overtime";
-      if (Number(metrics.winnerMaxDeficit) >= 8) return `Overcame ${metrics.winnerMaxDeficit}-pt deficit`;
-      if (Number(metrics.lateLeadChanges) > 0) return `${metrics.lateLeadChanges} late lead changes`;
-      if (Number(metrics.minMarginLast2m) <= 3) return `Within ${metrics.minMarginLast2m} pts late`;
-      if (Number(breakdown.p_tb) >= 0.3) return "Showcase matchup";
-      return "High-leverage finish";
+
+      if (metrics.anyOvertime && !reasons.some(r => r.toLowerCase().includes("ot"))) {
+        reasons.push("Went to overtime");
+      }
+      if (Number(metrics.winnerMaxDeficit) >= 8 && !reasons.some(r => r.includes("deficit"))) {
+        reasons.push(`Overcame ${metrics.winnerMaxDeficit}-pt deficit`);
+      }
+      if (Number(metrics.lateLeadChanges) > 0 && !reasons.some(r => r.includes("lead change"))) {
+        reasons.push(`${metrics.lateLeadChanges} late lead changes`);
+      }
+      if (Number(metrics.minMarginLast2m) <= 3) {
+        reasons.push(`Within ${metrics.minMarginLast2m} pts late`);
+      }
+      if (Number(breakdown.p_tb) >= 0.3) {
+        reasons.push("Showcase matchup");
+      }
+
+      if (!reasons.length) {
+        reasons.push("High-leverage finish");
+      }
+      return reasons.slice(0, 4);
     }
 
     function renderTeamLine(name, score, rank, isWinner) {
@@ -454,7 +479,7 @@
         const homeRank = getRank(g, "home");
 
         const gamecastUrl = `https://www.espn.com/${slug}/game/_/gameId/${encodeURIComponent(g.eventId)}`;
-        const topReason = buildTopReason(g);
+        const reasons = buildReasons(g);
         const scoreVal = Number(g.trueGameScore ?? 0).toFixed(1);
 
         return `
@@ -467,11 +492,13 @@
             <div class="matchup-col">
               ${renderTeamLine(g.awayTeam, awayScore, awayRank, awayWon)}
               ${renderTeamLine(g.homeTeam, homeScore, homeRank, homeWon)}
-              <div class="reason-line" title="${escapeHtml(topReason)}">${escapeHtml(topReason)}</div>
+              <ul class="reasons">
+                ${reasons.map(r => `<li title="${escapeHtml(r)}">${escapeHtml(r)}</li>`).join("")}
+              </ul>
             </div>
 
             <div class="action-col">
-              <a class="gamecast-btn" href="${gamecastUrl}" target="_blank" rel="noopener noreferrer">Box</a>
+              <a class="gamecast-btn" href="${gamecastUrl}" target="_blank" rel="noopener noreferrer">Highlights</a>
             </div>
           </article>
         `;
