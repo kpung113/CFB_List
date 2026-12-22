@@ -228,7 +228,8 @@
         sortBucket(other, priority.live.length + 1);
         renderBoard(priority, other);
         statusEl.innerText = dayOffset === 0 ? `Live • ${BOARD_CONFIG.pollMs / 1000}s` : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-      } catch {
+      } catch (err) {
+        console.error(err);
         statusEl.innerText = 'Error Loading';
       }
     }
