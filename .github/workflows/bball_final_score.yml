@@ -60,7 +60,6 @@ jobs:
           import json
           import os
           from pathlib import Path
-          from typing import Any
           from zoneinfo import ZoneInfo
 
           slate_date = os.environ["SLATE_DATE"]
@@ -96,16 +95,32 @@ jobs:
           merged["scorer"] = "bball_final_score"
           merged["updatedAt"] = dt.datetime.now(dt.timezone.utc).isoformat()
 
-          def pick_team_score(game: dict, side: str) -> tuple[str | None, Any]:
+          def pick_team_score(game: dict, side: str) -> tuple[str | None, int | None]:
               team = game.get(f"{side}Team")
               if isinstance(team, dict):
                   team_name = team.get("shortDisplayName") or team.get("name") or team.get("displayName")
               else:
                   team_name = team
-              score = game.get(f"{side}Score")
-              if score is None and isinstance(game.get("score"), dict):
-                  score = game["score"].get(side)
-              return team_name, score
+
+              # Fallback to "Away @ Home" from bball_final_score.py
+              if not team_name and isinstance(game.get("matchup"), str) and " @ " in game["matchup"]:
+                  away_part, home_part = game["matchup"].split(" @ ", 1)
+                  team_name = away_part.strip() if side == "away" else home_part.strip()
+
+              raw_score = game.get(f"{side}Score")
+              if raw_score is None and isinstance(game.get("score"), dict):
+                  raw_score = game["score"].get(side)
+              # Fallback to "away-home" from bball_final_score.py
+              if raw_score is None and isinstance(game.get("finalScore"), str) and "-" in game["finalScore"]:
+                  away_s, home_s = game["finalScore"].split("-", 1)
+                  raw_score = away_s.strip() if side == "away" else home_s.strip()
+
+              try:
+                  score_val = int(raw_score) if raw_score is not None else None
+              except (TypeError, ValueError):
+                  score_val = None
+
+              return team_name, score_val
 
           for sport, tmp in (("mbb", "/tmp/bball_mbb.json"), ("wbb", "/tmp/bball_wbb.json")):
               data = json.loads(Path(tmp).read_text(encoding="utf-8"))
@@ -124,15 +139,26 @@ jobs:
                       eid = str(game["eventId"])
                       away_team, away_score = pick_team_score(game, "away")
                       home_team, home_score = pick_team_score(game, "home")
+                      final_str = game.get("finalScore") or (
+                          f"{away_score}-{home_score}"
+                          if away_score is not None and home_score is not None
+                          else None
+                      )
+                      existing = merged["classics"][sport].get(eid) or {}
+
                       merged["classics"][sport][eid] = {
                           "eventId": game["eventId"],
                           "date": date_key,
-                          "awayTeam": away_team,
-                          "homeTeam": home_team,
-                          "awayScore": away_score,
-                          "homeScore": home_score,
+                          "awayTeam": away_team or existing.get("awayTeam"),
+                          "homeTeam": home_team or existing.get("homeTeam"),
+                          "awayScore": away_score if away_score is not None else existing.get("awayScore"),
+                          "homeScore": home_score if home_score is not None else existing.get("homeScore"),
+                          "finalScore": final_str or existing.get("finalScore"),
                           "trueGameScore": round(score_num, 1),
-                          "highlights": game.get("highlights") or [],
+                          "ceilingApplied": game.get("ceilingApplied", existing.get("ceilingApplied")),
+                          "highlights": game.get("highlights") or existing.get("highlights") or [],
+                          "breakdown": game.get("breakdown") or existing.get("breakdown") or {},
+                          "metrics": game.get("metrics") or existing.get("metrics") or {},
                       }
 
               pruned = {}
