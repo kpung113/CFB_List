@@ -129,6 +129,13 @@
       return Number.isFinite(updatedMs) ? updatedMs >= nextDayCutoff.getTime() : gameMidnight < new Date();
     }
 
+    function isGamePastSameDay(gameDate) {
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const gDay = new Date(gameDate.getFullYear(), gameDate.getMonth(), gameDate.getDate());
+      return gDay < todayMidnight;
+    }
+
     // --- DATA ---
     async function loadFinalScores(force = false) {
       if (finalScoresCache && !force) return finalScoresMap;
@@ -352,7 +359,9 @@
         badgeHtml = `<span class="rank-pill" style="color:${getScoreColor(fs, false)};" title="${titleAttr}">Final ${fs}</span>`;
         if (g.isUpset) badgeHtml += `<span class="upset-pill">UPSET</span>`;
       } else if (isCompleted) {
-        badgeHtml = `<span class="rank-pill pending-pill">Score Pending...</span>`;
+        if (isGamePastSameDay(g.gDate)) {
+          badgeHtml = `<span class="rank-pill pending-pill">Score Pending...</span>`;
+        }
         if (g.isUpset) badgeHtml += `<span class="upset-pill">UPSET</span>`;
       }
 
