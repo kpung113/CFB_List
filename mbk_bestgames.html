@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MBK Classics — Best Games</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1a2333;
+      --border: #27344a;
+      --text: #eef2f7;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --link: #60a5fa;
+      --link-border: rgba(96, 165, 250, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 56px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: -0.01em;
+    }
+
+    .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .score-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .matchup-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .team-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 1.02rem;
+      line-height: 1.3;
+    }
+
+    .team-name {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .rank {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .winner {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .loser {
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .pts {
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .gamecast-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--link);
+      border: 1px solid var(--link-border);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .gamecast-btn:hover {
+      background: rgba(96, 165, 250, 0.14);
+    }
+
+    .reasons {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .empty, .error {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>MBK Best Games</h1>
+      <div class="meta" id="status">Loading…</div>
+    </header>
+    <main class="list" id="cards"></main>
+  </div>
+
+  <script>
+    const DATA_URL = "bball_final_score.json";
+
+    function formatDate(yyyymmdd) {
+      if (!yyyymmdd || !/^\d{8}$/.test(String(yyyymmdd))) return yyyymmdd || "";
+      const s = String(yyyymmdd);
+      const d = new Date(Number(s.slice(0, 4)), Number(s.slice(4, 6)) - 1, Number(s.slice(6, 8)));
+      return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    }
+
+    function getRank(game, side) {
+      const m = game.metrics || {};
+      const r = side === "home"
+        ? (game.homeRank ?? m.homeRank ?? game.home?.rank)
+        : (game.awayRank ?? m.awayRank ?? game.away?.rank);
+      const n = Number(r);
+      return Number.isFinite(n) && n >= 1 && n <= 25 ? n : null;
+    }
+
+    function buildReasons(game) {
+      const reasons = [];
+      const highlights = Array.isArray(game.highlights) ? game.highlights : [];
+      const metrics = game.metrics || {};
+      const breakdown = game.breakdown || {};
+
+      for (const h of highlights) {
+        if (h && !h.toLowerCase().includes("blowout dampener")) {
+          reasons.push(h);
+        }
+      }
+
+      if (metrics.anyOvertime && !reasons.some(r => r.toLowerCase().includes("ot"))) {
+        reasons.push("Went to overtime");
+      }
+      if (Number(metrics.winnerMaxDeficit) >= 8 && !reasons.some(r => r.includes("comeback"))) {
+        reasons.push(`Overcame a ${metrics.winnerMaxDeficit}-point deficit`);
+      }
+      if (Number(metrics.lateLeadChanges) > 0 && !reasons.some(r => r.includes("lead change"))) {
+        reasons.push(`${metrics.lateLeadChanges} lead changes in the final 5 minutes`);
+      }
+      if (Number(metrics.minMarginLast2m) <= 3) {
+        reasons.push(`Within ${metrics.minMarginLast2m} points in the final 2 minutes`);
+      }
+      if (Number(breakdown.p_tb) >= 0.3) {
+        reasons.push("Ranked/conference showcase matchup");
+      }
+
+      if (!reasons.length) {
+        reasons.push("High-leverage finish and strong true game score");
+      }
+      return reasons;
+    }
+
+    function renderTeamLine(name, score, rank, isWinner) {
+      const rankHtml = rank ? `<span class="rank">#${rank}</span>` : "";
+      const nameClass = isWinner ? "winner" : "loser";
+      const scoreText = score ?? "—";
+      return `
+        <div class="team-line">
+          <div class="team-name">
+            ${rankHtml}
+            <span class="${nameClass}">${escapeHtml(name || "TBD")}</span>
+          </div>
+          <span class="pts ${nameClass}">${escapeHtml(String(scoreText))}</span>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    async function loadClassics() {
+      const statusEl = document.getElementById("status");
+      const cardsEl = document.getElementById("cards");
+
+      try {
+        const res = await fetch(`${DATA_URL}?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        const mbbClassics = (data.classics && data.classics.mbb) || {};
+        const games = Object.entries(mbbClassics).map(([id, g]) => ({
+          eventId: g.eventId || id,
+          ...g,
+        }));
+
+        games.sort((a, b) => Number(b.trueGameScore ?? -1) - Number(a.trueGameScore ?? -1));
+
+        statusEl.textContent = `${games.length} game${games.length === 1 ? "" : "s"}`;
+
+        if (!games.length) {
+          cardsEl.innerHTML = `<div class="empty">No men's basketball classics recorded yet.</div>`;
+          return;
+        }
+
+        cardsEl.innerHTML = games.map((g) => {
+          const awayScore = g.awayScore != null ? Number(g.awayScore) : null;
+          const homeScore = g.homeScore != null ? Number(g.homeScore) : null;
+          const awayWon = awayScore != null && homeScore != null && awayScore > homeScore;
+          const homeWon = awayScore != null && homeScore != null && homeScore > awayScore;
+
+          const awayRank = getRank(g, "away");
+          const homeRank = getRank(g, "home");
+
+          const gamecastUrl = `https://www.espn.com/mens-college-basketball/game/_/gameId/${encodeURIComponent(g.eventId)}`;
+          const reasons = buildReasons(g);
+          const scoreVal = Number(g.trueGameScore ?? 0).toFixed(1);
+
+          return `
+            <article class="card">
+              <div class="card-top">
+                <span>${escapeHtml(formatDate(g.date))}</span>
+                <span class="score-pill">TGS ${scoreVal}</span>
+              </div>
+
+              <div class="matchup-row">
+                ${renderTeamLine(g.awayTeam, awayScore, awayRank, awayWon)}
+                ${renderTeamLine(g.homeTeam, homeScore, homeRank, homeWon)}
+              </div>
+
+              <div class="card-actions">
+                <a class="gamecast-btn" href="${gamecastUrl}" target="_blank" rel="noopener noreferrer">
+                  highlights
+                </a>
+              </div>
+
+              <ul class="reasons">
+                ${reasons.map(r => `<li>${escapeHtml(r)}</li>`).join("")}
+              </ul>
+            </article>
+          `;
+        }).join("");
+      } catch (err) {
+        statusEl.textContent = "Error";
+        cardsEl.innerHTML = `<div class="error">Could not load ${DATA_URL}: ${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    loadClassics();
+  </script>
+</body>
+</html>
