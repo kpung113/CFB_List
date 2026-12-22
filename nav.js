@@ -1,7 +1,7 @@
 // Shared Navigation Drawer & Header Menu Management
 const NAV_LINKS = [
   { title: "Basketball Board", url: "index.html" },
-  { title: "Best CBB Games", url: "mbk_bestgames.html" },
+  { title: "Best CBB Games", url: "cbb_bestgames.html" },
   { title: "CFB Board", url: "CFBBoard.html" },
   { title: "Game Grid", url: "grid.html" },
   { title: "MSU Schedule", url: "schedules.html" },
