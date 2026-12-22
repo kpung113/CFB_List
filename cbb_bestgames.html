@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CBB Best Games</title>
+  <script src="nav.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8695308WQ8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-8695308WQ8');
+    if (localStorage.getItem('dyslexiaMode') === 'enabled') document.documentElement.classList.add('dyslexia-font');
+  </script>
   <style>
     :root {
       --bg: #0b0f17;
@@ -29,6 +38,92 @@
       color: var(--text);
     }
 
+    body.dyslexia-font,
+    body.dyslexia-font * {
+      font-family: "Comic Sans MS", Verdana, sans-serif !important;
+      letter-spacing: 0.05em !important;
+      word-spacing: 0.1em !important;
+    }
+
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 99;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: 0.2s;
+    }
+
+    .nav-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      left: -260px;
+      width: 260px;
+      height: 100vh;
+      background: #181920;
+      border-right: 1px solid var(--border);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transition: 0.3s;
+      box-shadow: 4px 0 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-drawer.open { left: 0; }
+
+    .drawer-header {
+      padding: 14px 16px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: var(--toggle-active);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-close {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .drawer-links {
+      list-style: none;
+      padding: 8px 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer-links a {
+      padding: 12px 18px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: block;
+      border-left: 3px solid transparent;
+    }
+
+    .drawer-links a:hover,
+    .drawer-links a.active {
+      background: #222530;
+      border-left-color: var(--toggle-active);
+      color: var(--toggle-active);
+    }
+
     .wrap {
       max-width: 680px;
       margin: 0 auto;
@@ -47,8 +142,30 @@
 
     .header-left {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .menu-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 22px;
+      height: 18px;
+      padding: 0;
+      z-index: 101;
+    }
+
+    .menu-btn span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: var(--toggle-active);
+      border-radius: 2px;
     }
 
     h1 {
@@ -82,6 +199,17 @@
       background: var(--toggle-active);
       color: var(--bg);
       border-color: var(--toggle-active);
+    }
+
+    .section-header {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--toggle-active);
+      margin: 18px 0 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
     }
 
     .list {
@@ -204,7 +332,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 20px;
+      padding: 16px 20px;
       text-align: center;
       color: var(--muted);
     }
@@ -214,6 +342,7 @@
   <div class="wrap">
     <header>
       <div class="header-left">
+        <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle Menu"><span></span><span></span><span></span></button>
         <h1>CBB Best Games</h1>
         <div class="meta" id="status">Loading…</div>
       </div>
@@ -222,11 +351,17 @@
         <button id="wbbToggle" class="sport-toggle" onclick="setSport('wbb')">Women's</button>
       </div>
     </header>
-    <main class="list" id="cards"></main>
+    <main id="cards"></main>
   </div>
 
   <script>
     const DATA_URL = "bball_final_score.json";
+    const SEC_TEAM_NAMES = new Set([
+      "alabama", "arkansas", "auburn", "florida", "georgia", "kentucky",
+      "lsu", "mississippi st", "mississippi state", "ole miss", "missouri",
+      "oklahoma", "south carolina", "tennessee", "texas", "texas a&m", "vanderbilt"
+    ]);
+
     let classicsData = null;
     let currentSport = "mbb";
 
@@ -244,6 +379,23 @@
         : (game.awayRank ?? m.awayRank ?? game.away?.rank);
       const n = Number(r);
       return Number.isFinite(n) && n >= 1 && n <= 25 ? n : null;
+    }
+
+    function isSecTeam(name, confId) {
+      if (String(confId || "") === "8" || String(confId || "").toUpperCase() === "SEC") return true;
+      const norm = String(name || "").toLowerCase().replace(/\./g, "").trim();
+      return SEC_TEAM_NAMES.has(norm);
+    }
+
+    function isPriorityClassic(game) {
+      if (game.isPriority === true) return true;
+      if (getRank(game, "away") || getRank(game, "home")) return true;
+
+      const m = game.metrics || {};
+      return (
+        isSecTeam(game.awayTeam, game.awayConferenceId ?? m.awayConferenceId) ||
+        isSecTeam(game.homeTeam, game.homeConferenceId ?? m.homeConferenceId)
+      );
     }
 
     function buildReasons(game) {
@@ -295,45 +447,8 @@
       `;
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
-    }
-
-    function setSport(sport) {
-      currentSport = sport;
-      document.getElementById("mbbToggle").classList.toggle("active", sport === "mbb");
-      document.getElementById("wbbToggle").classList.toggle("active", sport === "wbb");
-      renderGames();
-    }
-
-    function renderGames() {
-      const statusEl = document.getElementById("status");
-      const cardsEl = document.getElementById("cards");
-      if (!classicsData) return;
-
-      const sportClassics = (classicsData.classics && classicsData.classics[currentSport]) || {};
-      const games = Object.entries(sportClassics).map(([id, g]) => ({
-        eventId: g.eventId || id,
-        ...g,
-      }));
-
-      games.sort((a, b) => Number(b.trueGameScore ?? -1) - Number(a.trueGameScore ?? -1));
-
-      const label = currentSport === "mbb" ? "men's" : "women's";
-      statusEl.textContent = `${games.length} game${games.length === 1 ? "" : "s"}`;
-
-      if (!games.length) {
-        cardsEl.innerHTML = `<div class="empty">No ${label} basketball classics recorded yet.</div>`;
-        return;
-      }
-
-      const slug = currentSport === "mbb" ? "mens-college-basketball" : "womens-college-basketball";
-
-      cardsEl.innerHTML = games.map((g) => {
+    function renderCardsHtml(games, slug) {
+      return games.map((g) => {
         const awayScore = g.awayScore != null ? Number(g.awayScore) : null;
         const homeScore = g.homeScore != null ? Number(g.homeScore) : null;
         const awayWon = awayScore != null && homeScore != null && awayScore > homeScore;
@@ -372,6 +487,64 @@
       }).join("");
     }
 
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function setSport(sport) {
+      currentSport = sport;
+      document.getElementById("mbbToggle").classList.toggle("active", sport === "mbb");
+      document.getElementById("wbbToggle").classList.toggle("active", sport === "wbb");
+      renderGames();
+    }
+
+    function renderGames() {
+      const statusEl = document.getElementById("status");
+      const cardsEl = document.getElementById("cards");
+      if (!classicsData) return;
+
+      const sportClassics = (classicsData.classics && classicsData.classics[currentSport]) || {};
+      const games = Object.entries(sportClassics).map(([id, g]) => ({
+        eventId: g.eventId || id,
+        ...g,
+      }));
+
+      games.sort((a, b) => Number(b.trueGameScore ?? -1) - Number(a.trueGameScore ?? -1));
+
+      const label = currentSport === "mbb" ? "men's" : "women's";
+      statusEl.textContent = `${games.length} game${games.length === 1 ? "" : "s"}`;
+
+      if (!games.length) {
+        cardsEl.innerHTML = `<div class="empty">No ${label} basketball classics recorded yet.</div>`;
+        return;
+      }
+
+      const priorityGames = games.filter(isPriorityClassic);
+      const otherGames = games.filter(g => !isPriorityClassic(g));
+      const slug = currentSport === "mbb" ? "mens-college-basketball" : "womens-college-basketball";
+
+      const priorityBody = priorityGames.length
+        ? `<div class="list">${renderCardsHtml(priorityGames, slug)}</div>`
+        : `<div class="empty">No priority ${label} classics yet.</div>`;
+
+      const otherSection = otherGames.length
+        ? `
+          <div class="section-header">All Other Matchups (${otherGames.length})</div>
+          <div class="list">${renderCardsHtml(otherGames, slug)}</div>
+        `
+        : "";
+
+      cardsEl.innerHTML = `
+        <div class="section-header">Priority Matchups (${priorityGames.length})</div>
+        ${priorityBody}
+        ${otherSection}
+      `;
+    }
+
     async function loadClassics() {
       const statusEl = document.getElementById("status");
       const cardsEl = document.getElementById("cards");
@@ -391,7 +564,10 @@
       }
     }
 
-    loadClassics();
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof renderSharedNav === "function") renderSharedNav();
+      loadClassics();
+    });
   </script>
 </body>
 </html>
