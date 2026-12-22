@@ -110,6 +110,9 @@ def score_true_game(summary: dict[str, Any], sport: str = "mbb") -> dict[str, An
     margins_last_2m: list[int] = []
     any_ot = False
 
+    plays_within_9 = 0
+    total_scored_plays = 0
+
     winner_max_deficit = 0
     clutch_shots_score = 0.0
     clutch_shot_count = 0
@@ -126,6 +129,10 @@ def score_true_game(summary: dict[str, Any], sport: str = "mbb") -> dict[str, An
         hs = int(play.get("homeScore", final_home_score) or 0)
         aws = int(play.get("awayScore", final_away_score) or 0)
         margin = abs(hs - aws)
+
+        total_scored_plays += 1
+        if margin <= 9:
+            plays_within_9 += 1
 
         home_def = max(0, aws - hs)
         away_def = max(0, hs - aws)
@@ -178,6 +185,7 @@ def score_true_game(summary: dict[str, Any], sport: str = "mbb") -> dict[str, An
 
     final_margin = abs(final_home_score - final_away_score)
     min_margin_last_2m = min(margins_last_2m) if margins_last_2m else final_margin
+    comp_pct = (plays_within_9 / total_scored_plays) if total_scored_plays > 0 else 0.0
 
     # 1. Last-2-minute closeness (C_2m)
     if any_ot or min_margin_last_2m <= 2:
@@ -225,39 +233,48 @@ def score_true_game(summary: dict[str, Any], sport: str = "mbb") -> dict[str, An
         d_bo -= 1.5
     d_bo = max(0.0, min(3.0, d_bo))
 
-    base_score = c_2m + b_cb + b_lc + b_end + p_tb
-    damp_factor = 0.25 + 0.75 * (d_bo / 3.0)
-    raw_score = base_score * damp_factor
-    clamped_raw = max(0.0, raw_score)
-
-    has_big_drama = (
-        any_ot
-        or ranked_upset_miss_triggered
-        or clutch_shot_count >= 2
-        or winner_max_deficit >= 15
-    )
-    stayed_close_last_2m = any_ot or (min_margin_last_2m <= 5)
-    if has_big_drama:
-        ceiling = 10.0
-    elif stayed_close_last_2m:
-        ceiling = 8.9
-    else:
-        ceiling = 8.0
-    true_game_score = round(min(ceiling, clamped_raw), 1)
+    is_blowout = final_margin >= 20 and not any_ot and min_margin_last_2m > 5
 
     highlights: list[str] = []
-    if any_ot:
-        highlights.append("OT")
-    if winner_max_deficit >= 15:
-        highlights.append(f"{winner_max_deficit}-pt comeback")
-    if late_lead_changes >= 3:
-        highlights.append(f"{late_lead_changes} late lead changes")
-    if clutch_shot_count:
-        highlights.append(f"{clutch_shot_count} final-10s clutch shot(s)")
-    if ranked_upset_miss_triggered:
-        highlights.append("ranked upset survival miss")
-    if d_bo < 3.0:
-        highlights.append(f"blowout dampener ({d_bo:.1f}/3.0)")
+    if is_blowout:
+        # 0.0 to 2.9 sliding scale based on percentage of plays within single digits
+        true_game_score = round(min(2.9, comp_pct * 2.9), 1)
+        ceiling = 2.9
+        highlights.append(f"single digits {comp_pct * 100:.0f}% of game")
+    else:
+        # 3.0 to 10.0 scale for competitive/drama games
+        base_score = c_2m + b_cb + b_lc + b_end + p_tb
+        damp_factor = 0.25 + 0.75 * (d_bo / 3.0)
+        raw_score = base_score * damp_factor
+
+        has_big_drama = (
+            any_ot
+            or ranked_upset_miss_triggered
+            or clutch_shot_count >= 2
+            or winner_max_deficit >= 15
+        )
+        stayed_close_last_2m = any_ot or (min_margin_last_2m <= 5)
+        if has_big_drama:
+            ceiling = 10.0
+        elif stayed_close_last_2m:
+            ceiling = 8.9
+        else:
+            ceiling = 8.0
+
+        true_game_score = round(min(ceiling, max(3.0, raw_score)), 1)
+
+        if any_ot:
+            highlights.append("OT")
+        if winner_max_deficit >= 15:
+            highlights.append(f"{winner_max_deficit}-pt comeback")
+        if late_lead_changes >= 3:
+            highlights.append(f"{late_lead_changes} late lead changes")
+        if clutch_shot_count:
+            highlights.append(f"{clutch_shot_count} final-10s clutch shot(s)")
+        if ranked_upset_miss_triggered:
+            highlights.append("ranked upset survival miss")
+        if d_bo < 3.0:
+            highlights.append(f"blowout dampener ({d_bo:.1f}/3.0)")
 
     return {
         "trueGameScore": true_game_score,
@@ -277,6 +294,7 @@ def score_true_game(summary: dict[str, Any], sport: str = "mbb") -> dict[str, An
             "lateLeadChanges": late_lead_changes,
             "anyOvertime": any_ot,
             "rankedUpsetMiss": ranked_upset_miss_triggered,
+            "pctWithin9": round(comp_pct, 3),
         },
         "highlights": highlights,
     }
