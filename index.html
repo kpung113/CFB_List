@@ -114,6 +114,20 @@
     const hasConf23 = e => (e.competitions?.[0]?.competitors || []).some(
       c => String(c.team?.conferenceId || c.team?.conference?.id || '') === BOARD_CONFIG.conf23Id
     );
+    const toDateStr = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+
+    function isNextDayScored(gameDateStr, updatedAtIso) {
+      if (!gameDateStr || !/^\d{8}$/.test(gameDateStr)) return false;
+      const y = Number(gameDateStr.slice(0, 4));
+      const m = Number(gameDateStr.slice(4, 6)) - 1;
+      const day = Number(gameDateStr.slice(6, 8));
+      const gameMidnight = new Date(y, m, day);
+      const nextDayCutoff = new Date(y, m, day + 1, 0, 0, 0, 0);
+      if (Date.now() < nextDayCutoff.getTime()) return false;
+      if (!updatedAtIso) return true;
+      const updatedMs = Date.parse(updatedAtIso);
+      return Number.isFinite(updatedMs) ? updatedMs >= nextDayCutoff.getTime() : gameMidnight < new Date();
+    }
 
     // --- DATA ---
     async function loadFinalScores(force = false) {
@@ -122,11 +136,16 @@
         const res = await fetch(`${BOARD_CONFIG.finalScoreUrl}?_t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) return finalScoresMap;
         const data = await res.json();
+        const updatedAt = data?.updatedAt || null;
         const map = new Map();
         for (const sport of ['mbb', 'wbb']) {
-          for (const bucket of Object.values(data?.[sport] || {})) {
+          for (const [bucketKey, bucket] of Object.entries(data?.[sport] || {})) {
+            const gameDateStr = String(bucket?.date || bucketKey || '');
+            if (!isNextDayScored(gameDateStr, updatedAt)) continue;
             for (const game of bucket?.games || []) {
-              if (game?.eventId != null && !game.error) map.set(String(game.eventId), game);
+              if (game?.eventId != null && !game.error && Number.isFinite(Number(game.trueGameScore))) {
+                map.set(`${sport}:${game.eventId}`, game);
+              }
             }
           }
         }
@@ -162,7 +181,7 @@
         isConf23, hasRanked, isPriority: isConf23 || hasRanked,
         tv: comp.broadcasts?.[0]?.names?.[0] || 'TV TBD',
         gDate, rawEvent: e,
-        finalScoreData: state === 'post' ? (finalMap.get(String(e.id)) || null) : null
+        finalScoreData: state === 'post' ? (finalMap.get(`${currentSport}:${e.id}`) || null) : null
       };
     }
 
@@ -176,7 +195,7 @@
         const finalMap = await loadFinalScores(force);
         const d = new Date();
         d.setDate(d.getDate() + dayOffset);
-        const dateStr = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+        const dateStr = toDateStr(d);
         const res = await fetch(
           `https://site.api.espn.com/apis/site/v2/sports/basketball/${sportSlug()}/scoreboard?groups=50&limit=600&dates=${dateStr}&_t=${Date.now()}`,
           { cache: 'no-store' }
@@ -235,7 +254,7 @@
 
     function getFinalScoreNumber(g) {
       const val = Number(g.finalScoreData?.trueGameScore);
-      return Number.isFinite(val) ? val : Infinity;
+      return Number.isFinite(val) ? val : null;
     }
 
     function sortBucket(bucket, startRank = 1) {
@@ -243,14 +262,19 @@
       bucket.live.forEach((g, i) => { g.liveRank = startRank + i; });
       bucket.upcoming.sort((a, b) => a.gDate - b.gDate);
       bucket.finals.sort((a, b) => {
-        const scoreDiff = getFinalScoreNumber(b) - getFinalScoreNumber(a);
-        if (scoreDiff !== 0) return scoreDiff;
+        const aScore = getFinalScoreNumber(a);
+        const bScore = getFinalScoreNumber(b);
+        if (aScore !== null && bScore !== null && aScore !== bScore) return bScore - aScore;
+        if (aScore !== null && bScore === null) return -1;
+        if (aScore === null && bScore !== null) return 1;
+
         if (a.isUpset !== b.isUpset) return a.isUpset ? -1 : 1;
         if (a.isUpset && b.isUpset && a.upsetDefeatedRank !== b.upsetDefeatedRank) return a.upsetDefeatedRank - b.upsetDefeatedRank;
-        if (dayOffset === 0 || dayOffset === -1) {
-          const d = getTopRankNumber(a) - getTopRankNumber(b);
-          if (d !== 0) return d;
-        }
+
+        const aRank = getTopRankNumber(a);
+        const bRank = getTopRankNumber(b);
+        if (aRank !== bRank) return aRank - bRank;
+
         return a.gDate - b.gDate;
       });
     }
@@ -332,7 +356,7 @@
         if (g.isUpset) badgeHtml += `<span class="upset-pill">UPSET</span>`;
       }
 
-card.innerHTML = `
+      card.innerHTML = `
         <div class="left-col">${badgeHtml}<span class="tv-text">${g.tv}</span></div>
         <div class="matchup-col">
           <div class="team-score-row">
