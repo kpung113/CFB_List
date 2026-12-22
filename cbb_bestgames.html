@@ -32,7 +32,7 @@
 
     body {
       margin: 0;
-      padding: 24px 16px 56px;
+      padding: 8px 10px 24px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -125,7 +125,7 @@
     }
 
     .wrap {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
     }
 
@@ -134,17 +134,16 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 6px;
+      margin-bottom: 8px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
+      padding-bottom: 6px;
     }
 
     .header-left {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .menu-btn {
@@ -154,8 +153,8 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      width: 22px;
-      height: 18px;
+      width: 20px;
+      height: 15px;
       padding: 0;
       z-index: 101;
     }
@@ -170,28 +169,28 @@
 
     h1 {
       margin: 0;
-      font-size: 1.35rem;
-      letter-spacing: -0.01em;
+      font-size: 1.05rem;
+      font-weight: 800;
     }
 
     .meta {
-      font-size: 0.85rem;
+      font-size: 0.72rem;
       color: var(--muted);
     }
 
     .toggle-group {
       display: flex;
-      gap: 6px;
+      gap: 4px;
     }
 
     .sport-toggle {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--toggle-active);
-      font-size: 0.8rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 8px;
+      padding: 3px 8px;
+      border-radius: 6px;
       cursor: pointer;
     }
 
@@ -202,76 +201,91 @@
     }
 
     .section-header {
-      font-size: 0.82rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--toggle-active);
-      margin: 18px 0 10px;
-      padding-bottom: 4px;
+      margin: 8px 0 4px;
+      padding-bottom: 2px;
       border-bottom: 1px solid var(--border);
     }
 
     .list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 4px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      border-left: 3px solid var(--accent);
+      border-radius: 7px;
+      padding: 5px 8px;
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
     }
 
-    .card-top {
+    .meta-col {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.82rem;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .date-txt {
+      font-size: 0.62rem;
       color: var(--muted);
+      line-height: 1.1;
+      white-space: nowrap;
     }
 
     .score-pill {
       background: var(--accent-soft);
       color: var(--accent);
       border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 999px;
-      padding: 2px 10px;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 0.64rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
+      line-height: 1.15;
       white-space: nowrap;
     }
 
-    .matchup-row {
+    .matchup-col {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 1px;
+      min-width: 0;
     }
 
     .team-line {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
-      font-size: 1.02rem;
-      line-height: 1.3;
+      gap: 6px;
+      font-size: 0.8rem;
+      line-height: 1.15;
+      min-width: 0;
     }
 
     .team-name {
       display: flex;
       align-items: baseline;
-      gap: 6px;
+      gap: 4px;
       min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .rank {
-      font-size: 0.78rem;
+      font-size: 0.68rem;
       font-weight: 700;
       color: var(--accent);
       flex-shrink: 0;
@@ -290,51 +304,51 @@
     .pts {
       font-variant-numeric: tabular-nums;
       flex-shrink: 0;
+      font-size: 0.8rem;
     }
 
-    .card-actions {
+    .reason-line {
+      font-size: 0.63rem;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.15;
+      margin-top: 1px;
+    }
+
+    .action-col {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 2px;
+      flex-shrink: 0;
     }
 
     .gamecast-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 8px;
+      padding: 3px 7px;
+      border-radius: 5px;
       background: var(--surface-2);
       color: var(--link);
       border: 1px solid var(--link-border);
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.66rem;
       font-weight: 600;
+      white-space: nowrap;
     }
 
     .gamecast-btn:hover {
       background: rgba(96, 165, 250, 0.14);
     }
 
-    .reasons {
-      margin: 0;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 0.9rem;
-      color: #cbd5e1;
-    }
-
     .empty, .error {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 20px;
+      border-radius: 8px;
+      padding: 10px 12px;
       text-align: center;
       color: var(--muted);
+      font-size: 0.78rem;
     }
   </style>
 </head>
@@ -365,11 +379,11 @@
     let classicsData = null;
     let currentSport = "mbb";
 
-    function formatDate(yyyymmdd) {
+    function formatShortDate(yyyymmdd) {
       if (!yyyymmdd || !/^\d{8}$/.test(String(yyyymmdd))) return yyyymmdd || "";
       const s = String(yyyymmdd);
       const d = new Date(Number(s.slice(0, 4)), Number(s.slice(4, 6)) - 1, Number(s.slice(6, 8)));
-      return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      return d.toLocaleDateString("en-US", { month: "numeric", day: "numeric" });
     }
 
     function getRank(game, side) {
@@ -398,38 +412,20 @@
       );
     }
 
-    function buildReasons(game) {
-      const reasons = [];
+    function buildTopReason(game) {
       const highlights = Array.isArray(game.highlights) ? game.highlights : [];
       const metrics = game.metrics || {};
       const breakdown = game.breakdown || {};
 
       for (const h of highlights) {
-        if (h && !h.toLowerCase().includes("blowout dampener")) {
-          reasons.push(h);
-        }
+        if (h && !h.toLowerCase().includes("blowout dampener")) return h;
       }
-
-      if (metrics.anyOvertime && !reasons.some(r => r.toLowerCase().includes("ot"))) {
-        reasons.push("Went to overtime");
-      }
-      if (Number(metrics.winnerMaxDeficit) >= 8 && !reasons.some(r => r.includes("comeback"))) {
-        reasons.push(`Overcame a ${metrics.winnerMaxDeficit}-point deficit`);
-      }
-      if (Number(metrics.lateLeadChanges) > 0 && !reasons.some(r => r.includes("lead change"))) {
-        reasons.push(`${metrics.lateLeadChanges} lead changes in the final 5 minutes`);
-      }
-      if (Number(metrics.minMarginLast2m) <= 3) {
-        reasons.push(`Within ${metrics.minMarginLast2m} points in the final 2 minutes`);
-      }
-      if (Number(breakdown.p_tb) >= 0.3) {
-        reasons.push("Ranked/conference showcase matchup");
-      }
-
-      if (!reasons.length) {
-        reasons.push("High-leverage finish and strong true game score");
-      }
-      return reasons;
+      if (metrics.anyOvertime) return "Went to overtime";
+      if (Number(metrics.winnerMaxDeficit) >= 8) return `Overcame ${metrics.winnerMaxDeficit}-pt deficit`;
+      if (Number(metrics.lateLeadChanges) > 0) return `${metrics.lateLeadChanges} late lead changes`;
+      if (Number(metrics.minMarginLast2m) <= 3) return `Within ${metrics.minMarginLast2m} pts late`;
+      if (Number(breakdown.p_tb) >= 0.3) return "Showcase matchup";
+      return "High-leverage finish";
     }
 
     function renderTeamLine(name, score, rank, isWinner) {
@@ -458,30 +454,25 @@
         const homeRank = getRank(g, "home");
 
         const gamecastUrl = `https://www.espn.com/${slug}/game/_/gameId/${encodeURIComponent(g.eventId)}`;
-        const reasons = buildReasons(g);
+        const topReason = buildTopReason(g);
         const scoreVal = Number(g.trueGameScore ?? 0).toFixed(1);
 
         return `
           <article class="card">
-            <div class="card-top">
-              <span>${escapeHtml(formatDate(g.date))}</span>
-              <span class="score-pill">TGS ${scoreVal}</span>
+            <div class="meta-col">
+              <span class="score-pill">${scoreVal}</span>
+              <span class="date-txt">${escapeHtml(formatShortDate(g.date))}</span>
             </div>
 
-            <div class="matchup-row">
+            <div class="matchup-col">
               ${renderTeamLine(g.awayTeam, awayScore, awayRank, awayWon)}
               ${renderTeamLine(g.homeTeam, homeScore, homeRank, homeWon)}
+              <div class="reason-line" title="${escapeHtml(topReason)}">${escapeHtml(topReason)}</div>
             </div>
 
-            <div class="card-actions">
-              <a class="gamecast-btn" href="${gamecastUrl}" target="_blank" rel="noopener noreferrer">
-                highlights
-              </a>
+            <div class="action-col">
+              <a class="gamecast-btn" href="${gamecastUrl}" target="_blank" rel="noopener noreferrer">Box</a>
             </div>
-
-            <ul class="reasons">
-              ${reasons.map(r => `<li>${escapeHtml(r)}</li>`).join("")}
-            </ul>
           </article>
         `;
       }).join("");
