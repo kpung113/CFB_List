@@ -128,25 +128,34 @@ def normalize_prev_player(p):
 
 
 def extract_prev_rosters_map(prev_data):
-    """Handle dict, wrapped dict, or list-of-team shapes for prev_season_rosters.json."""
+    """Handle dict, wrapped dict, player-ID dict, or list shapes for prev_season_rosters.json."""
     raw_map = None
+    working = prev_data
 
-    if isinstance(prev_data, dict):
-        for key in ("rosters", "teams", "data"):
-            val = prev_data.get(key)
+    if isinstance(working, dict):
+        for key in ("rosters", "teams", "data", "season_rosters", "by_team"):
+            val = working.get(key)
             if isinstance(val, dict):
                 raw_map = val
                 break
             if isinstance(val, list):
-                prev_data = val
+                working = val
                 break
         if raw_map is None:
-            raw_map = prev_data
+            raw_map = working
 
     if isinstance(raw_map, dict):
         cleaned = {}
         skipped_non_list = 0
         for team, players in raw_map.items():
+            if isinstance(players, dict):
+                # Support nested {player_id: player_obj} or {players: [...]}
+                if isinstance(players.get("players"), list):
+                    players = players["players"]
+                elif isinstance(players.get("roster"), list):
+                    players = players["roster"]
+                else:
+                    players = list(players.values())
             if not isinstance(players, list):
                 skipped_non_list += 1
                 continue
@@ -155,31 +164,53 @@ def extract_prev_rosters_map(prev_data):
                 cleaned[str(team).strip()] = norm_players
         if cleaned:
             if skipped_non_list:
-                print(f"Note: skipped {skipped_non_list} non-list top-level entries in prev JSON.")
+                print(
+                    f"Note: skipped {skipped_non_list} non-list top-level entries in prev JSON."
+                )
             return cleaned
 
-    if isinstance(prev_data, list):
+    if isinstance(working, list):
         grouped = defaultdict(list)
-        for item in prev_data:
+        for item in working:
             if not isinstance(item, dict):
                 continue
+            nested = (
+                item.get("players")
+                or item.get("roster")
+                or item.get("athletes")
+                or item.get("members")
+            )
             team = (
                 item.get("team")
                 or item.get("school")
                 or item.get("name")
                 or item.get("Team")
+                or item.get("teamName")
+                or item.get("team_name")
                 or ""
             ).strip()
-            players = item.get("players") or item.get("roster") or item.get("athletes") or []
-            if team and isinstance(players, list):
-                for p in players:
+            if isinstance(nested, dict):
+                nested = list(nested.values())
+            if isinstance(nested, list) and team:
+                for p in nested:
                     np = normalize_prev_player(p)
                     if np:
                         grouped[team].append(np)
+                continue
+            if team:
+                np = normalize_prev_player(item)
+                if np:
+                    grouped[team].append(np)
         if grouped:
             return dict(grouped)
 
-    raise ValueError("Unrecognized structure in prev_season_rosters.json")
+    if isinstance(working, dict):
+        info = f"dict keys={list(working.keys())[:10]}"
+    elif hasattr(working, "__len__"):
+        info = f"type={type(working).__name__}, len={len(working)}"
+    else:
+        info = f"type={type(working).__name__}"
+    raise ValueError(f"Unrecognized structure in prev_season_rosters.json ({info})")
 
 
 def player_keys(player):
