@@ -1,0 +1,43 @@
+name: Fetch Previous Season Rosters
+
+on:
+  workflow_dispatch:
+    inputs:
+      season:
+        description: "Ending year of season (e.g., 2026 for 2025-26)"
+        required: false
+        default: "2026"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-rosters:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run roster script
+        env:
+          CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
+          CBBD_SEASON: ${{ inputs.season || '2026' }}
+        run: python class_year_roster.py
+
+      - name: Commit updated rosters JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Update prev_season_rosters.json"
+            git push
+          fi
