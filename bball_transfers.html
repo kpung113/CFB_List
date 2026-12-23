@@ -477,12 +477,19 @@
               fromStr.includes(q)
             );
           })
+
           .sort((a, b) => {
-            const oa = STATUS_ORDER[a.cls.status] ?? 9;
-            const ob = STATUS_ORDER[b.cls.status] ?? 9;
-            if (oa !== ob) return oa - ob;
-            return (a.p.name || "").localeCompare(b.p.name || "");
-          });
+  const oa = STATUS_ORDER[a.cls.status] ?? 9;
+  const ob = STATUS_ORDER[b.cls.status] ?? 9;
+  if (oa !== ob) return oa - ob;
+
+  const ya = Number.isFinite(a.cls.years) ? a.cls.years : -1;
+  const yb = Number.isFinite(b.cls.years) ? b.cls.years : -1;
+  if (ya !== yb) return yb - ya; // descending: 4 yrs, 2 yrs, 1 yr, then missing
+
+  return (a.p.name || "").localeCompare(b.p.name || "");
+});
+
 
         const teamTransfers = rows.filter((r) => r.cls.status === "transfer").length;
         const teamReturning = rows.filter((r) => r.cls.status === "returning").length;
