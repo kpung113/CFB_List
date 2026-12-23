@@ -239,7 +239,7 @@
     </div>
 
     <div class="notice">
-      Classifications use <code>startSeason</code> / <code>endSeason</code> span math (Freshman, Sophomore, Junior, Senior, Super Senior) and mark non-transfers with <code>endSeason == startSeason</code> as New. Ordered Returning → Transfer → New.
+      Tenure reflects years with the current school from <code>startSeason</code> / <code>endSeason</code> (non-transfers with <code>endSeason == startSeason</code> are marked New). Transfers without a school span show <code>—</code> so prior-school years aren't guessed. Ordered Returning → Transfer → New.
     </div>
 
     <div class="controls">
@@ -256,7 +256,7 @@
         <option value="new">New only</option>
       </select>
       <select id="team-select"><option value="">All matching teams</option></select>
-      <input id="search" type="search" placeholder="Filter player, class, or prior school…" />
+      <input id="search" type="search" placeholder="Filter player, tenure, or prior school…" />
       <label class="btn" for="file-rosters">Load Rosters JSON</label>
       <input id="file-rosters" type="file" accept=".json" />
       <label class="btn" for="file-transfers">Load Transfers JSON</label>
@@ -293,14 +293,6 @@
       "Ole Miss Rebels": "Ole Miss",
       "Texas A&M Aggies": "Texas A&M",
       "UConn Huskies": "UConn"
-    };
-
-    const CLASS_LABELS = {
-      1: "Freshman",
-      2: "Sophomore",
-      3: "Junior",
-      4: "Senior",
-      5: "Super Senior"
     };
 
     const STATUS_ORDER = {
@@ -367,23 +359,36 @@
         .join("/");
     }
 
-    function getPlayerClassification(player, isTransfer) {
-      const start = Number.isFinite(Number(player.startSeason)) ? Number(player.startSeason) : null;
-      const end = Number.isFinite(Number(player.endSeason)) ? Number(player.endSeason) : null;
+    function formatTenureYears(years) {
+      if (!Number.isFinite(years) || years < 1) return "—";
+      return years === 1 ? "1 yr" : `${years} yrs`;
+    }
+
+    function getPlayerClassification(player, transferRow) {
+      const isTransfer = Boolean(transferRow);
+      const src = transferRow || {};
+
+      const startRaw = player.startSeason ?? src.startSeason ?? src.start_season;
+      const endRaw = player.endSeason ?? src.endSeason ?? src.end_season;
+      const start = Number.isFinite(Number(startRaw)) ? Number(startRaw) : null;
+      const end = Number.isFinite(Number(endRaw)) ? Number(endRaw) : null;
 
       let years = null;
-      let label = "—";
       let isNewBySpan = false;
 
       if (start != null && end != null && end >= start) {
         years = end - start + 1;
-        label = years >= 5 ? "Super Senior" : (CLASS_LABELS[years] || `${years}yr`);
         isNewBySpan = end === start;
-      } else if (start != null && end == null) {
-        isNewBySpan = start >= 2027;
+      } else if (start != null && end == null && start >= 2027) {
+        isNewBySpan = true;
+        years = 1;
       }
 
       const status = isTransfer ? "transfer" : (isNewBySpan ? "new" : "returning");
+      const label = isTransfer
+        ? (years ? `${formatTenureYears(years)} (TR)` : "—")
+        : formatTenureYears(years);
+
       return { status, label, years, start, end };
     }
 
@@ -459,7 +464,7 @@
         const rows = rawPlayers
           .map((p) => {
             const tr = matchTransfer(t.name, p, lookup);
-            const cls = getPlayerClassification(p, Boolean(tr));
+            const cls = getPlayerClassification(p, tr);
             return { p, tr, cls };
           })
           .filter(({ p, tr, cls }) => {
@@ -516,7 +521,7 @@
               <div class="meta">${teamReturning} RET • ${teamTransfers} TR • ${teamNew} NEW</div>
             </div>
             <table>
-              <thead><tr><th>Player</th><th>Pos</th><th>Class</th><th>Status</th><th>From / Span</th></tr></thead>
+              <thead><tr><th>Player</th><th>Pos</th><th>Tenure</th><th>Status</th><th>From / Span</th></tr></thead>
               <tbody>${bodyHtml || `<tr><td colspan="5" class="meta">No matching players</td></tr>`}</tbody>
             </table>
           </article>
