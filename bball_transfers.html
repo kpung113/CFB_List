@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>2027 Basketball Transfers &amp; Rosters</title>
+  <title>CFB_List • 2027 Basketball Transfers &amp; Rosters</title>
   <style>
     :root {
       --bg: #0c0f14;
@@ -247,7 +247,7 @@
     </div>
 
     <div class="notice">
-      Classifications use <code>startSeason</code> / <code>endSeason</code> span math (1 yr = Freshman, 2 = Sophomore, 3 = Junior, 4 = Senior, 5+ = Super Senior) and mark non-transfers with <code>endSeason == startSeason</code> as New. Men’s/Women’s toggle remains UI-only until split feeds exist.
+      Classifications use <code>startSeason</code> / <code>endSeason</code> span math (1 yr = Freshman, 2 = Sophomore, 3 = Junior, 4 = Senior, 5+ = Super Senior) and mark non-transfers with <code>endSeason == startSeason</code> as New. Rows are ordered Returning → Transfer → New.
     </div>
 
     <div class="controls">
@@ -313,6 +313,31 @@
       5: "Super Senior"
     };
 
+    const STATUS_ORDER = {
+      returning: 0,
+      transfer: 1,
+      new: 2
+    };
+
+    const POS_MAP = {
+      "f": "F",
+      "forward": "F",
+      "g": "G",
+      "guard": "G",
+      "c": "C",
+      "center": "C",
+      "pf": "PF",
+      "power forward": "PF",
+      "sf": "SF",
+      "small forward": "SF",
+      "sg": "SG",
+      "shooting guard": "SG",
+      "pg": "PG",
+      "point guard": "PG",
+      "cg": "CG",
+      "combo guard": "CG"
+    };
+
     let rostersData = null;
     let transfersData = null;
 
@@ -335,6 +360,16 @@
     dysBtn.addEventListener("click", () => applyDys(!document.body.classList.contains("dyslexic")));
 
     const normTeam = (t) => ALIASES[(t || "").trim()] || (t || "").trim();
+
+    function formatPos(rawPos) {
+      const key = (rawPos || "").trim().toLowerCase();
+      if (!key) return "—";
+      if (POS_MAP[key]) return POS_MAP[key];
+      return key
+        .split(/[\s/-]+/)
+        .map((part) => POS_MAP[part] || part.toUpperCase())
+        .join("/");
+    }
 
     function getPlayerClassification(player, isTransfer) {
       const start = Number.isFinite(Number(player.startSeason)) ? Number(player.startSeason) : null;
@@ -431,7 +466,7 @@
             const cls = getPlayerClassification(p, Boolean(tr));
             return { p, tr, cls };
           })
-          .filter(({ p, tr, cls }) => {
+          .filter(({ tr, cls }) => {
             if (statusFilter && cls.status !== statusFilter) return false;
             if (!q) return true;
             const fromStr = tr ? (tr.from_teams || []).join(", ").toLowerCase() : "";
@@ -440,6 +475,12 @@
               cls.label.toLowerCase().includes(q) ||
               fromStr.includes(q)
             );
+          })
+          .sort((a, b) => {
+            const oa = STATUS_ORDER[a.cls.status] ?? 9;
+            const ob = STATUS_ORDER[b.cls.status] ?? 9;
+            if (oa !== ob) return oa - ob;
+            return (a.p.name || "").localeCompare(b.p.name || "");
           });
 
         const teamTransfers = rows.filter((r) => r.cls.status === "transfer").length;
@@ -457,14 +498,13 @@
             : cls.status === "new"
               ? `<span class="badge badge-new">New</span>`
               : `<span class="badge badge-ret">Returning</span>`;
-          const spanNote = cls.years ? ` <span class="meta">(${cls.years}y)</span>` : "";
           const origin = tr
             ? `${(tr.from_teams || []).join(", ")}`
             : (cls.start != null && cls.end != null ? `${cls.start}–${cls.end}` : "—");
           return `<tr>
             <td>${p.name || ""}</td>
-            <td>${p.position || ""}</td>
-            <td>${cls.label}${spanNote}</td>
+            <td>${formatPos(p.position)}</td>
+            <td>${cls.label}</td>
             <td>${badge}</td>
             <td class="meta">${origin}</td>
           </tr>`;
@@ -477,7 +517,7 @@
                 <div class="team-name">${t.name}</div>
                 <div class="meta">${t.conf || (SEC_TEAMS.has(t.name) ? "SEC" : "Top 25")}</div>
               </div>
-              <div class="meta">${teamTransfers} TR • ${teamReturning} RET • ${teamNew} NEW</div>
+              <div class="meta">${teamReturning} RET • ${teamTransfers} TR • ${teamNew} NEW</div>
             </div>
             <table>
               <thead><tr><th>Player</th><th>Pos</th><th>Class</th><th>Status</th><th>From / Span</th></tr></thead>
