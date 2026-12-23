@@ -1,6 +1,8 @@
 import argparse
+import email.utils
 import json
 import os
+import random
 import re
 import time
 import urllib.error
@@ -30,7 +32,6 @@ def extract_player_name(player: dict[str, Any]) -> str:
 
 
 def player_lookup_keys(player: dict[str, Any]) -> list[tuple[str, str]]:
-    """Returns ordered (match_type, key) pairs: id -> sourceId -> name."""
     keys: list[tuple[str, str]] = []
     if player.get("id") is not None and str(player["id"]).strip():
         keys.append(("id", f"id:{str(player['id']).strip()}"))
@@ -42,31 +43,71 @@ def player_lookup_keys(player: dict[str, Any]) -> list[tuple[str, str]]:
     return keys
 
 
-def fetch_json(path: str, params: dict[str, Any] | None = None, api_key: str | None = None) -> Any:
+def _parse_retry_after(header_val: str | None) -> float | None:
+    if not header_val:
+        return None
+    header_val = header_val.strip()
+    try:
+        return max(0.0, float(header_val))
+    except ValueError:
+        try:
+            dt = email.utils.parsedate_to_datetime(header_val)
+            return max(0.0, dt.timestamp() - time.time())
+        except Exception:
+            return None
+
+
+def fetch_json(
+    path: str,
+    params: dict[str, Any] | None = None,
+    api_key: str | None = None,
+    max_retries: int = 6,
+    base_delay: float = 3.0,
+    max_delay: float = 90.0,
+    min_request_interval: float = 0.0,
+    last_request_ts: list[float] | None = None,
+) -> Any:
+    if min_request_interval > 0 and last_request_ts is not None:
+        elapsed = time.monotonic() - last_request_ts[0]
+        if elapsed < min_request_interval:
+            time.sleep(min_request_interval - elapsed)
+
     query = f"?{urllib.parse.urlencode(params)}" if params else ""
     url = f"{BASE_URL}{path}{query}"
     headers = {"Accept": "application/json"}
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
 
-    req = urllib.request.Request(url, headers=headers)
-    for attempt in range(3):
+    retryable_codes = {408, 429, 500, 502, 503, 504}
+
+    for attempt in range(max_retries + 1):
+        if last_request_ts is not None:
+            last_request_ts[0] = time.monotonic()
+        req = urllib.request.Request(url, headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=30) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
-            if exc.code in (429, 500, 502, 503, 504) and attempt < 2:
-                time.sleep(2 ** attempt)
-                continue
-            raise RuntimeError(f"HTTP {exc.code} for {url}") from exc
+            if exc.code not in retryable_codes or attempt == max_retries:
+                raise RuntimeError(f"HTTP {exc.code} for {url} after {attempt + 1} attempt(s)") from exc
+
+            retry_after = _parse_retry_after(exc.headers.get("Retry-After") if exc.headers else None)
+            exp_delay = min(max_delay, base_delay * (2 ** attempt))
+            jitter = random.uniform(0.0, min(5.0, exp_delay * 0.35))
+            sleep_for = retry_after if retry_after is not None else (exp_delay + jitter)
+            sleep_for = min(max_delay, sleep_for)
+            print(f"[retry] HTTP {exc.code} on {path} (attempt {attempt + 1}/{max_retries}); sleeping {sleep_for:.1f}s")
+            time.sleep(sleep_for)
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+            if attempt == max_retries:
+                raise RuntimeError(f"Request failed for {url}: {exc}") from exc
+            exp_delay = min(max_delay, base_delay * (2 ** attempt))
+            sleep_for = exp_delay + random.uniform(0.0, 2.0)
+            print(f"[retry] {type(exc).__name__} on {path} (attempt {attempt + 1}/{max_retries}); sleeping {sleep_for:.1f}s")
+            time.sleep(sleep_for)
 
 
 def extract_prior_player_teams(prior_payload: Any) -> dict[str, dict[str, str]]:
-    """
-    Maps lookup key -> prior team metadata.
-    Primary format: {"rosters": {"Team Name": [{"conference": "UAC", "players": [...]}]}}
-    Includes fallback support for list/dict shapes in case of schema variations.
-    """
     prior_map: dict[str, dict[str, str]] = {}
 
     def register_player(team_name: str, conference: str, player: dict[str, Any]) -> None:
@@ -93,36 +134,6 @@ def extract_prior_player_teams(prior_payload: Any) -> dict[str, dict[str, str]]:
                         register_player(str(team_name), conf, player)
         return prior_map
 
-    # Fallback for alternative JSON shapes
-    records: list[tuple[str, str, dict[str, Any]]] = []
-    if isinstance(prior_payload, dict):
-        team_entries = prior_payload.get("teams") or []
-        if isinstance(team_entries, list):
-            for entry in team_entries:
-                if not isinstance(entry, dict):
-                    continue
-                team_name = str(entry.get("team") or entry.get("school") or entry.get("name") or "")
-                conf = str(entry.get("conference") or "")
-                for p in entry.get("players") or entry.get("roster") or []:
-                    if isinstance(p, dict):
-                        records.append((team_name, conf, p))
-    elif isinstance(prior_payload, list):
-        for entry in prior_payload:
-            if not isinstance(entry, dict):
-                continue
-            if "players" in entry or "roster" in entry:
-                team_name = str(entry.get("team") or entry.get("school") or entry.get("name") or "")
-                conf = str(entry.get("conference") or "")
-                for p in entry.get("players") or entry.get("roster") or []:
-                    if isinstance(p, dict):
-                        records.append((team_name, conf, p))
-            else:
-                team_name = str(entry.get("team") or entry.get("school") or entry.get("previousTeam") or "")
-                records.append((team_name, str(entry.get("conference") or ""), entry))
-
-    for team_name, conf, player in records:
-        register_player(team_name, conf, player)
-
     return prior_map
 
 
@@ -135,8 +146,14 @@ def match_prior_player(
     return None, None
 
 
-def get_top_25_teams(season: int, poll_type: str, api_key: str | None) -> set[str]:
-    rankings = fetch_json("/rankings", {"season": season, "pollType": poll_type}, api_key)
+def get_top_25_teams(season: int, poll_type: str, api_key: str | None, pace: list[Any]) -> set[str]:
+    rankings = fetch_json(
+        "/rankings",
+        {"season": season, "pollType": poll_type},
+        api_key=api_key,
+        min_request_interval=pace[0],
+        last_request_ts=pace[1],
+    )
     if not isinstance(rankings, list) or not rankings:
         return set()
 
@@ -160,9 +177,15 @@ def get_top_25_teams(season: int, poll_type: str, api_key: str | None) -> set[st
     return top_25
 
 
-def get_target_teams(season: int, poll_type: str, api_key: str | None) -> list[dict[str, Any]]:
-    teams = fetch_json("/teams", {"season": season}, api_key)
-    top_25 = get_top_25_teams(season, poll_type, api_key)
+def get_target_teams(season: int, poll_type: str, api_key: str | None, pace: list[Any]) -> list[dict[str, Any]]:
+    teams = fetch_json(
+        "/teams",
+        {"season": season},
+        api_key=api_key,
+        min_request_interval=pace[0],
+        last_request_ts=pace[1],
+    )
+    top_25 = get_top_25_teams(season, poll_type, api_key, pace)
 
     selected: dict[str, dict[str, Any]] = {}
     for t in teams if isinstance(teams, list) else []:
@@ -183,18 +206,21 @@ def get_target_teams(season: int, poll_type: str, api_key: str | None) -> list[d
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Fetch current SEC & Top 25 rosters and detect transfers.")
-    parser.add_argument("--season", type=int, default=2027, help="Season year (e.g., 2027 for 2026-27)")
-    parser.add_argument("--poll-type", default="ap", help="Poll type for Top 25 filter (default: ap)")
-    parser.add_argument("--prior-file", default="previousseasonrosters.json", help="Path to prior season JSON")
-    parser.add_argument("--rosters-out", default="current_rosters.json", help="Output path for filtered rosters")
-    parser.add_argument("--transfers-out", default="transfers.json", help="Output path for detected transfers")
+    parser.add_argument("--season", type=int, default=2027)
+    parser.add_argument("--poll-type", default="ap")
+    parser.add_argument("--prior-file", default="prev_season_rosters.json")
+    parser.add_argument("--rosters-out", default="current_rosters.json")
+    parser.add_argument("--transfers-out", default="transfers.json")
+    parser.add_argument("--request-delay", type=float, default=0.5, help="Minimum seconds between API calls")
     args = parser.parse_args()
 
     api_key = os.getenv("CBBD_API_KEY")
     prior_payload = json.loads(Path(args.prior_file).read_text(encoding="utf-8"))
     prior_map = extract_prior_player_teams(prior_payload)
 
-    target_teams = get_target_teams(args.season, args.poll_type, api_key)
+    pace: list[Any] = [args.request_delay, [-1e9]]
+    target_teams = get_target_teams(args.season, args.poll_type, api_key, pace)
+
     current_rosters: list[dict[str, Any]] = []
     transfers: list[dict[str, Any]] = []
     match_counts = {"id": 0, "sourceId": 0, "name": 0, "unmatched": 0}
@@ -204,7 +230,9 @@ def main() -> None:
         roster_data = fetch_json(
             "/teams/roster",
             {"season": args.season, "team": team_name},
-            api_key,
+            api_key=api_key,
+            min_request_interval=pace[0],
+            last_request_ts=pace[1],
         )
         players = roster_data if isinstance(roster_data, list) else roster_data.get("players", [])
 
@@ -222,7 +250,7 @@ def main() -> None:
             prior_team = prior["team"] if prior else None
             is_transfer = bool(prior_team and normalize_team(prior_team) != normalize_team(team_name))
 
-            player_record = {
+            normalized_players.append({
                 "id": p.get("id"),
                 "sourceId": p.get("sourceId"),
                 "name": full_name,
@@ -233,8 +261,7 @@ def main() -> None:
                 "previous_team": prior_team if is_transfer else None,
                 "match_type": match_type if is_transfer else None,
                 "is_transfer": is_transfer,
-            }
-            normalized_players.append(player_record)
+            })
 
             if is_transfer:
                 transfers.append({
@@ -272,10 +299,7 @@ def main() -> None:
         ),
         encoding="utf-8",
     )
-    print(
-        f"Teams processed: {len(current_rosters)} | Transfers found: {len(transfers)} | "
-        f"Matches: {match_counts}"
-    )
+    print(f"Teams processed: {len(current_rosters)} | Transfers found: {len(transfers)} | Matches: {match_counts}")
 
 
 if __name__ == "__main__":
