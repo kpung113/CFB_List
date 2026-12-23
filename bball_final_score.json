@@ -8061,10 +8061,10 @@
       "401913001": {
         "eventId": "401913001",
         "date": "20261220",
-        "awayTeam": null,
-        "homeTeam": null,
-        "awayScore": null,
-        "homeScore": null,
+        "awayTeam": "UT Chattanooga",
+        "homeTeam": "Alabama",
+        "awayScore": 71,
+        "homeScore": 70,
         "trueGameScore": 9.3,
         "highlights": [
           "4 late lead changes",
