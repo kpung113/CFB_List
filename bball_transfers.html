@@ -48,6 +48,78 @@
       word-spacing: 0.1em !important;
     }
 
+    /* Shared nav.js drawer styles */
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 99;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: 0.2s;
+    }
+    .nav-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      left: -260px;
+      width: 260px;
+      height: 100vh;
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transition: 0.3s;
+      box-shadow: 4px 0 15px rgba(0, 0, 0, 0.4);
+    }
+    .nav-drawer.open { left: 0; }
+    .drawer-header {
+      padding: 14px 16px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-close {
+      background: none;
+      border: none;
+      color: var(--sub);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+    .drawer-links {
+      list-style: none;
+      padding: 8px 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer-links a {
+      padding: 12px 18px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: block;
+      border-left: 3px solid transparent;
+    }
+    .drawer-links a:hover,
+    .drawer-links a.active {
+      background: var(--card-2);
+      border-left-color: var(--accent);
+      color: var(--accent);
+    }
+
     /* Reference Header */
     header {
       display: flex;
@@ -239,7 +311,7 @@
     </div>
 
     <div class="notice">
-      Tenure reflects years with the current school from <code>startSeason</code> / <code>endSeason</code> (non-transfers with <code>endSeason == startSeason</code> are marked New). Transfers without a school span show <code>—</code> so prior-school years aren't guessed. Ordered Returning → Transfer → New.
+      Tenure reflects years with the current school from <code>startSeason</code> / <code>endSeason</code> (non-transfers with <code>endSeason == startSeason</code> are marked New). Transfers without a school span show <code>—</code> so prior-school years aren't guessed. Ordered Returning → Transfer → New, then by tenure.
     </div>
 
     <div class="controls">
@@ -477,19 +549,17 @@
               fromStr.includes(q)
             );
           })
-
           .sort((a, b) => {
-  const oa = STATUS_ORDER[a.cls.status] ?? 9;
-  const ob = STATUS_ORDER[b.cls.status] ?? 9;
-  if (oa !== ob) return oa - ob;
+            const oa = STATUS_ORDER[a.cls.status] ?? 9;
+            const ob = STATUS_ORDER[b.cls.status] ?? 9;
+            if (oa !== ob) return oa - ob;
 
-  const ya = Number.isFinite(a.cls.years) ? a.cls.years : -1;
-  const yb = Number.isFinite(b.cls.years) ? b.cls.years : -1;
-  if (ya !== yb) return yb - ya; // descending: 4 yrs, 2 yrs, 1 yr, then missing
+            const ya = Number.isFinite(a.cls.years) ? a.cls.years : -1;
+            const yb = Number.isFinite(b.cls.years) ? b.cls.years : -1;
+            if (ya !== yb) return yb - ya;
 
-  return (a.p.name || "").localeCompare(b.p.name || "");
-});
-
+            return (a.p.name || "").localeCompare(b.p.name || "");
+          });
 
         const teamTransfers = rows.filter((r) => r.cls.status === "transfer").length;
         const teamReturning = rows.filter((r) => r.cls.status === "returning").length;
@@ -542,7 +612,8 @@
       document.getElementById("kpi-transfers").textContent = totalTransfers;
       document.getElementById("kpi-new").textContent = totalNew;
     }
-async function loadDefaultFiles() {
+
+    async function loadDefaultFiles() {
       const badge = document.getElementById("update-status");
       badge.textContent = "Refreshing...";
       try {
