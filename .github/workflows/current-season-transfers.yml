@@ -1,0 +1,61 @@
+name: Current Season Transfers
+
+on:
+  schedule:
+    # Daily at 10:00 UTC (5:00 AM EST)
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+    inputs:
+      season:
+        description: "Season year (e.g., 2027 for 2026-27)"
+        required: false
+        default: "2027"
+      poll_type:
+        description: "Poll type for Top 25 filter (e.g., ap)"
+        required: false
+        default: "ap"
+      prior_file:
+        description: "Path to prior season rosters JSON"
+        required: false
+        default: "prev_season_rosters.json"
+
+permissions:
+  contents: write
+
+jobs:
+  update-transfers:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run transfer comparison script
+        env:
+          CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
+          SEASON: ${{ inputs.season || '2027' }}
+          POLL_TYPE: ${{ inputs.poll_type || 'ap' }}
+          PRIOR_FILE: ${{ inputs.prior_file || 'prev_season_rosters.json' }}
+        run: |
+          python current_season_transfers.py \
+            --season "$SEASON" \
+            --poll-type "$POLL_TYPE" \
+            --prior-file "$PRIOR_FILE" \
+            --rosters-out current_rosters.json \
+            --transfers-out transfers.json
+
+      - name: Commit updated JSON files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add current_rosters.json transfers.json
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Update current SEC/Top 25 rosters and transfers (${{ inputs.season || '2027' }})"
+            git push
+          fi
