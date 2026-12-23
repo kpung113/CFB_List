@@ -127,8 +127,19 @@ def normalize_prev_player(p):
     }
 
 
+def _coerce_player_list(val):
+    if isinstance(val, list):
+        return val
+    if isinstance(val, dict):
+        for k in ("players", "roster", "athletes", "members", "items"):
+            if isinstance(val.get(k), list):
+                return val[k]
+        return list(val.values())
+    return []
+
+
 def extract_prev_rosters_map(prev_data):
-    """Handle dict, wrapped dict, player-ID dict, or list shapes for prev_season_rosters.json."""
+    """Extract {team: [normalized_player]} from prev_season_rosters.json."""
     raw_map = None
     working = prev_data
 
@@ -146,40 +157,34 @@ def extract_prev_rosters_map(prev_data):
 
     if isinstance(raw_map, dict):
         cleaned = {}
-        skipped_non_list = 0
+        sample_info = []
         for team, players in raw_map.items():
-            if isinstance(players, dict):
-                # Support nested {player_id: player_obj} or {players: [...]}
-                if isinstance(players.get("players"), list):
-                    players = players["players"]
-                elif isinstance(players.get("roster"), list):
-                    players = players["roster"]
-                else:
-                    players = list(players.values())
-            if not isinstance(players, list):
-                skipped_non_list += 1
-                continue
-            norm_players = [np for np in (normalize_prev_player(p) for p in players) if np]
-            if norm_players:
-                cleaned[str(team).strip()] = norm_players
-        if cleaned:
-            if skipped_non_list:
-                print(
-                    f"Note: skipped {skipped_non_list} non-list top-level entries in prev JSON."
+            team_label = str(team).strip()
+            if isinstance(players, dict) and players.get("team"):
+                team_label = str(players["team"]).strip()
+            player_list = _coerce_player_list(players)
+            if len(sample_info) < 3:
+                sample_info.append(
+                    f"{team!r} -> {type(players).__name__} (len={len(player_list) if hasattr(player_list, '__len__') else 'n/a'})"
                 )
+            norm_players = [
+                np for np in (normalize_prev_player(p) for p in player_list) if np
+            ]
+            if norm_players:
+                cleaned[team_label] = norm_players
+        if cleaned:
             return cleaned
+        raise ValueError(
+            "rosters dict yielded 0 normalized players; samples: "
+            + "; ".join(sample_info)
+        )
 
     if isinstance(working, list):
         grouped = defaultdict(list)
         for item in working:
             if not isinstance(item, dict):
                 continue
-            nested = (
-                item.get("players")
-                or item.get("roster")
-                or item.get("athletes")
-                or item.get("members")
-            )
+            nested = _coerce_player_list(item)
             team = (
                 item.get("team")
                 or item.get("school")
@@ -189,9 +194,7 @@ def extract_prev_rosters_map(prev_data):
                 or item.get("team_name")
                 or ""
             ).strip()
-            if isinstance(nested, dict):
-                nested = list(nested.values())
-            if isinstance(nested, list) and team:
+            if nested and team:
                 for p in nested:
                     np = normalize_prev_player(p)
                     if np:
