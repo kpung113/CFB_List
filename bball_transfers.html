@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2027 Basketball Transfers &amp; Rosters</title>
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --panel: #141922;
+      --panel-2: #1b2230;
+      --text: #f1f5f9;
+      --muted: #9aa8bc;
+      --maroon: #660000;
+      --maroon-bright: #991b1b;
+      --gold: #d4af37;
+      --transfer: #f59e0b;
+      --stay: #34d399;
+      --border: #273142;
+      --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    body.dyslexic {
+      --font-body: "OpenDyslexic", "Comic Sans MS", Arial, sans-serif;
+      letter-spacing: 0.025em;
+      line-height: 1.5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* Top Nav & Drawer */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(12, 15, 20, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--maroon);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .brand-pill {
+      background: var(--maroon);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+    }
+    .nav-actions { display: flex; gap: 8px; align-items: center; }
+    .icon-btn {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .icon-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 50;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(280px, 84vw);
+      background: var(--panel);
+      border-right: 2px solid var(--maroon);
+      z-index: 60;
+      transform: translateX(-100%);
+      transition: transform 0.2s ease;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-title {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .drawer a {
+      color: var(--text);
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .drawer a:hover, .drawer a.current {
+      background: var(--panel-2);
+      border-left: 3px solid var(--gold);
+    }
+
+    /* Page Content */
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 16px; }
+    .page-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0; font-size: 1.3rem; }
+    .sub { color: var(--muted); font-size: 0.85rem; }
+    .notice {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    select, input, button, label.btn {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    button, label.btn { cursor: pointer; }
+    button.active {
+      border-color: var(--gold);
+      background: rgba(102, 0, 0, 0.35);
+      color: var(--gold);
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--maroon);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .kpi .label { color: var(--muted); font-size: 0.78rem; }
+    .kpi .val { font-size: 1.35rem; font-weight: 700; margin-top: 2px; color: var(--gold); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .team-name { font-weight: 700; font-size: 1.05rem; }
+    .meta { color: var(--muted); font-size: 0.8rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid #1f2937; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.76rem; }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .badge-tr { background: rgba(245, 158, 11, 0.18); color: var(--transfer); }
+    .badge-ret { background: rgba(52, 211, 153, 0.15); color: var(--stay); }
+    input[type="file"] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Site navigation">
+    <div class="drawer-title">CFB_List Navigation</div>
+    <a href="./index.html">Home / Dashboard</a>
+    <a href="./grid.html">Live Score Grid</a>
+    <a href="./mbk_bestgames.html">MBK Best Games</a>
+    <a href="./transfers.html" class="current">2027 Transfers &amp; Rosters</a>
+  </aside>
+
+  <nav class="topbar">
+    <div class="brand">
+      <button class="icon-btn" id="menu-btn" type="button" aria-label="Open menu">☰</button>
+      <span class="brand-pill">MSU / CFB_LIST</span>
+      <span>Transfers</span>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="dyslexic-btn" type="button" title="Toggle dyslexia-friendly font">Aa Font</button>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <h1>2027 Basketball Rosters &amp; Transfers</h1>
+        <div class="sub" id="status">Loading baseline_2027_rosters.json &amp; transfers_players.json…</div>
+      </div>
+      <div class="sub" id="generated"></div>
+    </div>
+
+    <div class="notice">
+      Current baseline JSON files store one roster per school with a single conference field rather than separate Men’s and Women’s feeds, so the gender toggle is UI-only until split files are added.
+    </div>
+
+    <div class="controls">
+      <button id="btn-mens" class="active" type="button">Men’s</button>
+      <button id="btn-womens" type="button">Women’s</button>
+      <select id="scope">
+        <option value="sec_top25">SEC + Top 25</option>
+        <option value="sec">SEC only</option>
+        <option value="top25">Top 25 only</option>
+        <option value="all">All 365 teams</option>
+      </select>
+      <select id="team-select"><option value="">All matching teams</option></select>
+      <input id="search" type="search" placeholder="Filter player or prior school…" />
+      <label class="btn" for="file-rosters">Load Rosters JSON</label>
+      <input id="file-rosters" type="file" accept=".json" />
+      <label class="btn" for="file-transfers">Load Transfers JSON</label>
+      <input id="file-transfers" type="file" accept=".json" />
+    </div>
+
+    <section class="kpis">
+      <div class="kpi"><div class="label">Teams Shown</div><div class="val" id="kpi-teams">0</div></div>
+      <div class="kpi"><div class="label">Roster Players</div><div class="val" id="kpi-players">0</div></div>
+      <div class="kpi"><div class="label">Transfers In</div><div class="val" id="kpi-transfers">0</div></div>
+      <div class="kpi"><div class="label">Transfer Share</div><div class="val" id="kpi-pct">0%</div></div>
+    </section>
+
+    <main class="grid" id="grid"></main>
+  </div>
+
+  <script>
+    const SEC_TEAMS = new Set([
+      "Alabama", "Arkansas", "Auburn", "Florida", "Georgia", "Kentucky",
+      "LSU", "Mississippi State", "Missouri", "Oklahoma", "Ole Miss",
+      "South Carolina", "Tennessee", "Texas", "Texas A&M", "Vanderbilt"
+    ]);
+
+    const TOP_25_TEAMS = new Set([
+      "Alabama", "Arizona", "Auburn", "Duke", "Florida", "Gonzaga", "Houston",
+      "Illinois", "Iowa State", "Kansas", "Kentucky", "Marquette", "Memphis",
+      "Michigan State", "Missouri", "North Carolina", "Ole Miss", "Purdue",
+      "St. John's", "Tennessee", "Texas A&M", "Texas Tech", "UConn", "UCLA", "Wisconsin"
+    ]);
+
+    const ALIASES = {
+      "Mississippi St.": "Mississippi State",
+      "Ole Miss Rebels": "Ole Miss",
+      "Texas A&M Aggies": "Texas A&M",
+      "UConn Huskies": "UConn"
+    };
+
+    let rostersData = null;
+    let transfersData = null;
+
+    // Drawer & dyslexic font toggle (matches CFB_List conventions)
+    const drawer = document.getElementById("drawer");
+    const backdrop = document.getElementById("drawer-backdrop");
+    const openDrawer = (open) => {
+      drawer.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
+    };
+    document.getElementById("menu-btn").addEventListener("click", () => openDrawer(true));
+    backdrop.addEventListener("click", () => openDrawer(false));
+
+    const dysBtn = document.getElementById("dyslexic-btn");
+    const applyDys = (on) => {
+      document.body.classList.toggle("dyslexic", on);
+      dysBtn.classList.toggle("active", on);
+      localStorage.setItem("cfb_dyslexic", on ? "1" : "0");
+    };
+    applyDys(localStorage.getItem("cfb_dyslexic") === "1");
+    dysBtn.addEventListener("click", () => applyDys(!document.body.classList.contains("dyslexic")));
+
+    const normTeam = (t) => ALIASES[(t || "").trim()] || (t || "").trim();
+
+    function buildTransferLookup(tJson) {
+      const map = new Map();
+      for (const row of (tJson && tJson.transfers) || []) {
+        const toTeam = normTeam(row.to_team);
+        const keys = [];
+        if (row.id != null) keys.push(`id:${row.id}`);
+        if (row.sourceId != null) keys.push(`sid:${row.sourceId}`);
+        if (row.player) keys.push(`name:${row.player.trim().toLowerCase()}`);
+        for (const k of keys) {
+          if (!map.has(`${toTeam}|${k}`)) map.set(`${toTeam}|${k}`, row);
+        }
+      }
+      return map;
+    }
+
+    function matchTransfer(team, player, lookup) {
+      const t = normTeam(team);
+      const candidates = [];
+      if (player.id != null) candidates.push(`${t}|id:${player.id}`);
+      if (player.sourceId != null) candidates.push(`${t}|sid:${player.sourceId}`);
+      if (player.name) candidates.push(`${t}|name:${player.name.trim().toLowerCase()}`);
+      for (const c of candidates) {
+        if (lookup.has(c)) return lookup.get(c);
+      }
+      return null;
+    }
+
+    function render() {
+      const grid = document.getElementById("grid");
+      if (!rostersData || !rostersData.rosters) {
+        grid.innerHTML = `<div class="card">No roster data loaded yet.</div>`;
+        return;
+      }
+
+      const scope = document.getElementById("scope").value;
+      const selectedTeam = document.getElementById("team-select").value;
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      const lookup = buildTransferLookup(transfersData);
+      const meta = rostersData.team_meta || {};
+
+      const teams = Object.keys(rostersData.rosters)
+        .map((raw) => ({ raw, name: normTeam(raw), conf: (meta[raw] && meta[raw].conference) || "" }))
+        .filter(({ name, conf }) => {
+          const isSec = conf === "SEC" || SEC_TEAMS.has(name);
+          const isTop25 = TOP_25_TEAMS.has(name);
+          if (scope === "sec") return isSec;
+          if (scope === "top25") return isTop25;
+          if (scope === "sec_top25") return isSec || isTop25;
+          return true;
+        })
+        .sort((a, b) => a.name.localeCompare(b.name));
+
+      const teamSel = document.getElementById("team-select");
+      const prevVal = teamSel.value;
+      teamSel.innerHTML = `<option value="">All matching teams (${teams.length})</option>` +
+        teams.map((t) => `<option value="${t.raw}">${t.name}</option>`).join("");
+      if (teams.some((t) => t.raw === prevVal)) teamSel.value = prevVal;
+
+      const visibleTeams = selectedTeam ? teams.filter((t) => t.raw === selectedTeam) : teams;
+
+      let totalPlayers = 0;
+      let totalTransfers = 0;
+      const cards = [];
+
+      for (const t of visibleTeams) {
+        const rawPlayers = rostersData.rosters[t.raw] || [];
+        const rows = rawPlayers
+          .map((p) => ({ p, tr: matchTransfer(t.name, p, lookup) }))
+          .filter(({ p, tr }) => {
+            if (!q) return true;
+            const fromStr = tr ? (tr.from_teams || []).join(", ").toLowerCase() : "";
+            return (p.name || "").toLowerCase().includes(q) || fromStr.includes(q);
+          });
+
+        const teamTransfers = rows.filter((r) => r.tr).length;
+        totalPlayers += rows.length;
+        totalTransfers += teamTransfers;
+
+        const bodyHtml = rows.map(({ p, tr }) => {
+          const badge = tr
+            ? `<span class="badge badge-tr">Transfer</span>`
+            : `<span class="badge badge-ret">Returning / New</span>`;
+          const origin = tr ? `${(tr.from_teams || []).join(", ")} (${tr.match_method || "match"})` : "—";
+          return `<tr>
+            <td>${p.name || ""}</td>
+            <td>${p.position || ""}</td>
+            <td>${badge}</td>
+            <td class="meta">${origin}</td>
+          </tr>`;
+        }).join("");
+
+        cards.push(`
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <div class="team-name">${t.name}</div>
+                <div class="meta">${t.conf || (SEC_TEAMS.has(t.name) ? "SEC" : "Top 25")}</div>
+              </div>
+              <div class="meta">${teamTransfers}/${rows.length} transfers</div>
+            </div>
+            <table>
+              <thead><tr><th>Player</th><th>Pos</th><th>Status</th><th>From</th></tr></thead>
+              <tbody>${bodyHtml || `<tr><td colspan="4" class="meta">No matching players</td></tr>`}</tbody>
+            </table>
+          </article>
+        `);
+      }
+
+      grid.innerHTML = cards.join("");
+      document.getElementById("kpi-teams").textContent = visibleTeams.length;
+      document.getElementById("kpi-players").textContent = totalPlayers;
+      document.getElementById("kpi-transfers").textContent = totalTransfers;
+      document.getElementById("kpi-pct").textContent =
+        totalPlayers ? `${((totalTransfers / totalPlayers) * 100).toFixed(1)}%` : "0%";
+    }
+
+    async function loadDefaultFiles() {
+      try {
+        const [rRes, tRes] = await Promise.all([
+          fetch("./baseline_2027_rosters.json", { cache: "no-store" }),
+          fetch("./transfers_players.json", { cache: "no-store" })
+        ]);
+        if (!rRes.ok || !tRes.ok) throw new Error("HTTP error");
+        rostersData = await rRes.json();
+        transfersData = await tRes.json();
+        document.getElementById("status").textContent =
+          `Loaded ${rostersData.team_count} teams • ${(transfersData.transfers || []).length} transfers`;
+        document.getElementById("generated").textContent =
+          transfersData.generated_at ? `Updated ${transfersData.generated_at.slice(0, 10)}` : "";
+        render();
+      } catch {
+        document.getElementById("status").textContent =
+          "Couldn’t auto-fetch JSON (serve via HTTP/Pages or use the Load JSON buttons).";
+      }
+    }
+
+    function bindFile(inputId, setter) {
+      document.getElementById(inputId).addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        setter(JSON.parse(await file.text()));
+        render();
+      });
+    }
+
+    bindFile("file-rosters", (d) => { rostersData = d; });
+    bindFile("file-transfers", (d) => { transfersData = d; });
+
+    for (const id of ["scope", "team-select", "search"]) {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    }
+
+    document.getElementById("btn-mens").addEventListener("click", () => {
+      document.getElementById("btn-mens").classList.add("active");
+      document.getElementById("btn-womens").classList.remove("active");
+    });
+    document.getElementById("btn-womens").addEventListener("click", () => {
+      document.getElementById("btn-womens").classList.add("active");
+      document.getElementById("btn-mens").classList.remove("active");
+    });
+
+    loadDefaultFiles();
+  </script>
+</body>
+</html>
