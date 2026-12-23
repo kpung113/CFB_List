@@ -1,0 +1,7695 @@
+{
+  "generated_at": "2026-12-23T18:35:43.283240+00:00",
+  "prev_baseline": "prev_season_rosters.json",
+  "curr_snapshot": "baseline_2027_rosters.json",
+  "counts": {
+    "prev_teams": 1466,
+    "curr_teams": 365,
+    "matched_same_team": 0,
+    "arrivals_with_prior_team": 0,
+    "departures_total": 960
+  },
+  "arrivals": [],
+  "departures": [
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Abilene Christian",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Abraham Baldwin Agricultural College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Air Force",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Akron",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Alabama",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Alabama A&M",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Alabama State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Alabama-Huntsville",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Alaska",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Albany St (GA)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Albertson College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Albright College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Alcorn State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Alice Lloyd College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Allegheny",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Allegheny",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Allen University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Alma",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Alvernia College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "American International",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "American University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Anderson (IN)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Anderson (SC)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Angelo State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "App State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Arizona",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Arizona State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Arkansas",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Arkansas State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Arkansas Tech",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Arkansas-Fort Smith",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Arkansas-Pine Bluff",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Arlington Baptist",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Army",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Asbury",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Ashland",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Auburn",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Austin Peay",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Ave Maria",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Avila",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "BYU",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "BYU-Hawaii",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Baker University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Ball State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Baltimore",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Baptist (Fl)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Barber Scotia",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Baylor",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Belhaven",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Bellarmine",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Bellevue University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Belmont",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Belmont Abbey",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Beloit",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Benedict",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Benedictine University (IL)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Berea",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Berry",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Bethany (WV)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Bethany College (CA)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Bethel (IN)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Bethesda University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Bethune-Cookman",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Binghamton",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Black Hills State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Blackburn",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Bloomfield",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Bluefield State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Bluefield University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Bob Jones",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Boise State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Boston College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Boston University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Bowling Green",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Bradley",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Brandeis",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Brandeis University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Brewton-Parker",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Bridgewater College (VA)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Brigham Young College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Bristol",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Brooklyn",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Brown",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Bryan (TN)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Bryant",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Bryant & Stratton",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Bryant & Stratton-Syracuse",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Bucknell",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Buffalo",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Butler",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "CS San Bernardino",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "CSU San Marcos",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Cabrini",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Cairn University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Cal Maritime",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Cal Poly",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Cal State Bakersfield",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Cal State East Bay",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Cal State Fullerton",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Cal State Northridge",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Caldwell",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "California",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "California Baptist",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Caltech",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Calvary",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Calvin University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Campbell",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Campbellsville-Harrodsburg",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Canisius",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Cardinal Stritch",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Carroll (MT)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Cazenovia College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Cedarville",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Centenary (LA)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Centenary (NJ)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Central Arkansas",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Central Baptist College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Central Connecticut",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Central Methodist",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Central Michigan",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Central Penn",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Central State Oklahoma",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Central Washington",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Centre College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Chaminade",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Charleston",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Charleston Southern",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Charlotte",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Chattanooga",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Chestnut Hill College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Cheyenne Business College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Chicago State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Chico State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Cincinnati",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Cincinnati Christian",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Cincinnati Clermont",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "City College NY",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Clarion",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Clayton State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Cleary University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Clemson",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Cleveland State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Clinton College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Coastal Carolina",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Coastal Georgia",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Colby-Sawyer",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Colgate",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "College of Idaho",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Colorado",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Colorado Christian",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Colorado Mesa",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Colorado School of Mines",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Colorado School of Mines",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Colorado State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Colorado-Colorado Springs",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Columbia",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Columbia (MO)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Columbus State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Concord",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Concordia (WI)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Concordia College (AL)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Concordia College (NY)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Concordia Moorhead",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Concordia Oregon",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Concordia Seminary",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Concordia-Chicago",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Concordia-Nebraska",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Connecticut College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Converse University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Coppin State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Cornell",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Cornerstone University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Cotner College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Covenant",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Creighton",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Culver-Stockton",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Cumberland (KY)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Curry College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "D'Youville",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Dalton State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Dana",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Daniel Webster College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Dartmouth",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Davenport",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Davidson",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Dayton",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "DePaul",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "DeSales",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Dean College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Defiance",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Delaware",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Delaware State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Delta State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Denver",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Detroit Mercy",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Dickinson (PA)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Dickinson State (ND)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Dillard",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Doane",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Drake",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Drexel",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Dubuque",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Duke",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Duquesne",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "E. New Mexico",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Earlham College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "East Carolina",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "East Central",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "East Tennessee State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "East Texas A&M",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Eastern Illinois",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Eastern Kentucky",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Eastern Michigan",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Eastern Oregon",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Eastern Washington",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Ecclesia",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Edinboro",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Edward Waters",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Elmhurst",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Elmira",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Elms College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Elon",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Emmanuel (MA)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Emporia State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Erskine",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Eureka",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Evangel",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Evansville",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Evergreen State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Fairfield",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Fairleigh Dickinson",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Fairmont St",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Farmingdale State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Fayetteville St",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Findlay",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Flagler",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Florida",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Florida A&M",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Florida Atlantic",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Florida Gulf Coast",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Florida International",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Florida Memorial",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Florida Polytechnic",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Florida Southern",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Florida State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Florida Tech",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Fordham",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Fort Hays State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Fort Lewis",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Franciscan University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Franklin Pierce",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Fredonia State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Freed-Hardeman",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Fresno Pacific",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Fresno State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Furman",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Gardner-Webb",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "George Mason",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "George Washington",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Georgetown",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Georgia",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Georgia Southern",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Georgia State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Georgia Tech",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Goldey-Beacom",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Gonzaga",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Gordon College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Goucher",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Grace",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Grace Christian",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Grace University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Graceland University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Grambling",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Grand Canyon",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Grand Valley State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Great Falls",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Great Lakes Christian",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Green Bay",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Greensboro College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Grove City",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Guilford",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Gwynedd-Mercy",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Hampden-Sydney",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Hampton",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Hanover",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Harding",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Harris-Stowe State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Hartwick",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Harvard",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Haskell",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Hastings",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Haverford",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Hawai'i",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Hawai'i Hilo",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Heidelberg",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Henderson State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Hendrix College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "High Point",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Hillsdale",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Hiwassee",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Hofstra",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Holy Cross College (IN)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Holy Names University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Houghton",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Houston",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Houston Christian",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Howard",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Howard Payne",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Humboldt State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Huntington (IN)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Husson",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "IU Indianapolis",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Idaho",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Idaho State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Illinois",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Illinois College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Illinois State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Illinois Wesleyan",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Illinois Wesleyan",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Incarnate Word",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Indiana",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Indiana State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Indiana University East",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Indiana Wesleyan",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Indiana-Kokomo",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Indiana-Pennsylvania",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Indiana-South Bend",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Indiana-Southeast",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Indianapolis",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Iona",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Iowa",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Iowa State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Iowa Wesleyan",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Jackson State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Jacksonville",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Jacksonville State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "James Madison",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Jamestown",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "John Melvin",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Johns Hopkins University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Johnson & Wales (CO)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Johnson & Wales (NC)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Johnson C Smith",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Johnson University (TN)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Judson University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Juniata College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Justice College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Kansas",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Kansas City",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Kansas State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Keene State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Keiser",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Kennesaw State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Kent State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Kent State Tuscarawas",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Kentucky",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Kentucky Christian",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Kentucky Wesleyan",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Kentucky Wesleyan",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Keystone",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Knox",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Knoxville",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Kutztown",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Kuyper",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "LSU",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "LSU Alexandria",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "LSU Shreveport",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "La Salle",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "La Sierra",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "LaGrange",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lafayette",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lake Erie",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lake Forest",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lake Forest",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lakeland",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lamar",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lambuth",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lander",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lane College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Langston",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lasell College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lawrence Tech",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lawrence Tech",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Le Moyne",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lebanon Valley",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lee",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lees-McRae",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lehigh",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lehman College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lewis",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lewis",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lewis & Clark",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Liberty",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Life Pacific",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lincoln",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lincoln (MO)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lincoln (PA)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lincoln Christian",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lindenwood",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lipscomb",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Little Rock",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Livingstone",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Long Beach State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Long Island University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Longwood",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Loras",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Louisiana",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Louisiana Christian",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Louisiana Tech",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Louisville",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lourdes University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Loyola (LA)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Loyola Chicago",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Loyola Maryland",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Loyola Marymount",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lubbock Christian",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Lyon",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "MARIAN",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "MSU Denver",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Macalester",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Macalester",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Madonna",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Maine",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Maine-Fort Kent",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Manchester",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Manchester",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Manhattan",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Manhattan Christian",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Manhattanville",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mansfield",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Marietta",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Marietta",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Marist",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Marquette",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Marshall",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mary Baldwin",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mary Hardin-Baylor",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Marygrove",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Maryland",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Maryland Bible College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Maryland Eastern Shore",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Maryville University (MO)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Marywood",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Massachusetts",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Massachusetts College of Liberal Arts",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Massachusetts Institute of Technology",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Massachusetts-Boston",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Master's University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mayville State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "McKendree",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "McMurry",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "McNeese",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "McPherson",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Medgar Evers",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Memphis",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Menlo",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mercer",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Merchant Marine",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Merchant Marine Academy",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mercy",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mercyhurst",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Merrimack",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Miami",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Miami (OH)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Miami (OH)-Hamilton",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Michigan",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Michigan State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Michigan Tech",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Michigan-Dearborn",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mid-America Christian",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mid-Atlantic Christian",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mid-Continent University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Middle Tennessee",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Middlebury",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Midland University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Midwestern State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Miles",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Millersville",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Milligan",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Milwaukee",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Minnesota",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Minnesota Duluth",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Minnesota Morris",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Minot State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mississippi State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mississippi University For Women",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mississippi Valley State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Missouri",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Missouri Baptist",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Missouri Southern State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Missouri State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mitchell College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mobile",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Molloy",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Monmouth",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Montana",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Montana State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Montana State-Billings",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Montana State-Northern",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Montana Tech",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Monterrey Tech",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Montevallo",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Morehead State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Morgan State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mount Aloysius",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mount Ida",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mount Marty College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mount Olive",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mount Saint Vincent",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mount St. Joseph",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mount St. Mary's",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mount Union (OH)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Mount Vernon Nazarene (OH)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Murray State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "NC State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "NJIT",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "NVU-Lyndon",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Navajo Tech",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Navy",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Nazareth College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Nebraska",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Nebraska Christian",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Nebraska-Kearney",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Nelson",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Neumann",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Nevada",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "New College (FL)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "New Hampshire",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "New Haven",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "New Mexico",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "New Mexico Highlands",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "New Mexico State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "New Orleans",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "New York City Tech",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Newberry",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Newberry",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Newman University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Niagara",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Nicholls",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Nichols College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Nobel",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Norfolk State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "North Alabama",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "North Carolina",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "North Carolina A&T",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "North Carolina Central",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "North Central (IL)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "North Central (MN)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "North Dakota",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "North Dakota State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "North Florida",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "North Georgia",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "North Greenville",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "North Texas",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Northeastern",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Northeastern Illinois",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Northern Arizona",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Northern Colorado",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Northern Illinois",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Northern Iowa",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Northern Kentucky",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Northern Michigan",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Northern New Mexico",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Northern State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Northland",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Northwest Nazarene",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Northwest University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Northwestern",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Northwestern Ohio",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Northwestern Oklahoma State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Northwestern State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Northwood (FL)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Northwood (MI)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Notre Dame",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Oakland",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Occidental",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Ohio",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Ohio Christian",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Ohio State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Ohio Valley",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Ohio-Chillicothe",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Oklahoma",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Oklahoma Baptist",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Oklahoma State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Oklahoma Wesleyan Un",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Old Dominion",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Ole Miss",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Olivet",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Olivet Nazarene",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Omaha",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Oral Roberts",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Oregon",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Oregon State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Oregon Tech",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Oswego St",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Ottawa (AZ)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Ouachita Baptist",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Pace",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Pacific",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Pacific (OR)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Pacific Union",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Paine",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Panhandle St (OK)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Paul Quinn",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Paul Smith'S",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Penn St Abington",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Penn State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Penn State (Beaver)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Penn State (Harrisburg)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Penn State (Mont Alto)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Penn State - Wilkes-Barre",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Penn State Berks",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Penn State Lehigh Valley",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Penn State-Alleghany",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Penn State-Behrend",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Penn State-Fayette",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Penn State-New Kensington",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Penn State-Shenango",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Penn State-York",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Pennsylvania",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Pensacola Christian College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Pepperdine",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Peru State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Pfeiffer",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Philadelphia",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Philander Smith",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Pikeville",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Pine Manor",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Pittsburg St",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Pittsburgh",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Pittsburgh-Bradford",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Plymouth State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Point",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Point Loma Nazarene",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Point Park",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Point University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Pomona Pitzer",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Portland",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Portland State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Prairie View A&M",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Pratt",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Presbyterian",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Princeton",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Principia College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Providence",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Puerto Rico-Bayamon",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Puerto Rico-Mayaguez",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Puerto Rico-Rio Piedras",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Purchase",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Purdue",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Purdue Fort Wayne",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Queens College NY",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Queens University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Quincy",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Quinnipiac",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Radford",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Randolph-Macon",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Regis",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Rensselaer",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Rensselaer",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Rhema Bible Training Center",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Rhode Island",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Rhodes",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Rice",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Richmond",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Rider",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Ripon",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Ripon",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Roanoke",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Roanoke",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Robert Morris",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Robert Morris (IL)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Roberts Wesleyan",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Rockhurst",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Rogers State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Rose-Hulman",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Rosemont",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Rutgers",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Rutgers-Newark",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Ryerson",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "SE Louisiana",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "SIU Edwardsville",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "SMU",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "SUNY Cobleskill",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "SUNY Delhi",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "SUNY Poly",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "SUNY-Maritime",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "SUNY-New Paltz",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Sacramento State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Sacred Heart",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Saint Elizabeth",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Saint John's (MN)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Saint Joseph's",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Saint Louis",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Saint Mary of the Woods College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Saint Mary's",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Saint Mary's (MN)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Saint Peter's",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Saint Vincent",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Salisbury",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Sam Houston",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Samford",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "San Diego",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "San Diego State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "San Francisco",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "San Jos\u00e9 State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Santa Clara",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Savage School of Physical Education",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Savannah College Of Art And Design",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Schreiner",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Scranton",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Seattle Pacific",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Seattle U",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Selma",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Seton Hall",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Seton Hill",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Shaw",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Siena",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Siena Heights",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Silver Lake",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Simon Fraser",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Simpson College (IA)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Simpson University (CA)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Sioux Falls",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "South Alabama",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "South Carolina",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "South Carolina Beaufort",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "South Carolina State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "South Carolina Upstate",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "South Dakota",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "South Dakota State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "South Florida",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "South Florida Bible College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "South Vermont",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Southeast Missouri State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Southeastern Baptist College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Southeastern College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Southeastern Oklahoma State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Southern",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Southern Arkansas",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Southern Colorado",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Southern Illinois",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Southern Indiana",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Southern Miss",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Southern Oregon",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Southern Utah",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Southern Virginia",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Southern-New Orleans",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Southwest Baptist",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Southwest Minnesota State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Southwestern (TX)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Southwestern Adventist",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Southwestern Assemblies of God",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Southwestern Christian",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Southwestern College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Southwestern College Arizona",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Spalding",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Spartanburg Methodist",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Spring Hill",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "St Gregory's",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "St. Ambrose",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "St. Andrews",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "St. Bonaventure",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "St. Francis (IL)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "St. Francis (IN)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "St. Francis (PA)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "St. John Fisher",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "St. John's",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "St. Joseph (VT)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "St. Josephs (IND)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "St. Josephs (ME)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "St. Mary's (MI)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "St. Mary's (TX)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "St. Norbert",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "St. Olaf",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "St. Thomas (FL)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "St. Thomas Aquinas",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "St. Thomas-Minnesota",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "St. Xavier  (IL)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Stanford",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Stanton",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Staten Island",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Stephen F. Austin",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Stetson",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Stevens Institute",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Stevenson",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Stillman",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Stonehill",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Stony Brook",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Suny Esf",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Susquehanna",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Syracuse",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "TCU",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Talladega",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Tampa",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Tarleton State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Temple",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Tennessee",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Tennessee State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Tennessee Tech",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Tennessee Temple",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Texas",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Texas A&M",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Texas A&M-Corpus Christi",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Texas Pan American",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Texas Permian Basin",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Texas Southern",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Texas State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Texas Tech",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "The Citadel",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Thomas (ME)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Thomas More",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Tiffin",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Toccoa Falls",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Toledo",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Towson",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Transylvania",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Trinity (CT)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Trinity Baptist",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Trinity Christian (IL)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Trinity International",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Troy",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Truett-McConnell",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Tulane",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Tulsa",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UAB",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UAlbany",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UC Davis",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UC Irvine",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UC Merced",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UC Riverside",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UC San Diego",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UC Santa Barbara",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UC Santa Cruz",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UCF",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UCLA",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UConn",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UIC",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UL Monroe",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UMBC",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UMass Lowell",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UNC Asheville",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UNC Greensboro",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UNC Pembroke",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UNC Wilmington",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UNLV",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UNT Dallas",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "USC",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UT Arlington",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UT Dallas",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UT Martin",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UT Permian Basin",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UT Rio Grande Valley",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UT Tyler",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UTEP",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UTSA",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "UW-Parkside",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Union (KY)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Union (NY)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Union (NY)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Union (TN)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "University Of Saint Mary",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "University Park",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "University of Health Sciences & Pharmacy",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "University of Mary",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "University of New England",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "University of Saint Katherine",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "University of The Ozarks",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "University of Wisconsin River Falls",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Upper Iowa",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Urbana",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Ursinus",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Utah",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Utah State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Utah Tech",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Utah Valley",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "VCU",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "VMI",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Valley City",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Valparaiso",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Vanderbilt",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Vanguard",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Vermont",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Vermont State - Johnson",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Vermont State - Lyndon",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Victory University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Villanova",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Virginia",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Virginia St",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Virginia Tech",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Virginia Wesleyan",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "WVU Tech",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Wabash College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Wagner",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Wake Forest",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Waldorf College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Walla Walla",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Warner Pacific",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Washburn",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Washburn",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Washington",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Washington & Jefferson",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Washington & Jefferson",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Washington & Lee",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Washington College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Washington State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Washington University (St. Louis)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Wayland Baptist",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Webber International",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Weber State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Welch",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "West Alabama",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "West Florida",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "West Georgia",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "West Texas A&M",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "West Virginia",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Westcliff",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Western Carolina",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Western Colorado",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Western Colorado",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Western Illinois",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Western Kentucky",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Western Michigan",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Western New England",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Westfield State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Westmont",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Wheaton",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Wheelock College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Whittier",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Whittier",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Whitworth",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Wichita State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Wilkes University",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Willamette",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "William & Mary",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "William Carey",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "William Woods",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Williams Baptist",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Wilmington (DE)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Wilmington (OH)",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Wilson College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Wingate",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Winston-Salem",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Winthrop",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Wisconsin",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Wisconsin-Lacrosse",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Wisconsin-Lutheran",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Wisconsin-Stevens Point",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Wofford",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Wooster",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Wright State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Wright State - Lake",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Wyoming",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Xavier",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Yale",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Yellowstone Christian College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "York College Nebraska",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "York College Pa",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Young Harris College",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    },
+    {
+      "player": "",
+      "id": null,
+      "sourceId": null,
+      "from_team": "Youngstown State",
+      "to_teams": [],
+      "status": "unmatched_in_2027_csv"
+    }
+  ]
+}
