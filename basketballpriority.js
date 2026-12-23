@@ -1,3 +1,86 @@
+// --- CONSTANTS ---
+const SEC_CONFERENCE_ID = '8';
+const MAJOR_CONFERENCE_IDS = new Set([
+  '2',   // ACC
+  '4',   // Big 12
+  '7',   // Big Ten
+  '8',   // SEC
+  '21',  // Big East
+]);
+
+// --- RANK & CONFERENCE HELPERS ---
+function getRankedNumber(competitorOrRank) {
+  const raw = typeof competitorOrRank === 'object' && competitorOrRank !== null
+    ? (competitorOrRank.curatedRank?.current ?? competitorOrRank.rank)
+    : competitorOrRank;
+  const num = Number(raw);
+  return Number.isFinite(num) && num >= 1 && num <= 25 ? num : 99;
+}
+
+function getTeamConferenceId(competitor) {
+  if (!competitor) return '';
+  return String(
+    competitor.team?.conferenceId ??
+    competitor.team?.conference?.id ??
+    competitor.conferenceId ??
+    ''
+  );
+}
+
+// --- CLOCK & PERIOD HELPERS ---
+function getEffectivePeriodForEndState(period = 0, statusDetail = '', isWomens = false) {
+  const p = Number(period) || 0;
+  const detail = String(statusDetail || '').toLowerCase();
+  if (/final|end of/i.test(detail)) {
+    const reg = isWomens ? 4 : 2;
+    return Math.max(p, reg);
+  }
+  return p || 1;
+}
+
+function parseSecondsRemainingInPeriod(statusDetail = '', periodSeconds = 1200) {
+  const text = String(statusDetail || '');
+  if (/final/i.test(text)) return 0;
+  if (/halftime/i.test(text)) return periodSeconds;
+
+  const clockMatch = text.match(/\b(\d{1,2}):(\d{2})(?:\.\d+)?\b/);
+  if (!clockMatch) return periodSeconds;
+
+  const mins = Number(clockMatch[1]);
+  const secs = Number(clockMatch[2]);
+  if (!Number.isFinite(mins) || !Number.isFinite(secs)) return periodSeconds;
+  return Math.max(0, (mins * 60) + secs);
+}
+
+function getGameProgress(g, isWomens = false) {
+  const totalRegulationPeriods = isWomens ? 4 : 2;
+  const periodSeconds = isWomens ? 600 : 1200;
+  const period = getEffectivePeriodForEndState(g.period, g.statusDetail, isWomens);
+  const statusDetail = String(g.statusDetail || '').toLowerCase();
+
+  if (/^final/.test(statusDetail)) return 1.0;
+  if (/halftime/.test(statusDetail)) return 0.5;
+
+  if (period > totalRegulationPeriods) {
+    return 1.0 + Math.min(0.15, (period - totalRegulationPeriods) * 0.05);
+  }
+
+  const secLeft = parseSecondsRemainingInPeriod(g.statusDetail, periodSeconds);
+  const elapsedInPeriod = Math.max(0, Math.min(periodSeconds, periodSeconds - secLeft));
+  const completedPeriods = Math.max(0, period - 1);
+  return Math.max(0, Math.min(1.0, (completedPeriods + elapsedInPeriod / periodSeconds) / totalRegulationPeriods));
+}
+
+function extractWinProbability(comp, g) {
+  const raw =
+    comp?.situation?.lastPlay?.probability?.homeWinPercentage ??
+    g?.rawEvent?.competitions?.[0]?.situation?.lastPlay?.probability?.homeWinPercentage ??
+    null;
+  const num = Number(raw);
+  return Number.isFinite(num) && num >= 0 && num <= 1 ? num : null;
+}
+
+// --- LIVE PRIORITY SCORING ---
 function calculateLivePriorityScore(g, currentSport = 'mbb') {
   const comp = g.rawEvent?.competitions?.[0];
   const home = comp?.competitors?.find(c => c.homeAway === 'home');
