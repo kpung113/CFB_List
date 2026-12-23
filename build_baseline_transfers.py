@@ -12,8 +12,10 @@ from pathlib import Path
 
 
 def parse_int(val):
-    if val is None:
+    if val is None or isinstance(val, bool):
         return None
+    if isinstance(val, (int, float)):
+        return int(val)
     s = str(val).strip()
     if not s or s.lower() in {"null", "none", "nan"}:
         return None
@@ -80,14 +82,103 @@ def load_csv_rosters(csv_path):
     return dict(rosters), team_meta, row_count
 
 
+def normalize_prev_player(p):
+    if not isinstance(p, dict):
+        return None
+
+    first = (p.get("firstName") or p.get("first_name") or "").strip()
+    last = (p.get("lastName") or p.get("last_name") or "").strip()
+    name = (
+        p.get("name")
+        or p.get("fullName")
+        or p.get("full_name")
+        or p.get("displayName")
+        or f"{first} {last}"
+    ).strip()
+
+    pid = parse_int(
+        p.get("id")
+        if p.get("id") is not None
+        else (p.get("playerId") if p.get("playerId") is not None else p.get("player_id"))
+    )
+    source_id = parse_int(
+        p.get("sourceId")
+        if p.get("sourceId") is not None
+        else (
+            p.get("source_id")
+            if p.get("source_id") is not None
+            else (p.get("espnId") if p.get("espnId") is not None else p.get("espn_id"))
+        )
+    )
+
+    if not name and pid is None and source_id is None:
+        return None
+
+    return {
+        "id": pid,
+        "sourceId": source_id,
+        "name": name,
+        "firstName": first,
+        "lastName": last,
+        "position": (p.get("position") or "").strip(),
+        "jersey": str(p.get("jersey") or "").strip(),
+        "startSeason": parse_int(p.get("startSeason") or p.get("start_season")),
+        "endSeason": parse_int(p.get("endSeason") or p.get("end_season")),
+    }
+
+
 def extract_prev_rosters_map(prev_data):
-    """Handle common JSON shapes for prev_season_rosters.json."""
+    """Handle dict, wrapped dict, or list-of-team shapes for prev_season_rosters.json."""
+    raw_map = None
+
     if isinstance(prev_data, dict):
-        if isinstance(prev_data.get("rosters"), dict):
-            return prev_data["rosters"]
-        # Fallback if top-level dict maps team -> list of players
-        if prev_data and all(isinstance(v, list) for v in prev_data.values()):
-            return prev_data
+        for key in ("rosters", "teams", "data"):
+            val = prev_data.get(key)
+            if isinstance(val, dict):
+                raw_map = val
+                break
+            if isinstance(val, list):
+                prev_data = val
+                break
+        if raw_map is None:
+            raw_map = prev_data
+
+    if isinstance(raw_map, dict):
+        cleaned = {}
+        skipped_non_list = 0
+        for team, players in raw_map.items():
+            if not isinstance(players, list):
+                skipped_non_list += 1
+                continue
+            norm_players = [np for np in (normalize_prev_player(p) for p in players) if np]
+            if norm_players:
+                cleaned[str(team).strip()] = norm_players
+        if cleaned:
+            if skipped_non_list:
+                print(f"Note: skipped {skipped_non_list} non-list top-level entries in prev JSON.")
+            return cleaned
+
+    if isinstance(prev_data, list):
+        grouped = defaultdict(list)
+        for item in prev_data:
+            if not isinstance(item, dict):
+                continue
+            team = (
+                item.get("team")
+                or item.get("school")
+                or item.get("name")
+                or item.get("Team")
+                or ""
+            ).strip()
+            players = item.get("players") or item.get("roster") or item.get("athletes") or []
+            if team and isinstance(players, list):
+                for p in players:
+                    np = normalize_prev_player(p)
+                    if np:
+                        grouped[team].append(np)
+        if grouped:
+            return dict(grouped)
+
     raise ValueError("Unrecognized structure in prev_season_rosters.json")
 
 
@@ -97,7 +188,10 @@ def player_keys(player):
         keys.append(("id", str(player["id"])))
     if player.get("sourceId") is not None:
         keys.append(("sourceId", str(player["sourceId"])))
-    nn = norm_name(player.get("name") or f"{player.get('firstName', '')} {player.get('lastName', '')}")
+    nn = norm_name(
+        player.get("name")
+        or f"{player.get('firstName', '')} {player.get('lastName', '')}"
+    )
     if nn:
         keys.append(("name", nn))
     return keys
@@ -116,18 +210,18 @@ def build_player_index(rosters_by_team):
 
 
 def find_match(player, index):
-    # 1. Exact CBBD id
     if player.get("id") is not None:
         hits = index.get(("id", str(player["id"])), [])
         if hits:
             return "id", hits
-    # 2. SourceId (e.g. ESPN id)
     if player.get("sourceId") is not None:
         hits = index.get(("sourceId", str(player["sourceId"])), [])
         if hits:
             return "sourceId", hits
-    # 3. Normalized name fallback
-    nn = norm_name(player.get("name") or f"{player.get('firstName', '')} {player.get('lastName', '')}")
+    nn = norm_name(
+        player.get("name")
+        or f"{player.get('firstName', '')} {player.get('lastName', '')}"
+    )
     if nn:
         hits = index.get(("name", nn), [])
         if hits:
@@ -136,9 +230,13 @@ def find_match(player, index):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Build baseline 2027 rosters and transfer diff.")
+    parser = argparse.ArgumentParser(
+        description="Build baseline 2027 rosters and transfer diff."
+    )
     parser.add_argument("--csv", default="download.csv", help="Path to 2027 roster CSV")
-    parser.add_argument("--prev", default="prev_season_rosters.json", help="Path to 2026 baseline JSON")
+    parser.add_argument(
+        "--prev", default="prev_season_rosters.json", help="Path to 2026 baseline JSON"
+    )
     parser.add_argument("--rosters-out", default="baseline_2027_rosters.json")
     parser.add_argument("--transfers-out", default="transfers_base.json")
     args = parser.parse_args()
@@ -148,14 +246,24 @@ def main():
 
     curr_rosters, team_meta, row_count = load_csv_rosters(args.csv)
 
+    prev_player_total = sum(len(v) for v in prev_rosters.values())
+    curr_player_total = sum(len(v) for v in curr_rosters.values())
+    print(
+        f"Loaded prev: {len(prev_rosters)} teams ({prev_player_total} players); "
+        f"curr CSV: {len(curr_rosters)} teams ({curr_player_total} players)."
+    )
+
+    if prev_player_total == 0 or curr_player_total == 0:
+        raise RuntimeError("Empty roster set detected; aborting before writing baseline.")
+
     prev_index = build_player_index(prev_rosters)
     curr_index = build_player_index(curr_rosters)
 
     arrivals = []
     departures = []
     matched_same_team = 0
+    skipped_blank_prev = 0
 
-    # Check 2027 players for prior-team matches (incoming transfers)
     for team, players in curr_rosters.items():
         for p in players:
             method, hits = find_match(p, prev_index)
@@ -163,54 +271,69 @@ def main():
                 continue
             prev_teams = sorted({t for t, _ in hits if t != team})
             if prev_teams:
-                arrivals.append({
-                    "player": p["name"],
-                    "id": p["id"],
-                    "sourceId": p["sourceId"],
-                    "to_team": team,
-                    "from_teams": prev_teams,
-                    "match_method": method,
-                    "startSeason": p["startSeason"],
-                })
+                arrivals.append(
+                    {
+                        "player": p["name"],
+                        "id": p["id"],
+                        "sourceId": p["sourceId"],
+                        "to_team": team,
+                        "from_teams": prev_teams,
+                        "match_method": method,
+                        "startSeason": p["startSeason"],
+                    }
+                )
             else:
                 matched_same_team += 1
 
-    # Check 2026 players for missing/moved entries (outgoing departures)
     for team, players in prev_rosters.items():
         if not isinstance(players, list):
             continue
         for p in players:
+            name = (p.get("name") or "").strip()
+            pid = p.get("id")
+            sid = p.get("sourceId")
+            if not name and pid is None and sid is None:
+                skipped_blank_prev += 1
+                continue
+
             method, hits = find_match(p, curr_index)
             curr_teams = sorted({t for t, _ in hits})
             if not curr_teams:
-                departures.append({
-                    "player": p.get("name", ""),
-                    "id": p.get("id"),
-                    "sourceId": p.get("sourceId"),
-                    "from_team": team,
-                    "to_teams": [],
-                    "status": "unmatched_in_2027_csv",
-                })
+                departures.append(
+                    {
+                        "player": name,
+                        "id": pid,
+                        "sourceId": sid,
+                        "from_team": team,
+                        "to_teams": [],
+                        "status": "unmatched_in_2027_csv",
+                    }
+                )
             elif team not in curr_teams:
-                departures.append({
-                    "player": p.get("name", ""),
-                    "id": p.get("id"),
-                    "sourceId": p.get("sourceId"),
-                    "from_team": team,
-                    "to_teams": curr_teams,
-                    "match_method": method,
-                    "status": "transferred",
-                })
+                departures.append(
+                    {
+                        "player": name,
+                        "id": pid,
+                        "sourceId": sid,
+                        "from_team": team,
+                        "to_teams": curr_teams,
+                        "match_method": method,
+                        "status": "transferred",
+                    }
+                )
 
     baseline_payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source_csv": args.csv,
         "csv_rows_read": row_count,
         "team_count": len(curr_rosters),
+        "player_count": curr_player_total,
         "team_meta": team_meta,
         "rosters": curr_rosters,
     }
-    Path(args.rosters_out).write_text(json.dumps(baseline_payload, indent=2), encoding="utf-8")
+    Path(args.rosters_out).write_text(
+        json.dumps(baseline_payload, indent=2), encoding="utf-8"
+    )
 
     transfers_payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -218,19 +341,25 @@ def main():
         "curr_snapshot": args.rosters_out,
         "counts": {
             "prev_teams": len(prev_rosters),
+            "prev_players": prev_player_total,
             "curr_teams": len(curr_rosters),
+            "curr_players": curr_player_total,
             "matched_same_team": matched_same_team,
             "arrivals_with_prior_team": len(arrivals),
             "departures_total": len(departures),
+            "skipped_blank_prev": skipped_blank_prev,
         },
         "arrivals": arrivals,
         "departures": departures,
     }
-    Path(args.transfers_out).write_text(json.dumps(transfers_payload, indent=2), encoding="utf-8")
+    Path(args.transfers_out).write_text(
+        json.dumps(transfers_payload, indent=2), encoding="utf-8"
+    )
 
     print(
-        f"Wrote {args.rosters_out} ({len(curr_rosters)} teams, {row_count} rows) "
-        f"and {args.transfers_out} ({len(arrivals)} arrivals, {len(departures)} departures)."
+        f"Wrote {args.rosters_out} and {args.transfers_out}: "
+        f"{len(arrivals)} arrivals, {len(departures)} departures, "
+        f"{matched_same_team} same-team matches."
     )
 
 
