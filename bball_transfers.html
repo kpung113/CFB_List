@@ -1,258 +1,248 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CFB_List • 2027 Basketball Transfers &amp; Rosters</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Transfers &amp; Rosters • Bully's CBB Board</title>
+  <script src="nav.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8695308WQ8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-8695308WQ8');
+    if (localStorage.getItem('dyslexiaMode') === 'enabled') {
+      document.documentElement.classList.add('dyslexia-font');
+    }
+  </script>
   <style>
     :root {
-      --bg: #0c0f14;
-      --panel: #141922;
-      --panel-2: #1b2230;
-      --text: #f1f5f9;
-      --muted: #9aa8bc;
-      --maroon: #660000;
-      --gold: #d4af37;
+      --bg: #0b0c10;
+      --card: #181920;
+      --card-2: #222530;
+      --border: #272935;
+      --text: #f8fafc;
+      --maroon: #5d1725;
+      --red: #ef4444;
+      --sub: #94a3b8;
+      --gold: #84cc16;
+      --accent: #38bdf8;
       --transfer: #f59e0b;
       --stay: #34d399;
       --new: #38bdf8;
-      --border: #273142;
-      --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    }
-    body.dyslexic {
-      --font-body: "OpenDyslexic", "Comic Sans MS", Arial, sans-serif;
-      letter-spacing: 0.025em;
-      line-height: 1.5;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: var(--font-body);
+      font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
+      margin: 0;
+      padding: 8px;
+    }
+    html.dyslexia-font body,
+    html.dyslexia-font body *,
+    body.dyslexia-font,
+    body.dyslexia-font * {
+      font-family: "Comic Sans MS", Verdana, sans-serif !important;
+      letter-spacing: 0.05em !important;
+      word-spacing: 0.1em !important;
     }
 
-    /* Top Nav & Drawer */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(12, 15, 20, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 2px solid var(--maroon);
-      padding: 10px 16px;
+    /* Reference Header */
+    header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--maroon);
     }
-    .brand {
+    .header-left, .header-right, .header-title {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1rem;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .brand-pill {
-      background: var(--maroon);
-      color: var(--gold);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      letter-spacing: 0.04em;
-    }
-    .nav-actions { display: flex; gap: 8px; align-items: center; }
-    .icon-btn {
-      background: var(--panel);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 0.85rem;
+    .header-left { gap: 10px; }
+    .menu-btn {
+      background: none;
+      border: none;
       cursor: pointer;
-    }
-    .icon-btn.active { border-color: var(--gold); color: var(--gold); }
-    .drawer-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      z-index: 50;
-    }
-    .drawer-backdrop.open { display: block; }
-    .drawer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: min(280px, 84vw);
-      background: var(--panel);
-      border-right: 2px solid var(--maroon);
-      z-index: 60;
-      transform: translateX(-100%);
-      transition: transform 0.2s ease;
-      padding: 18px 14px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      justify-content: space-between;
+      width: 22px;
+      height: 18px;
+      padding: 0;
+      z-index: 101;
     }
-    .drawer.open { transform: translateX(0); }
-    .drawer-title {
-      color: var(--gold);
+    .menu-btn span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .msu-logo {
+      height: 30px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 2px #fff);
+    }
+    h1 { margin: 0; font-size: 1.05rem; font-weight: 800; }
+    .status-badge {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--sub);
+    }
+    .toggle-group { display: flex; gap: 4px; }
+    .dyslexia-toggle, .sport-toggle, .date-toggle {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.7rem;
       font-weight: 700;
-      font-size: 0.9rem;
-      margin-bottom: 8px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
     }
-    .drawer a {
-      color: var(--text);
-      text-decoration: none;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-    }
-    .drawer a:hover, .drawer a.current {
-      background: var(--panel-2);
-      border-left: 3px solid var(--gold);
+    .sport-toggle.active, .date-toggle.active {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
     }
 
     /* Page Content */
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 16px; }
+    .wrap { max-width: 1180px; margin: 0 auto; }
     .page-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: baseline;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
-    h1 { margin: 0; font-size: 1.3rem; }
-    .sub { color: var(--muted); font-size: 0.85rem; }
+    .sub { color: var(--sub); font-size: 0.78rem; }
     .notice {
-      padding: 10px 12px;
+      padding: 8px 12px;
       border-radius: 8px;
-      background: var(--panel-2);
+      background: var(--card);
       border: 1px solid var(--border);
       border-left: 3px solid var(--gold);
-      color: var(--muted);
-      font-size: 0.84rem;
-      margin-bottom: 14px;
+      color: var(--sub);
+      font-size: 0.78rem;
+      margin-bottom: 10px;
     }
     .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
-    select, input, button, label.btn {
-      background: var(--panel);
+    select, input, button.ctrl-btn, label.btn {
+      background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.88rem;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
       font-family: inherit;
     }
-    button, label.btn { cursor: pointer; }
-    button.active {
-      border-color: var(--gold);
-      background: rgba(102, 0, 0, 0.35);
-      color: var(--gold);
-    }
+    button.ctrl-btn, label.btn { cursor: pointer; font-weight: 600; }
+    label.btn:hover, button.ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
     .kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
     }
     .kpi {
-      background: var(--panel);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-top: 3px solid var(--maroon);
-      border-radius: 10px;
-      padding: 12px;
+      border-left: 4px solid var(--maroon);
+      border-radius: 8px;
+      padding: 9px 11px;
     }
-    .kpi .label { color: var(--muted); font-size: 0.78rem; }
-    .kpi .val { font-size: 1.35rem; font-weight: 700; margin-top: 2px; color: var(--gold); }
+    .kpi .label { color: var(--sub); font-size: 0.7rem; text-transform: uppercase; font-weight: 700; }
+    .kpi .val { font-size: 1.2rem; font-weight: 800; margin-top: 2px; color: var(--gold); }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 10px;
     }
     .card {
-      background: var(--panel);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      border-left: 4px solid var(--maroon);
+      border-radius: 8px;
+      padding: 10px 12px;
     }
     .card-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 8px;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
       border-bottom: 1px solid var(--border);
     }
-    .team-name { font-weight: 700; font-size: 1.05rem; }
-    .meta { color: var(--muted); font-size: 0.79rem; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid #1f2937; }
-    th { color: var(--muted); font-weight: 600; font-size: 0.75rem; }
+    .team-name { font-weight: 800; font-size: 0.98rem; color: var(--text); }
+    .meta { color: var(--sub); font-size: 0.72rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th, td { text-align: left; padding: 5px 4px; border-bottom: 1px solid var(--border); }
+    th { color: var(--accent); font-weight: 700; font-size: 0.68rem; text-transform: uppercase; }
     .badge {
       display: inline-block;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 600;
+      font-size: 0.66rem;
+      font-weight: 700;
       white-space: nowrap;
     }
-    .badge-tr { background: rgba(245, 158, 11, 0.18); color: var(--transfer); }
-    .badge-ret { background: rgba(52, 211, 153, 0.15); color: var(--stay); }
-    .badge-new { background: rgba(56, 189, 248, 0.16); color: var(--new); }
+    .badge-tr { background: rgba(245, 158, 11, 0.16); color: var(--transfer); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-ret { background: rgba(52, 211, 153, 0.14); color: var(--stay); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .badge-new { background: rgba(56, 189, 248, 0.15); color: var(--new); border: 1px solid rgba(56, 189, 248, 0.35); }
     input[type="file"] { display: none; }
   </style>
 </head>
 <body>
-  <div class="drawer-backdrop" id="drawer-backdrop"></div>
-  <aside class="drawer" id="drawer" aria-label="Site navigation">
-    <div class="drawer-title">CFB_List Navigation</div>
-    <a href="./index.html">Home / Dashboard</a>
-    <a href="./grid.html">Live Score Grid</a>
-    <a href="./mbk_bestgames.html">MBK Best Games</a>
-    <a href="./transfers.html" class="current">2027 Transfers &amp; Rosters</a>
-  </aside>
-
-  <nav class="topbar">
-    <div class="brand">
-      <button class="icon-btn" id="menu-btn" type="button" aria-label="Open menu">☰</button>
-      <span class="brand-pill">MSU / CFB_LIST</span>
-      <span>Transfers</span>
+  <header>
+    <div class="header-left">
+      <button class="menu-btn" onclick="typeof toggleMenu === 'function' && toggleMenu()" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="header-title">
+        <img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/344.png&h=100&w=100" alt="MSU Logo" class="msu-logo">
+        <h1 id="page-title">Bully's 2027 Transfers &amp; Rosters</h1>
+      </div>
     </div>
-    <div class="nav-actions">
-      <button class="icon-btn" id="dyslexic-btn" type="button" title="Toggle dyslexia-friendly font">Aa Font</button>
+    <div class="header-right">
+      <div class="toggle-group">
+        <button id="mbbToggle" class="sport-toggle active" onclick="setSport('mbb')">Men's</button>
+        <button id="wbbToggle" class="sport-toggle" onclick="setSport('wbb')">Women's</button>
+      </div>
+      <button id="fontToggleBtn" class="dyslexia-toggle" onclick="toggleDyslexiaFont()">Kate Button: OFF</button>
+      <span id="update-status" class="status-badge">Loading...</span>
     </div>
-  </nav>
+  </header>
 
   <div class="wrap">
     <div class="page-head">
-      <div>
-        <h1>2027 Basketball Rosters &amp; Transfers</h1>
-        <div class="sub" id="status">Loading baseline_2027_rosters.json &amp; transfers_players.json…</div>
-      </div>
+      <div class="sub" id="status">Loading baseline_2027_rosters.json &amp; transfers_players.json…</div>
       <div class="sub" id="generated"></div>
     </div>
 
     <div class="notice">
-      Classifications use <code>startSeason</code> / <code>endSeason</code> span math (1 yr = Freshman, 2 = Sophomore, 3 = Junior, 4 = Senior, 5+ = Super Senior) and mark non-transfers with <code>endSeason == startSeason</code> as New. Rows are ordered Returning → Transfer → New.
+      Classifications use <code>startSeason</code> / <code>endSeason</code> span math (Freshman, Sophomore, Junior, Senior, Super Senior) and mark non-transfers with <code>endSeason == startSeason</code> as New. Ordered Returning → Transfer → New.
     </div>
 
     <div class="controls">
-      <button id="btn-mens" class="active" type="button">Men’s</button>
-      <button id="btn-womens" type="button">Women’s</button>
       <select id="scope">
         <option value="sec_top25">SEC + Top 25</option>
         <option value="sec">SEC only</option>
@@ -276,8 +266,8 @@
     <section class="kpis">
       <div class="kpi"><div class="label">Teams Shown</div><div class="val" id="kpi-teams">0</div></div>
       <div class="kpi"><div class="label">Roster Players</div><div class="val" id="kpi-players">0</div></div>
-      <div class="kpi"><div class="label">Transfers In</div><div class="val" id="kpi-transfers">0</div></div>
       <div class="kpi"><div class="label">Returning</div><div class="val" id="kpi-returning">0</div></div>
+      <div class="kpi"><div class="label">Transfers In</div><div class="val" id="kpi-transfers">0</div></div>
       <div class="kpi"><div class="label">New</div><div class="val" id="kpi-new">0</div></div>
     </section>
 
@@ -338,26 +328,32 @@
       "combo guard": "CG"
     };
 
+    let currentSport = "mbb";
     let rostersData = null;
     let transfersData = null;
 
-    const drawer = document.getElementById("drawer");
-    const backdrop = document.getElementById("drawer-backdrop");
-    const openDrawer = (open) => {
-      drawer.classList.toggle("open", open);
-      backdrop.classList.toggle("open", open);
-    };
-    document.getElementById("menu-btn").addEventListener("click", () => openDrawer(true));
-    backdrop.addEventListener("click", () => openDrawer(false));
+    function syncKateButton() {
+      const enabled = localStorage.getItem("dyslexiaMode") === "enabled";
+      document.documentElement.classList.toggle("dyslexia-font", enabled);
+      document.body.classList.toggle("dyslexia-font", enabled);
+      const btn = document.getElementById("fontToggleBtn");
+      if (btn) btn.textContent = `Kate Button: ${enabled ? "ON" : "OFF"}`;
+    }
 
-    const dysBtn = document.getElementById("dyslexic-btn");
-    const applyDys = (on) => {
-      document.body.classList.toggle("dyslexic", on);
-      dysBtn.classList.toggle("active", on);
-      localStorage.setItem("cfb_dyslexic", on ? "1" : "0");
-    };
-    applyDys(localStorage.getItem("cfb_dyslexic") === "1");
-    dysBtn.addEventListener("click", () => applyDys(!document.body.classList.contains("dyslexic")));
+    function toggleDyslexiaFont() {
+      const next = localStorage.getItem("dyslexiaMode") === "enabled" ? "disabled" : "enabled";
+      localStorage.setItem("dyslexiaMode", next);
+      syncKateButton();
+    }
+
+    function setSport(sport) {
+      currentSport = sport;
+      document.getElementById("mbbToggle").classList.toggle("active", sport === "mbb");
+      document.getElementById("wbbToggle").classList.toggle("active", sport === "wbb");
+      document.getElementById("page-title").textContent =
+        sport === "mbb" ? "Bully's 2027 MBB Transfers & Rosters" : "Bully's 2027 WBB Transfers & Rosters";
+      render();
+    }
 
     const normTeam = (t) => ALIASES[(t || "").trim()] || (t || "").trim();
 
@@ -466,7 +462,7 @@
             const cls = getPlayerClassification(p, Boolean(tr));
             return { p, tr, cls };
           })
-          .filter(({ tr, cls }) => {
+          .filter(({ p, tr, cls }) => {
             if (statusFilter && cls.status !== statusFilter) return false;
             if (!q) return true;
             const fromStr = tr ? (tr.from_teams || []).join(", ").toLowerCase() : "";
@@ -530,16 +526,17 @@
       grid.innerHTML = cards.join("");
       document.getElementById("kpi-teams").textContent = visibleTeams.length;
       document.getElementById("kpi-players").textContent = totalPlayers;
-      document.getElementById("kpi-transfers").textContent = totalTransfers;
       document.getElementById("kpi-returning").textContent = totalReturning;
+      document.getElementById("kpi-transfers").textContent = totalTransfers;
       document.getElementById("kpi-new").textContent = totalNew;
     }
-
-    async function loadDefaultFiles() {
+async function loadDefaultFiles() {
+      const badge = document.getElementById("update-status");
+      badge.textContent = "Refreshing...";
       try {
         const [rRes, tRes] = await Promise.all([
-          fetch("./baseline_2027_rosters.json", { cache: "no-store" }),
-          fetch("./transfers_players.json", { cache: "no-store" })
+          fetch(`./baseline_2027_rosters.json?_t=${Date.now()}`, { cache: "no-store" }),
+          fetch(`./transfers_players.json?_t=${Date.now()}`, { cache: "no-store" })
         ]);
         if (!rRes.ok || !tRes.ok) throw new Error("HTTP error");
         rostersData = await rRes.json();
@@ -548,8 +545,10 @@
           `Loaded ${rostersData.team_count} teams • ${(transfersData.transfers || []).length} transfers`;
         document.getElementById("generated").textContent =
           transfersData.generated_at ? `Updated ${transfersData.generated_at.slice(0, 10)}` : "";
+        badge.textContent = "Ready";
         render();
       } catch {
+        badge.textContent = "Manual JSON";
         document.getElementById("status").textContent =
           "Couldn’t auto-fetch JSON (serve via HTTP/Pages or use the Load JSON buttons).";
       }
@@ -560,6 +559,7 @@
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         setter(JSON.parse(await file.text()));
+        document.getElementById("update-status").textContent = "Local JSON";
         render();
       });
     }
@@ -572,15 +572,7 @@
       document.getElementById(id).addEventListener("change", render);
     }
 
-    document.getElementById("btn-mens").addEventListener("click", () => {
-      document.getElementById("btn-mens").classList.add("active");
-      document.getElementById("btn-womens").classList.remove("active");
-    });
-    document.getElementById("btn-womens").addEventListener("click", () => {
-      document.getElementById("btn-womens").classList.add("active");
-      document.getElementById("btn-mens").classList.remove("active");
-    });
-
+    syncKateButton();
     loadDefaultFiles();
   </script>
 </body>
