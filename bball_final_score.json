@@ -4373,7 +4373,7 @@
       "scorer": "bball_final_score",
       "sport": "mbb",
       "date": "20261223",
-      "generatedAt": "2026-12-23T20:54:06.124827+00:00",
+      "generatedAt": "2026-12-24T01:00:26.418348+00:00",
       "games": [
         {
           "eventId": "401920874",
@@ -4402,6 +4402,93 @@
           },
           "highlights": [
             "1 final-10s clutch shot(s)"
+          ]
+        },
+        {
+          "eventId": "401928827",
+          "date": "20261223",
+          "sport": "mbb",
+          "matchup": "Ohio @ Robert Morris",
+          "finalScore": "92-74",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 1.6,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 18,
+            "minMarginLast2m": 16,
+            "winnerMaxDeficit": 4,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.58
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401929173",
+          "date": "20261223",
+          "sport": "mbb",
+          "matchup": "New Mexico @ Boise St",
+          "finalScore": "73-61",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 2.2,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 12,
+            "minMarginLast2m": 9,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.455
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401920578",
+          "date": "20261223",
+          "sport": "mbb",
+          "matchup": "Georgetown @ UConn",
+          "finalScore": "63-87",
+          "trueGameScore": 0.3,
+          "ceilingApplied": 2.9,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.15,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 24,
+            "minMarginLast2m": 24,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.098
+          },
+          "highlights": [
+            "single digits 10% of game"
           ]
         }
       ]
@@ -7027,7 +7114,7 @@
       "scorer": "bball_final_score",
       "sport": "wbb",
       "date": "20261223",
-      "generatedAt": "2026-12-23T20:54:11.126524+00:00",
+      "generatedAt": "2026-12-24T01:00:31.830469+00:00",
       "games": [
         {
           "eventId": "401923025",
@@ -7249,5 +7336,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-23T20:54:11.167041+00:00"
+  "updatedAt": "2026-12-24T01:00:31.862650+00:00"
 }
