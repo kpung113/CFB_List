@@ -1,13 +1,6 @@
 {
   "scorer": "bball_final_score",
   "mbb": {
-    "20261224": {
-      "scorer": "bball_final_score",
-      "sport": "mbb",
-      "date": "20261224",
-      "generatedAt": "2026-12-25T06:39:34.182586+00:00",
-      "games": []
-    },
     "20261225": {
       "scorer": "bball_final_score",
       "sport": "mbb",
@@ -19,18 +12,11 @@
       "scorer": "bball_final_score",
       "sport": "mbb",
       "date": "20261226",
-      "generatedAt": "2026-12-27T02:55:01.107944+00:00",
+      "generatedAt": "2026-12-27T09:41:43.117876+00:00",
       "games": []
     }
   },
   "wbb": {
-    "20261224": {
-      "scorer": "bball_final_score",
-      "sport": "wbb",
-      "date": "20261224",
-      "generatedAt": "2026-12-25T06:39:34.341937+00:00",
-      "games": []
-    },
     "20261225": {
       "scorer": "bball_final_score",
       "sport": "wbb",
@@ -42,7 +28,7 @@
       "scorer": "bball_final_score",
       "sport": "wbb",
       "date": "20261226",
-      "generatedAt": "2026-12-27T02:55:01.257069+00:00",
+      "generatedAt": "2026-12-27T09:41:46.086891+00:00",
       "games": []
     }
   },
@@ -95,5 +81,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-27T02:55:01.287179+00:00"
+  "updatedAt": "2026-12-27T09:41:46.117660+00:00"
 }
