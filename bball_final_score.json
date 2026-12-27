@@ -19,8 +19,38 @@
       "scorer": "bball_final_score",
       "sport": "mbb",
       "date": "20261227",
-      "generatedAt": "2026-12-27T16:38:15.305212+00:00",
-      "games": []
+      "generatedAt": "2026-12-27T20:59:35.033364+00:00",
+      "games": [
+        {
+          "eventId": "401925784",
+          "date": "20261227",
+          "sport": "mbb",
+          "matchup": "Cleary @ Duquesne",
+          "finalScore": "77-100",
+          "trueGameScore": 2.3,
+          "ceilingApplied": 2.9,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.38,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 23,
+            "minMarginLast2m": 15,
+            "winnerMaxDeficit": 11,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.801
+          },
+          "highlights": [
+            "single digits 80% of game"
+          ]
+        }
+      ]
     }
   },
   "wbb": {
@@ -42,7 +72,7 @@
       "scorer": "bball_final_score",
       "sport": "wbb",
       "date": "20261227",
-      "generatedAt": "2026-12-27T16:38:15.430064+00:00",
+      "generatedAt": "2026-12-27T20:59:35.216796+00:00",
       "games": []
     }
   },
@@ -95,5 +125,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-27T16:38:15.470083+00:00"
+  "updatedAt": "2026-12-27T20:59:35.245794+00:00"
 }
