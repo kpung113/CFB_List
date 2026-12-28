@@ -1,13 +1,6 @@
 {
   "scorer": "bball_final_score",
   "mbb": {
-    "20261225": {
-      "scorer": "bball_final_score",
-      "sport": "mbb",
-      "date": "20261225",
-      "generatedAt": "2026-12-26T10:24:34.220065+00:00",
-      "games": []
-    },
     "20261226": {
       "scorer": "bball_final_score",
       "sport": "mbb",
@@ -19,7 +12,7 @@
       "scorer": "bball_final_score",
       "sport": "mbb",
       "date": "20261227",
-      "generatedAt": "2026-12-28T00:48:43.725462+00:00",
+      "generatedAt": "2026-12-28T07:30:40.098791+00:00",
       "games": [
         {
           "eventId": "401925784",
@@ -141,13 +134,6 @@
     }
   },
   "wbb": {
-    "20261225": {
-      "scorer": "bball_final_score",
-      "sport": "wbb",
-      "date": "20261225",
-      "generatedAt": "2026-12-26T10:24:34.343321+00:00",
-      "games": []
-    },
     "20261226": {
       "scorer": "bball_final_score",
       "sport": "wbb",
@@ -159,7 +145,7 @@
       "scorer": "bball_final_score",
       "sport": "wbb",
       "date": "20261227",
-      "generatedAt": "2026-12-28T00:48:45.879829+00:00",
+      "generatedAt": "2026-12-28T07:30:41.805004+00:00",
       "games": [
         {
           "eventId": "401923422",
@@ -271,5 +257,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-28T00:48:45.921972+00:00"
+  "updatedAt": "2026-12-28T07:30:41.836599+00:00"
 }
