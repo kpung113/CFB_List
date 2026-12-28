@@ -19,7 +19,7 @@
       "scorer": "bball_final_score",
       "sport": "mbb",
       "date": "20261227",
-      "generatedAt": "2026-12-27T20:59:35.033364+00:00",
+      "generatedAt": "2026-12-28T00:48:43.725462+00:00",
       "games": [
         {
           "eventId": "401925784",
@@ -49,6 +49,93 @@
           "highlights": [
             "single digits 80% of game"
           ]
+        },
+        {
+          "eventId": "401911260",
+          "date": "20261227",
+          "sport": "mbb",
+          "matchup": "Missouri Bapt @ Saint Louis",
+          "finalScore": "62-104",
+          "trueGameScore": 0.9,
+          "ceilingApplied": 2.9,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 42,
+            "minMarginLast2m": 39,
+            "winnerMaxDeficit": 2,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.294
+          },
+          "highlights": [
+            "single digits 29% of game"
+          ]
+        },
+        {
+          "eventId": "401928799",
+          "date": "20261227",
+          "sport": "mbb",
+          "matchup": "Lady of Lake @ Sam Houston",
+          "finalScore": "70-94",
+          "trueGameScore": 0.7,
+          "ceilingApplied": 2.9,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 24,
+            "minMarginLast2m": 23,
+            "winnerMaxDeficit": 3,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.232
+          },
+          "highlights": [
+            "single digits 23% of game"
+          ]
+        },
+        {
+          "eventId": "401920083",
+          "date": "20261227",
+          "sport": "mbb",
+          "matchup": "McDaniel @ George Mason",
+          "finalScore": "33-93",
+          "trueGameScore": 0.7,
+          "ceilingApplied": 2.9,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 60,
+            "minMarginLast2m": 59,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.236
+          },
+          "highlights": [
+            "single digits 24% of game"
+          ]
         }
       ]
     }
@@ -72,8 +159,67 @@
       "scorer": "bball_final_score",
       "sport": "wbb",
       "date": "20261227",
-      "generatedAt": "2026-12-27T20:59:35.216796+00:00",
-      "games": []
+      "generatedAt": "2026-12-28T00:48:45.879829+00:00",
+      "games": [
+        {
+          "eventId": "401923422",
+          "date": "20261227",
+          "sport": "wbb",
+          "matchup": "Miss Valley St @ Ole Miss",
+          "finalScore": "51-94",
+          "trueGameScore": 0.8,
+          "ceilingApplied": 2.9,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.15,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 43,
+            "minMarginLast2m": 39,
+            "winnerMaxDeficit": 3,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.267
+          },
+          "highlights": [
+            "single digits 27% of game"
+          ]
+        },
+        {
+          "eventId": "401912976",
+          "date": "20261227",
+          "sport": "wbb",
+          "matchup": "Alcorn St @ LSU",
+          "finalScore": "37-125",
+          "trueGameScore": 0.4,
+          "ceilingApplied": 2.9,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.15,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 88,
+            "minMarginLast2m": 83,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.148
+          },
+          "highlights": [
+            "single digits 15% of game"
+          ]
+        }
+      ]
     }
   },
   "classics": {
@@ -125,5 +271,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-27T20:59:35.245794+00:00"
+  "updatedAt": "2026-12-28T00:48:45.921972+00:00"
 }
