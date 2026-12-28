@@ -131,6 +131,41 @@
           ]
         }
       ]
+    },
+    "20261228": {
+      "scorer": "bball_final_score",
+      "sport": "mbb",
+      "date": "20261228",
+      "generatedAt": "2026-12-28T18:05:14.392731+00:00",
+      "games": [
+        {
+          "eventId": "401922289",
+          "date": "20261228",
+          "sport": "mbb",
+          "matchup": "VA Lynchburg @ SC Upstate",
+          "finalScore": "0-0",
+          "trueGameScore": 4.6,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 4.6,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 0,
+            "minMarginLast2m": 0,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.0
+          },
+          "highlights": []
+        }
+      ]
     }
   },
   "wbb": {
@@ -206,6 +241,13 @@
           ]
         }
       ]
+    },
+    "20261228": {
+      "scorer": "bball_final_score",
+      "sport": "wbb",
+      "date": "20261228",
+      "generatedAt": "2026-12-28T18:05:14.616126+00:00",
+      "games": []
     }
   },
   "classics": {
@@ -257,5 +299,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-28T07:30:41.836599+00:00"
+  "updatedAt": "2026-12-28T18:05:14.652857+00:00"
 }
