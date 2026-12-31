@@ -3426,8 +3426,888 @@
       "scorer": "bball_final_score",
       "sport": "mbb",
       "date": "20261231",
-      "generatedAt": "2026-12-31T18:55:31.521448+00:00",
-      "games": []
+      "generatedAt": "2026-12-31T23:58:18.775919+00:00",
+      "games": [
+        {
+          "eventId": "401905604",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "MTSU @ Jax State",
+          "finalScore": "61-62",
+          "trueGameScore": 7.6,
+          "ceilingApplied": 10.0,
+          "breakdown": {
+            "c_2m": 4.6,
+            "b_cb": 0.0,
+            "b_lc": 1.2,
+            "b_end": 1.8,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 1,
+            "minMarginLast2m": 0,
+            "winnerMaxDeficit": 7,
+            "lateLeadChanges": 5,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 1.0
+          },
+          "highlights": [
+            "5 late lead changes",
+            "2 final-10s clutch shot(s)"
+          ]
+        },
+        {
+          "eventId": "401911959",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "Louisiana @ GA Southern",
+          "finalScore": "74-77",
+          "trueGameScore": 7.6,
+          "ceilingApplied": 10.0,
+          "breakdown": {
+            "c_2m": 4.6,
+            "b_cb": 0.62,
+            "b_lc": 0.6,
+            "b_end": 1.8,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 3,
+            "minMarginLast2m": 1,
+            "winnerMaxDeficit": 13,
+            "lateLeadChanges": 2,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.952
+          },
+          "highlights": [
+            "2 final-10s clutch shot(s)"
+          ]
+        },
+        {
+          "eventId": "401905212",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "Monmouth @ Stony Brook",
+          "finalScore": "54-56",
+          "trueGameScore": 7.3,
+          "ceilingApplied": 10.0,
+          "breakdown": {
+            "c_2m": 4.6,
+            "b_cb": 0.0,
+            "b_lc": 0.9,
+            "b_end": 1.8,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 2,
+            "minMarginLast2m": 0,
+            "winnerMaxDeficit": 5,
+            "lateLeadChanges": 3,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.998
+          },
+          "highlights": [
+            "3 late lead changes",
+            "2 final-10s clutch shot(s)"
+          ]
+        },
+        {
+          "eventId": "401911962",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "South Alabama @ Marshall",
+          "finalScore": "73-70",
+          "trueGameScore": 6.8,
+          "ceilingApplied": 10.0,
+          "breakdown": {
+            "c_2m": 4.6,
+            "b_cb": 0.12,
+            "b_lc": 0.3,
+            "b_end": 1.8,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 3,
+            "minMarginLast2m": 0,
+            "winnerMaxDeficit": 9,
+            "lateLeadChanges": 1,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 1.0
+          },
+          "highlights": [
+            "3 final-10s clutch shot(s)"
+          ]
+        },
+        {
+          "eventId": "401911961",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "Arkansas St @ James Madison",
+          "finalScore": "93-96",
+          "trueGameScore": 6.4,
+          "ceilingApplied": 10.0,
+          "breakdown": {
+            "c_2m": 4.6,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 1.8,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 3,
+            "minMarginLast2m": 1,
+            "winnerMaxDeficit": 2,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.788
+          },
+          "highlights": [
+            "4 final-10s clutch shot(s)"
+          ]
+        },
+        {
+          "eventId": "401917947",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "FGCU @ C Arkansas",
+          "finalScore": "67-64",
+          "trueGameScore": 5.5,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 4.6,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.9,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 3,
+            "minMarginLast2m": 2,
+            "winnerMaxDeficit": 2,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.408
+          },
+          "highlights": [
+            "1 final-10s clutch shot(s)"
+          ]
+        },
+        {
+          "eventId": "401913429",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "Portland St @ Montana St",
+          "finalScore": "74-79",
+          "trueGameScore": 3.6,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 3.6,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 5,
+            "minMarginLast2m": 3,
+            "winnerMaxDeficit": 8,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.599
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401905606",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "Missouri St @ Sam Houston",
+          "finalScore": "76-70",
+          "trueGameScore": 3.1,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 3.0,
+            "b_cb": 0.12,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 6,
+            "minMarginLast2m": 4,
+            "winnerMaxDeficit": 9,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.964
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401926829",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "Regent @ Hampton",
+          "finalScore": "73-88",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 1.9,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 15,
+            "minMarginLast2m": 10,
+            "winnerMaxDeficit": 6,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.767
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401911960",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "Southern Miss @ Georgia St",
+          "finalScore": "64-82",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 1.6,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 18,
+            "minMarginLast2m": 18,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.047
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401911957",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "Troy @ App State",
+          "finalScore": "85-75",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 3.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 10,
+            "minMarginLast2m": 5,
+            "winnerMaxDeficit": 2,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.856
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401929393",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "Concordia (NE) @ N Dakota St",
+          "finalScore": "65-83",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 1.6,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 18,
+            "minMarginLast2m": 13,
+            "winnerMaxDeficit": 5,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.767
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401921113",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "North Alabama @ Bellarmine",
+          "finalScore": "73-63",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 3.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 10,
+            "minMarginLast2m": 5,
+            "winnerMaxDeficit": 5,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.989
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401917960",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "Austin Peay @ Queens",
+          "finalScore": "70-86",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 1.8,
+            "b_cb": 0.62,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 16,
+            "minMarginLast2m": 16,
+            "winnerMaxDeficit": 13,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.569
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401911963",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "UL Monroe @ Old Dominion",
+          "finalScore": "61-68",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 3.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 7,
+            "minMarginLast2m": 5,
+            "winnerMaxDeficit": 5,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.988
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401905215",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "Campbell @ UNC Wilmington",
+          "finalScore": "78-85",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 3.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 7,
+            "minMarginLast2m": 5,
+            "winnerMaxDeficit": 7,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 1.0
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401905214",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "NC A&T @ Elon",
+          "finalScore": "74-65",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 3.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 9,
+            "minMarginLast2m": 5,
+            "winnerMaxDeficit": 8,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.841
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401905213",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "Drexel @ William & Mary",
+          "finalScore": "76-90",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 2.0,
+            "b_cb": 0.62,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 14,
+            "minMarginLast2m": 14,
+            "winnerMaxDeficit": 13,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.445
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401920885",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "Jacksonville @ UT Arlington",
+          "finalScore": "76-65",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 2.3,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 11,
+            "minMarginLast2m": 6,
+            "winnerMaxDeficit": 3,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.771
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401917911",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "West Georgia @ Lipscomb",
+          "finalScore": "74-83",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 2.5,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 9,
+            "minMarginLast2m": 7,
+            "winnerMaxDeficit": 4,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.699
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401911958",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "Louisiana Tech @ Coastal",
+          "finalScore": "86-68",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 1.6,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 18,
+            "minMarginLast2m": 18,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.324
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401917975",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "North Florida @ Abilene Chrstn",
+          "finalScore": "76-69",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 3.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 7,
+            "minMarginLast2m": 5,
+            "winnerMaxDeficit": 6,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.856
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401917391",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "CSU Northridge @ Sacramento St",
+          "finalScore": "81-66",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 1.9,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 15,
+            "minMarginLast2m": 14,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.689
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401917390",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "Bakersfield @ Utah Valley",
+          "finalScore": "64-77",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 2.1,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 13,
+            "minMarginLast2m": 13,
+            "winnerMaxDeficit": 7,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.676
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401913430",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "N Arizona @ Weber St",
+          "finalScore": "81-67",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 2.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 14,
+            "minMarginLast2m": 14,
+            "winnerMaxDeficit": 5,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.892
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401905603",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "FIU @ New Mexico St",
+          "finalScore": "82-71",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 2.3,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 11,
+            "minMarginLast2m": 9,
+            "winnerMaxDeficit": 6,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.734
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401929398",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "Park U Gilbert @ Omaha",
+          "finalScore": "73-93",
+          "trueGameScore": 1.9,
+          "ceilingApplied": 2.9,
+          "breakdown": {
+            "c_2m": 1.4,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 20,
+            "minMarginLast2m": 16,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.653
+          },
+          "highlights": [
+            "single digits 65% of game"
+          ]
+        },
+        {
+          "eventId": "401932056",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "Bowie St @ Howard",
+          "finalScore": "69-100",
+          "trueGameScore": 0.7,
+          "ceilingApplied": 2.9,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 31,
+            "minMarginLast2m": 27,
+            "winnerMaxDeficit": 2,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.255
+          },
+          "highlights": [
+            "single digits 25% of game"
+          ]
+        },
+        {
+          "eventId": "401905211",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "Northeastern @ Charleston",
+          "finalScore": "79-102",
+          "trueGameScore": 0.5,
+          "ceilingApplied": 2.9,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 23,
+            "minMarginLast2m": 20,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.175
+          },
+          "highlights": [
+            "single digits 17% of game"
+          ]
+        },
+        {
+          "eventId": "401911547",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "SE Missouri @ E Illinois",
+          "finalScore": "88-64",
+          "trueGameScore": 0.4,
+          "ceilingApplied": 2.9,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 24,
+            "minMarginLast2m": 22,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.142
+          },
+          "highlights": [
+            "single digits 14% of game"
+          ]
+        },
+        {
+          "eventId": "401924709",
+          "date": "20261231",
+          "sport": "mbb",
+          "matchup": "Sarah Lawrence @ Columbia",
+          "finalScore": "52-112",
+          "trueGameScore": 0.1,
+          "ceilingApplied": 2.9,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 60,
+            "minMarginLast2m": 60,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.049
+          },
+          "highlights": [
+            "single digits 5% of game"
+          ]
+        }
+      ]
     }
   },
   "wbb": {
@@ -6110,8 +6990,325 @@
       "scorer": "bball_final_score",
       "sport": "wbb",
       "date": "20261231",
-      "generatedAt": "2026-12-31T18:55:33.439194+00:00",
+      "generatedAt": "2026-12-31T23:58:52.950569+00:00",
       "games": [
+        {
+          "eventId": "401920175",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "SF Austin @ McNeese",
+          "finalScore": "81-82",
+          "trueGameScore": 7.0,
+          "ceilingApplied": 10.0,
+          "breakdown": {
+            "c_2m": 4.6,
+            "b_cb": 0.0,
+            "b_lc": 0.6,
+            "b_end": 1.8,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 1,
+            "minMarginLast2m": 0,
+            "winnerMaxDeficit": 1,
+            "lateLeadChanges": 2,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.734
+          },
+          "highlights": [
+            "5 final-10s clutch shot(s)"
+          ]
+        },
+        {
+          "eventId": "401918273",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "Miami @ NC State",
+          "finalScore": "68-69",
+          "trueGameScore": 7.0,
+          "ceilingApplied": 10.0,
+          "breakdown": {
+            "c_2m": 4.6,
+            "b_cb": 0.0,
+            "b_lc": 0.6,
+            "b_end": 1.8,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 1,
+            "minMarginLast2m": 0,
+            "winnerMaxDeficit": 2,
+            "lateLeadChanges": 2,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 1.0
+          },
+          "highlights": [
+            "2 final-10s clutch shot(s)"
+          ]
+        },
+        {
+          "eventId": "401913346",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "UAlbany @ UMass Lowell",
+          "finalScore": "60-63",
+          "trueGameScore": 6.4,
+          "ceilingApplied": 10.0,
+          "breakdown": {
+            "c_2m": 4.6,
+            "b_cb": 1.25,
+            "b_lc": 0.6,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 3,
+            "minMarginLast2m": 1,
+            "winnerMaxDeficit": 18,
+            "lateLeadChanges": 2,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.607
+          },
+          "highlights": [
+            "18-pt comeback"
+          ]
+        },
+        {
+          "eventId": "401922847",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "UT Rio Grande @ Incarnate Word",
+          "finalScore": "77-72",
+          "trueGameScore": 5.9,
+          "ceilingApplied": 10.0,
+          "breakdown": {
+            "c_2m": 4.1,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 1.8,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 5,
+            "minMarginLast2m": 1,
+            "winnerMaxDeficit": 5,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 1.0
+          },
+          "highlights": [
+            "2 final-10s clutch shot(s)"
+          ]
+        },
+        {
+          "eventId": "401918272",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "Florida St @ Georgia Tech",
+          "finalScore": "76-82",
+          "trueGameScore": 5.7,
+          "ceilingApplied": 10.0,
+          "breakdown": {
+            "c_2m": 3.6,
+            "b_cb": 0.0,
+            "b_lc": 1.2,
+            "b_end": 0.9,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 6,
+            "minMarginLast2m": 0,
+            "winnerMaxDeficit": 3,
+            "lateLeadChanges": 4,
+            "anyOvertime": true,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.756
+          },
+          "highlights": [
+            "OT",
+            "4 late lead changes",
+            "1 final-10s clutch shot(s)"
+          ]
+        },
+        {
+          "eventId": "401919095",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "Purdue FW @ Milwaukee",
+          "finalScore": "60-61",
+          "trueGameScore": 5.5,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 4.6,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.9,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 1,
+            "minMarginLast2m": 1,
+            "winnerMaxDeficit": 3,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.981
+          },
+          "highlights": [
+            "1 final-10s clutch shot(s)"
+          ]
+        },
+        {
+          "eventId": "401913343",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "UMBC @ Binghamton",
+          "finalScore": "58-55",
+          "trueGameScore": 5.5,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 4.6,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.9,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 3,
+            "minMarginLast2m": 0,
+            "winnerMaxDeficit": 1,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.931
+          },
+          "highlights": [
+            "1 final-10s clutch shot(s)"
+          ]
+        },
+        {
+          "eventId": "401914363",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "Weber St @ N Arizona",
+          "finalScore": "94-90",
+          "trueGameScore": 5.0,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 4.1,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.9,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 4,
+            "minMarginLast2m": 2,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.528
+          },
+          "highlights": [
+            "1 final-10s clutch shot(s)"
+          ]
+        },
+        {
+          "eventId": "401913344",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "Vermont @ Maine",
+          "finalScore": "59-64",
+          "trueGameScore": 4.5,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 3.6,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.9,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 5,
+            "minMarginLast2m": 3,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.902
+          },
+          "highlights": [
+            "1 final-10s clutch shot(s)"
+          ]
+        },
+        {
+          "eventId": "401919099",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "Robert Morris @ Detroit Mercy",
+          "finalScore": "69-64",
+          "trueGameScore": 3.6,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 3.6,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 5,
+            "minMarginLast2m": 3,
+            "winnerMaxDeficit": 2,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.875
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401919339",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "SE Missouri @ E Illinois",
+          "finalScore": "59-53",
+          "trueGameScore": 3.6,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 3.6,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 6,
+            "minMarginLast2m": 2,
+            "winnerMaxDeficit": 6,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 1.0
+          },
+          "highlights": []
+        },
         {
           "eventId": "401918044",
           "date": "20261231",
@@ -6142,6 +7339,570 @@
           ]
         },
         {
+          "eventId": "401923029",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "Marquette @ Providence",
+          "finalScore": "67-60",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 3.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 7,
+            "minMarginLast2m": 3,
+            "winnerMaxDeficit": 3,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.982
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401922389",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "S Illinois @ Evansville",
+          "finalScore": "61-45",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 1.8,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 16,
+            "minMarginLast2m": 16,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.679
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401919097",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "Oakland @ N Kentucky",
+          "finalScore": "55-63",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 2.6,
+            "b_cb": 0.25,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 8,
+            "minMarginLast2m": 6,
+            "winnerMaxDeficit": 10,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.908
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401919096",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "Wright St @ IU Indy",
+          "finalScore": "59-73",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 2.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 14,
+            "minMarginLast2m": 8,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.725
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401918275",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "SMU @ Wake Forest",
+          "finalScore": "56-71",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 1.9,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 15,
+            "minMarginLast2m": 15,
+            "winnerMaxDeficit": 8,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.811
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401927093",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "Little Rock @ Stetson",
+          "finalScore": "72-58",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 3.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 14,
+            "minMarginLast2m": 4,
+            "winnerMaxDeficit": 5,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.895
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401926099",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "Bellarmine @ North Alabama",
+          "finalScore": "37-56",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 1.5,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 19,
+            "minMarginLast2m": 19,
+            "winnerMaxDeficit": 5,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.657
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401922663",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "N'Western St @ Nicholls",
+          "finalScore": "54-64",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 2.4,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 10,
+            "minMarginLast2m": 8,
+            "winnerMaxDeficit": 2,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.373
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401922388",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "Northern Iowa @ Indiana St",
+          "finalScore": "76-87",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 2.3,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 11,
+            "minMarginLast2m": 9,
+            "winnerMaxDeficit": 6,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.916
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401920446",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "Hou Christian @ Texas A&M-CC",
+          "finalScore": "64-48",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 1.8,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 16,
+            "minMarginLast2m": 14,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.434
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401919098",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "Cleveland St @ Green Bay",
+          "finalScore": "56-70",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 2.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 14,
+            "minMarginLast2m": 14,
+            "winnerMaxDeficit": 2,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.321
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401918527",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "C Arkansas @ FGCU",
+          "finalScore": "72-66",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 3.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 6,
+            "minMarginLast2m": 5,
+            "winnerMaxDeficit": 4,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 1.0
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401918443",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "Tarleton St @ Jacksonville",
+          "finalScore": "63-74",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 3.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 11,
+            "minMarginLast2m": 5,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.766
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401916078",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "Lipscomb @ West Georgia",
+          "finalScore": "79-71",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 2.6,
+            "b_cb": 0.25,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 8,
+            "minMarginLast2m": 7,
+            "winnerMaxDeficit": 10,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.942
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401927633",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "Memphis @ Tulsa",
+          "finalScore": "73-58",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 1.9,
+            "b_cb": 0.38,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 15,
+            "minMarginLast2m": 14,
+            "winnerMaxDeficit": 11,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.755
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401913895",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "Queens @ Austin Peay",
+          "finalScore": "40-63",
+          "trueGameScore": 1.7,
+          "ceilingApplied": 2.9,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 23,
+            "minMarginLast2m": 23,
+            "winnerMaxDeficit": 5,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.595
+          },
+          "highlights": [
+            "single digits 59% of game"
+          ]
+        },
+        {
+          "eventId": "401918551",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "Abilene Chrstn @ North Florida",
+          "finalScore": "76-52",
+          "trueGameScore": 1.5,
+          "ceilingApplied": 2.9,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 24,
+            "minMarginLast2m": 24,
+            "winnerMaxDeficit": 2,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.528
+          },
+          "highlights": [
+            "single digits 53% of game"
+          ]
+        },
+        {
+          "eventId": "401918277",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "Virginia Tech @ Pitt",
+          "finalScore": "98-70",
+          "trueGameScore": 1.0,
+          "ceilingApplied": 2.9,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.15,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 28,
+            "minMarginLast2m": 26,
+            "winnerMaxDeficit": 6,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.353
+          },
+          "highlights": [
+            "single digits 35% of game"
+          ]
+        },
+        {
+          "eventId": "401912827",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "Kentucky @ Florida",
+          "finalScore": "79-59",
+          "trueGameScore": 0.8,
+          "ceilingApplied": 2.9,
+          "breakdown": {
+            "c_2m": 1.4,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.15,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 20,
+            "minMarginLast2m": 20,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.289
+          },
+          "highlights": [
+            "single digits 29% of game"
+          ]
+        },
+        {
+          "eventId": "401919094",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "N Illinois @ Youngstown St",
+          "finalScore": "49-74",
+          "trueGameScore": 0.5,
+          "ceilingApplied": 2.9,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 25,
+            "minMarginLast2m": 25,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.174
+          },
+          "highlights": [
+            "single digits 17% of game"
+          ]
+        },
+        {
           "eventId": "401920217",
           "date": "20261231",
           "sport": "wbb",
@@ -6168,6 +7929,35 @@
           },
           "highlights": [
             "single digits 12% of game"
+          ]
+        },
+        {
+          "eventId": "401912828",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "Texas @ Georgia",
+          "finalScore": "70-50",
+          "trueGameScore": 0.1,
+          "ceilingApplied": 2.9,
+          "breakdown": {
+            "c_2m": 1.4,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.15,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 20,
+            "minMarginLast2m": 18,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.039
+          },
+          "highlights": [
+            "single digits 4% of game"
           ]
         }
       ]
@@ -6222,5 +8012,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-31T18:55:33.474841+00:00"
+  "updatedAt": "2026-12-31T23:58:52.995136+00:00"
 }
