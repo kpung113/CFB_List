@@ -3426,7 +3426,7 @@
       "scorer": "bball_final_score",
       "sport": "mbb",
       "date": "20261231",
-      "generatedAt": "2026-12-31T14:56:38.518373+00:00",
+      "generatedAt": "2026-12-31T18:55:31.521448+00:00",
       "games": []
     }
   },
@@ -6110,8 +6110,67 @@
       "scorer": "bball_final_score",
       "sport": "wbb",
       "date": "20261231",
-      "generatedAt": "2026-12-31T14:56:38.685252+00:00",
-      "games": []
+      "generatedAt": "2026-12-31T18:55:33.439194+00:00",
+      "games": [
+        {
+          "eventId": "401918044",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "Louisville @ Boston College",
+          "finalScore": "78-59",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 1.5,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.15,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 19,
+            "minMarginLast2m": 19,
+            "winnerMaxDeficit": 5,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.718
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401920217",
+          "date": "20261231",
+          "sport": "wbb",
+          "matchup": "LSU N Orleans @ East Texas A&M",
+          "finalScore": "50-99",
+          "trueGameScore": 0.3,
+          "ceilingApplied": 2.9,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 49,
+            "minMarginLast2m": 48,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.12
+          },
+          "highlights": [
+            "single digits 12% of game"
+          ]
+        }
+      ]
     }
   },
   "classics": {
@@ -6163,5 +6222,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-31T14:56:38.727439+00:00"
+  "updatedAt": "2026-12-31T18:55:33.474841+00:00"
 }
