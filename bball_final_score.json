@@ -2551,8 +2551,94 @@
       "scorer": "bball_final_score",
       "sport": "mbb",
       "date": "20270101",
-      "generatedAt": "2027-01-01T13:57:07.214126+00:00",
-      "games": []
+      "generatedAt": "2027-01-01T21:09:55.734261+00:00",
+      "games": [
+        {
+          "eventId": "401924783",
+          "date": "20270101",
+          "sport": "mbb",
+          "matchup": "Merrimack @ Manhattan",
+          "finalScore": "72-68",
+          "trueGameScore": 5.9,
+          "ceilingApplied": 10.0,
+          "breakdown": {
+            "c_2m": 4.1,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 1.8,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 4,
+            "minMarginLast2m": 2,
+            "winnerMaxDeficit": 3,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.719
+          },
+          "highlights": [
+            "2 final-10s clutch shot(s)"
+          ]
+        },
+        {
+          "eventId": "401924034",
+          "date": "20270101",
+          "sport": "mbb",
+          "matchup": "UNC Asheville @ SC Upstate",
+          "finalScore": "68-76",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 3.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 8,
+            "minMarginLast2m": 4,
+            "winnerMaxDeficit": 1,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.734
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401920284",
+          "date": "20270101",
+          "sport": "mbb",
+          "matchup": "Canisius @ Marist",
+          "finalScore": "54-82",
+          "trueGameScore": 2.0,
+          "ceilingApplied": 2.9,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 28,
+            "minMarginLast2m": 24,
+            "winnerMaxDeficit": 8,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.705
+          },
+          "highlights": [
+            "single digits 70% of game"
+          ]
+        }
+      ]
     }
   },
   "wbb": {
@@ -6020,8 +6106,407 @@
       "scorer": "bball_final_score",
       "sport": "wbb",
       "date": "20270101",
-      "generatedAt": "2027-01-01T13:57:07.413321+00:00",
-      "games": []
+      "generatedAt": "2027-01-01T21:10:07.551383+00:00",
+      "games": [
+        {
+          "eventId": "401915604",
+          "date": "20270101",
+          "sport": "wbb",
+          "matchup": "Marist @ Canisius",
+          "finalScore": "54-56",
+          "trueGameScore": 5.8,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 4.6,
+            "b_cb": 0.25,
+            "b_lc": 0.0,
+            "b_end": 0.9,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 2,
+            "minMarginLast2m": 1,
+            "winnerMaxDeficit": 10,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.998
+          },
+          "highlights": [
+            "1 final-10s clutch shot(s)"
+          ]
+        },
+        {
+          "eventId": "401922066",
+          "date": "20270101",
+          "sport": "wbb",
+          "matchup": "Iowa @ Michigan St",
+          "finalScore": "75-67",
+          "trueGameScore": 3.1,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 3.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.15,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 8,
+            "minMarginLast2m": 5,
+            "winnerMaxDeficit": 1,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.87
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401916201",
+          "date": "20270101",
+          "sport": "wbb",
+          "matchup": "Sacred Heart @ Niagara",
+          "finalScore": "57-41",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 1.8,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 16,
+            "minMarginLast2m": 13,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.815
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401915699",
+          "date": "20270101",
+          "sport": "wbb",
+          "matchup": "Manhattan @ Merrimack",
+          "finalScore": "70-57",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 2.1,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 13,
+            "minMarginLast2m": 10,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.673
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401915677",
+          "date": "20270101",
+          "sport": "wbb",
+          "matchup": "Siena @ Iona",
+          "finalScore": "58-73",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 1.9,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 15,
+            "minMarginLast2m": 13,
+            "winnerMaxDeficit": 2,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.582
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401915331",
+          "date": "20270101",
+          "sport": "wbb",
+          "matchup": "Oregon St @ Princeton",
+          "finalScore": "49-67",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 1.6,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 18,
+            "minMarginLast2m": 18,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.434
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401903583",
+          "date": "20270101",
+          "sport": "wbb",
+          "matchup": "Campbell @ William & Mary",
+          "finalScore": "44-61",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 1.7,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 17,
+            "minMarginLast2m": 17,
+            "winnerMaxDeficit": 4,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.767
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401903582",
+          "date": "20270101",
+          "sport": "wbb",
+          "matchup": "Elon @ Drexel",
+          "finalScore": "51-63",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 2.2,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 12,
+            "minMarginLast2m": 10,
+            "winnerMaxDeficit": 3,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.742
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401903579",
+          "date": "20270101",
+          "sport": "wbb",
+          "matchup": "Hofstra @ Northeastern",
+          "finalScore": "55-49",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 3.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 6,
+            "minMarginLast2m": 3,
+            "winnerMaxDeficit": 2,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.633
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401922386",
+          "date": "20270101",
+          "sport": "wbb",
+          "matchup": "UIC @ Belmont",
+          "finalScore": "55-44",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 2.3,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 11,
+            "minMarginLast2m": 7,
+            "winnerMaxDeficit": 2,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.958
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401903584",
+          "date": "20270101",
+          "sport": "wbb",
+          "matchup": "Hampton @ NC A&T",
+          "finalScore": "39-51",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.0,
+          "breakdown": {
+            "c_2m": 2.2,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 1.5
+          },
+          "metrics": {
+            "finalMargin": 12,
+            "minMarginLast2m": 12,
+            "winnerMaxDeficit": 4,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.89
+          },
+          "highlights": [
+            "blowout dampener (1.5/3.0)"
+          ]
+        },
+        {
+          "eventId": "401903580",
+          "date": "20270101",
+          "sport": "wbb",
+          "matchup": "Towson @ Stony Brook",
+          "finalScore": "58-50",
+          "trueGameScore": 3.0,
+          "ceilingApplied": 8.9,
+          "breakdown": {
+            "c_2m": 3.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 3.0
+          },
+          "metrics": {
+            "finalMargin": 8,
+            "minMarginLast2m": 5,
+            "winnerMaxDeficit": 5,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.95
+          },
+          "highlights": []
+        },
+        {
+          "eventId": "401922067",
+          "date": "20270101",
+          "sport": "wbb",
+          "matchup": "Michigan @ Purdue",
+          "finalScore": "81-53",
+          "trueGameScore": 1.1,
+          "ceilingApplied": 2.9,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.15,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 28,
+            "minMarginLast2m": 28,
+            "winnerMaxDeficit": 0,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.386
+          },
+          "highlights": [
+            "single digits 39% of game"
+          ]
+        },
+        {
+          "eventId": "401915649",
+          "date": "20270101",
+          "sport": "wbb",
+          "matchup": "Rider @ Fairfield",
+          "finalScore": "41-84",
+          "trueGameScore": 1.0,
+          "ceilingApplied": 2.9,
+          "breakdown": {
+            "c_2m": 0.0,
+            "b_cb": 0.0,
+            "b_lc": 0.0,
+            "b_end": 0.0,
+            "p_tb": 0.0,
+            "d_bo": 0.0
+          },
+          "metrics": {
+            "finalMargin": 43,
+            "minMarginLast2m": 40,
+            "winnerMaxDeficit": 3,
+            "lateLeadChanges": 0,
+            "anyOvertime": false,
+            "rankedUpsetMiss": false,
+            "pctWithin9": 0.348
+          },
+          "highlights": [
+            "single digits 35% of game"
+          ]
+        }
+      ]
     }
   },
   "classics": {
@@ -6073,5 +6558,5 @@
       }
     }
   },
-  "updatedAt": "2027-01-01T13:57:07.454428+00:00"
+  "updatedAt": "2027-01-01T21:10:07.594133+00:00"
 }
